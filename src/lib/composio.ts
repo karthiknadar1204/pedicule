@@ -1,0 +1,298 @@
+import "server-only";
+import type { UserId } from "@/lib/domain/ids";
+
+export const providerRegistry = {
+  google_search_console: {
+    label: "Google Search Console",
+    toolkit: "google_search_console",
+    authConfigEnv: "COMPOSIO_SEARCH_CONSOLE_AUTH_CONFIG_ID",
+  },
+  google_analytics: {
+    label: "Google Analytics",
+    toolkit: "google_analytics",
+    authConfigEnv: "COMPOSIO_ANALYTICS_AUTH_CONFIG_ID",
+  },
+  github: {
+    label: "GitHub",
+    toolkit: "github",
+    authConfigEnv: "COMPOSIO_GITHUB_AUTH_CONFIG_ID",
+  },
+} satisfies Record<
+  string,
+  { label: string; toolkit: string; authConfigEnv: string }
+>;
+export type Provider = keyof typeof providerRegistry;
+export const requiredProviders: Provider[] = ["google_search_console", "github"];
+export type Resource = { id: string; label: string };
+export class ConnectionError extends Error {
+  constructor(public readonly code: string) {
+    super(code);
+  }
+}
+export function parseProvider(value: unknown): Provider {
+  if (
+    value === "google_search_console" ||
+    value === "google_analytics" ||
+    value === "github"
+  )
+    return value;
+  throw new ConnectionError("invalid_provider");
+}
+export function isComposioConfigured(provider: Provider) {
+  return Boolean(
+    process.env.COMPOSIO_API_KEY &&
+    process.env[providerRegistry[provider].authConfigEnv],
+  );
+}
+function config(provider: Provider) {
+  const apiKey = process.env.COMPOSIO_API_KEY;
+  const authConfigId = process.env[providerRegistry[provider].authConfigEnv];
+  if (!apiKey || !authConfigId) throw new ConnectionError("not_configured");
+  return { apiKey, authConfigId };
+}
+function record(value: unknown): Record<string, unknown> {
+  if (typeof value !== "object" || value === null || Array.isArray(value))
+    throw new ConnectionError("connection_failed");
+  return Object.fromEntries(Object.entries(value));
+}
+function string(value: unknown): string {
+  if (typeof value !== "string" || !value)
+    throw new ConnectionError("connection_failed");
+  return value;
+}
+function array(value: unknown): unknown[] {
+  if (!Array.isArray(value)) throw new ConnectionError("connection_failed");
+  return value;
+}
+async function request(
+  provider: Provider,
+  path: string,
+  body?: unknown,
+): Promise<unknown> {
+  const { apiKey } = config(provider);
+  const response = await fetch(`https://backend.composio.dev/api/v3.1${path}`, {
+    method: body === undefined ? "GET" : "POST",
+    headers: { "x-api-key": apiKey, "Content-Type": "application/json" },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!response.ok)
+    throw new ConnectionError(
+      response.status === 401 || response.status === 403
+        ? "connection_revoked"
+        : "connection_failed",
+    );
+  return response.json();
+}
+export async function createConnectLink(
+  provider: Provider,
+  ownerId: UserId,
+  callbackUrl: string,
+) {
+  const result = record(
+    await request(provider, "/connected_accounts/link", {
+      auth_config_id: config(provider).authConfigId,
+      user_id: ownerId,
+      callback_url: callbackUrl,
+    }),
+  );
+  const redirectUrl = new URL(string(result.redirect_url));
+  if (
+    redirectUrl.protocol !== "https:" ||
+    redirectUrl.username ||
+    redirectUrl.password
+  )
+    throw new ConnectionError("connection_failed");
+  return {
+    accountId: string(result.connected_account_id),
+    redirectUrl: redirectUrl.href,
+  };
+}
+export async function assertAccount(
+  provider: Provider,
+  accountId: string,
+  ownerId: UserId,
+) {
+  const account = record(
+    await request(
+      provider,
+      `/connected_accounts/${encodeURIComponent(accountId)}`,
+    ),
+  );
+  if (
+    account.id !== accountId ||
+    account.user_id !== ownerId ||
+    record(account.auth_config).id !== config(provider).authConfigId ||
+    record(account.toolkit).slug !== providerRegistry[provider].toolkit ||
+    account.is_disabled === true ||
+    record(account.auth_config).is_disabled === true
+  ) {
+    throw new ConnectionError("connection_revoked");
+  }
+  if (account.status !== "ACTIVE") {
+    throw new ConnectionError(
+      account.status === "INITIATED" || account.status === "INITIALIZING"
+        ? "connection_pending"
+        : "connection_revoked",
+    );
+  }
+}
+async function proxy(
+  provider: Provider,
+  accountId: string,
+  ownerId: UserId,
+  endpoint: string,
+  body?: unknown,
+) {
+  const response = record(
+    await request(provider, "/tools/execute/proxy", {
+      connected_account_id: accountId,
+      user_id: ownerId,
+      endpoint,
+      method: body === undefined ? "GET" : "POST",
+      ...(body === undefined ? {} : { body }),
+    }),
+  );
+  if (
+    typeof response.status !== "number" ||
+    response.status < 200 ||
+    response.status >= 300
+  ) {
+    throw new ConnectionError(
+      response.status === 401 || response.status === 403
+        ? "connection_revoked"
+        : "resource_unavailable",
+    );
+  }
+  return response.data;
+}
+export async function listResources(
+  provider: Provider,
+  accountId: string,
+  ownerId: UserId,
+): Promise<Resource[]> {
+  await assertAccount(provider, accountId, ownerId);
+  if (provider === "github") {
+    const resources: Resource[] = [];
+    for (let page = 1; page <= 5; page++) {
+      const data = array(
+        await proxy(
+          provider,
+          accountId,
+          ownerId,
+          `https://api.github.com/user/repos?per_page=100&sort=updated&affiliation=owner,collaborator,organization_member&page=${page}`,
+        ),
+      );
+      resources.push(
+        ...data.map((entry) => {
+          const repo = record(entry);
+          return { id: string(repo.full_name), label: string(repo.full_name) };
+        }),
+      );
+      if (data.length < 100) return resources;
+    }
+    const overflow = array(
+      await proxy(
+        provider,
+        accountId,
+        ownerId,
+        "https://api.github.com/user/repos?per_page=1&sort=updated&affiliation=owner,collaborator,organization_member&page=501",
+      ),
+    );
+    if (overflow.length === 0) return resources;
+    throw new ConnectionError("resource_limit");
+  }
+  if (provider === "google_search_console") {
+    const data = record(
+      await proxy(
+        provider,
+        accountId,
+        ownerId,
+        "https://www.googleapis.com/webmasters/v3/sites",
+      ),
+    );
+    return array(data.siteEntry ?? [])
+      .filter((entry) => record(entry).permissionLevel !== "siteUnverifiedUser")
+      .map((entry) => {
+        const site = record(entry);
+        return { id: string(site.siteUrl), label: string(site.siteUrl) };
+      });
+  }
+  const resources: Resource[] = [];
+  let pageToken = "";
+  for (let page = 0; page < 5; page++) {
+    const endpoint = new URL(
+      "https://analyticsadmin.googleapis.com/v1beta/accountSummaries",
+    );
+    endpoint.searchParams.set("pageSize", "200");
+    if (pageToken) endpoint.searchParams.set("pageToken", pageToken);
+    const data = record(
+      await proxy(provider, accountId, ownerId, endpoint.href),
+    );
+    resources.push(
+      ...array(data.accountSummaries ?? []).flatMap((entry) =>
+        array(record(entry).propertySummaries ?? []).map((item) => {
+          const property = record(item);
+          return {
+            id: string(property.property),
+            label: `${string(property.displayName)} (${string(property.property)})`,
+          };
+        }),
+      ),
+    );
+    if (!data.nextPageToken) return resources;
+    pageToken = string(data.nextPageToken);
+  }
+  throw new ConnectionError("resource_limit");
+}
+export async function verifyResource(
+  provider: Provider,
+  accountId: string,
+  ownerId: UserId,
+  resourceId: string,
+) {
+  const resources = await listResources(provider, accountId, ownerId);
+  if (!resources.some((resource) => resource.id === resourceId))
+    throw new ConnectionError("resource_unavailable");
+  if (provider === "github") {
+    const path = resourceId.split("/").map(encodeURIComponent).join("/");
+    await proxy(
+      provider,
+      accountId,
+      ownerId,
+      `https://api.github.com/repos/${path}`,
+    );
+    await proxy(
+      provider,
+      accountId,
+      ownerId,
+      `https://api.github.com/repos/${path}/contents?per_page=1`,
+    );
+  } else if (provider === "google_search_console") {
+    const endDate = new Date(Date.now() - 3 * 86400000)
+      .toISOString()
+      .slice(0, 10);
+    await proxy(
+      provider,
+      accountId,
+      ownerId,
+      `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(resourceId)}/searchAnalytics/query`,
+      { startDate: endDate, endDate, rowLimit: 1 },
+    );
+  } else {
+    if (!/^properties\/\d+$/.test(resourceId))
+      throw new ConnectionError("resource_unavailable");
+    await proxy(
+      provider,
+      accountId,
+      ownerId,
+      `https://analyticsdata.googleapis.com/v1beta/${resourceId}:runReport`,
+      {
+        dateRanges: [{ startDate: "7daysAgo", endDate: "yesterday" }],
+        metrics: [{ name: "activeUsers" }],
+        limit: "1",
+      },
+    );
+  }
+}

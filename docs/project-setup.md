@@ -2,9 +2,9 @@
 
 ## Current state
 
-The owner supplied the Next.js application, shadcn components, Drizzle configuration and Neon connection setup. Developer skills and the database foundation are installed. The landing page, Google sign-in and private workspace are implemented. Connected onboarding, monitoring and the SEO agent are the next work.
+The owner supplied the Next.js application, shadcn components, Drizzle configuration and Neon connection setup. Developer skills and the database foundation are installed. The landing page, Google sign-in, private workspace and Composio onboarding are implemented. Monitoring and the SEO agent are the next work.
 
-The database defines users, owner workspaces, projects, connection records, background jobs and Better Auth's accounts, sessions and verifications. The foundation and Google auth migrations have been applied to the configured Neon database. Each migration was followed by `push`, which detected no further changes. The workspace has a responsive sidebar and account overview. Composio connections are not enabled yet.
+The database defines users, owner workspaces, projects, connection records, background jobs and Better Auth's accounts, sessions and verifications. The foundation and Google auth migrations have been applied to the configured Neon database. Each migration was followed by `push`, which detected no further changes. Connected onboarding reuses these tables and needs no migration.
 
 Use Bun for the existing application scripts. For authorized database work, follow the exact migration command order in `AGENTS.md`.
 
@@ -44,7 +44,19 @@ Run `bun run build`, `bun run typecheck`, `bun test tests/unit` and `bun run tes
 
 Browser verification covered the real Google callback in development and the production build, session persistence, returning-user redirects, sign-out, signed-out protection and responsive layouts at 320, 390 and 768 pixels plus the desktop viewport. The new code passes targeted lint. Full-repository lint still reports the two unchanged starter issues in `src/components/ui/carousel.tsx` and `src/hooks/use-mobile.ts`.
 
-The public landing page's interactive preview is illustrative. The signed-in workspace displays real account data and clearly marks the unimplemented reporting/repository connections as disconnected. The separate Composio onboarding flow remains the next step.
+The public landing page's interactive preview is illustrative. The signed-in workspace saves the website, starts separate Composio authorizations, lists accessible properties and repositories, and verifies each selected resource. Missing or inaccessible resources remain unfinished.
+
+## Composio onboarding
+
+The ignored `.env.local` also holds `COMPOSIO_API_KEY`, `COMPOSIO_SEARCH_CONSOLE_AUTH_CONFIG_ID`, `COMPOSIO_ANALYTICS_AUTH_CONFIG_ID` and `COMPOSIO_GITHUB_AUTH_CONFIG_ID`. The `pedicule` Composio project uses managed OAuth. Google configurations request reporting read access plus profile/email. GitHub requests `repo` and `read:user`; its OAuth grant covers accessible public and private repositories, while the app saves the chosen website repository. No repository changes run during onboarding.
+
+`src/lib/composio.ts` calls Composio API v3.1 hosted links and the authenticated proxy. Tokens stay with Composio. `src/lib/connections.ts` owns persisted onboarding and owner checks. Server actions in `src/app/dashboard/actions.ts` derive ownership from the authenticated session. The callback reads the stored connected account and verifies its upstream owner, toolkit, auth configuration and active status. Callback query parameters cannot supply an account or successful verification.
+
+Website saves use a database batch. Initial saves reuse the workspace UUID as the first project UUID to make concurrent submissions idempotent. Changing the website clears resource verification. Connection writes compare the stored attempt and a monotonic timestamp revision, so an older callback or resource check cannot overwrite a newer selection. GitHub and Analytics resource enumeration follows pagination with explicit caps instead of silently dropping choices.
+
+Selecting a resource performs a fresh list and a bounded provider read. Search Console queries one reporting row, Analytics requests a small report, and GitHub reads repository metadata and root contents. A successful empty Google report is valid. Search Console and GitHub must verify before the workspace advances to `questions`. Analytics is optional during onboarding and can be added later; it remains unfinished until a property verifies. Monitoring is a later phase. Browser reloads reconstruct progress from database rows.
+
+`tests/unit/connections.test.ts` exercises upstream contracts with controlled responses. `tests/database/onboarding.test.ts` uses real Neon rows and controlled provider responses to verify owner isolation, resume, resource rejection, stale requests, concurrent intake and completion. These tests do not replace live provider consent and verification.
 
 ## Product decisions
 
@@ -73,7 +85,7 @@ The public landing page's interactive preview is illustrative. The signed-in wor
 
 1. Sign in with Google and enter the website URL.
 2. Review the suggested brand facts and target market.
-3. Connect Google for reporting through Composio, selecting Search Console and Analytics properties.
+3. Connect Google for reporting through Composio and select Search Console. Select Analytics too if it is set up, or add it later.
 4. Connect GitHub through Composio and select the website repository. Show any missing permission or resource selection clearly.
 5. Review monitoring questions and complete the model-access setup.
 6. Start the first review; background workers continue if the browser closes.
