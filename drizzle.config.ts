@@ -1,13 +1,17 @@
-import { config } from 'dotenv';
+import { loadEnvConfig } from "@next/env";
 import { defineConfig } from "drizzle-kit";
 
-config({ path: '.env' });
+loadEnvConfig(process.cwd());
+
+if (!process.env.DATABASE_URL) {
+  throw new Error("DATABASE_URL environment variable is not set");
+}
 
 export default defineConfig({
-  schema: "./app/config/schema.ts",
-  out: "./migrations",
+  schema: "./src/db/schema.ts",
+  out: "./src/db/migrations",
   dialect: "postgresql",
   dbCredentials: {
-    url: process.env.DATABASE_URL as string,
+    url: process.env.DATABASE_URL,
   },
 });

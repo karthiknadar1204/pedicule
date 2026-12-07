@@ -41,11 +41,13 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 ## Pedicule
 
-Build on this existing Next.js, shadcn, Drizzle and Neon starter. The current request is skill setup and planning; begin application implementation when the owner requests it. Keep dependency changes tied to that implementation.
+Build on this existing Next.js, shadcn, Drizzle and Neon starter. Phase 1 implementation is authorized. Keep dependency changes tied to that implementation.
 
 Product decisions and build order are in `docs/project-setup.md`. Read that file before implementing auth, onboarding, monitoring, connections or the SEO agent.
 
 ### Database changes
+
+Follow the owner's Nura conventions: application code lives in `src/`; the shared Neon/Drizzle client is `src/db/client.ts`, table definitions are `src/db/schema.ts`, and migration files live in `src/db/migrations/`. Read `process.env.DATABASE_URL` directly with a missing-variable check. The root Drizzle config loads Next.js environment files using `@next/env`. Do not add URL rewriting, alternate connection variables or a custom configuration layer without a concrete requirement.
 
 For an authorized schema change, generate and review versioned migration SQL when needed. Run these commands in the owner's required order, stopping if the first command fails:
 

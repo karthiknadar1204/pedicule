@@ -2,9 +2,32 @@
 
 ## Current state
 
-The owner supplied the Next.js application, shadcn components, Drizzle configuration and Neon connection setup. This setup adds developer skills and project instructions. Authentication, integrations, monitoring and the SEO agent are planned work. No database command has been run for this setup.
+The owner supplied the Next.js application, shadcn components, Drizzle configuration and Neon connection setup. Developer skills are installed. Phase 1 is in progress; authentication, integrations, monitoring and the SEO agent are planned work.
+
+The database foundation defines users, owner workspaces, projects, connection records and background job records. Its initial migration has been applied to the configured Neon database; the following `push` detected no further changes. The application shell and sidebar are still pending in phase 1. No sign-in or connected-account flow is active yet.
 
 Use Bun for the existing application scripts. For authorized database work, follow the exact migration command order in `AGENTS.md`.
+
+## Source conventions
+
+Follow the organization in the owner's [Nura backend](https://github.com/karthiknadar1204/nura/tree/main/nura/src), using Next.js routes for this application:
+
+```text
+src/
+  app/          Next.js pages, layouts and API routes
+  components/   Application UI and existing shadcn components
+  hooks/        React hooks
+  lib/          Shared utilities
+  db/
+    client.ts   Shared Neon/Drizzle client
+    schema.ts   Drizzle tables
+    queries.ts  Owner-scoped reads
+    migrations/ Generated migration files
+```
+
+Keep environment and configuration files at the repository root. Put `DATABASE_URL` in the ignored `.env.local` file. Next.js loads it for the app; `@next/env` loads it for Drizzle commands. Both use that value directly. No custom URL parser or pooler-host rewriting is needed. Pedicule uses Drizzle 1.0's `drizzle({ client: sql })` form; Nura's older Drizzle version uses a different function signature.
+
+Add feature folders, `queue/` and `workers/` when their features are implemented, following Nura's separation of feature logic, queue definitions and worker processes. Keep Next.js route handlers in `src/app/api/`.
 
 ## Product decisions
 
