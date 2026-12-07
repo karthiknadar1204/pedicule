@@ -41,7 +41,7 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 ## Pedicule
 
-Build on this existing Next.js, shadcn, Drizzle and Neon starter. Phase 1 implementation is authorized. Keep dependency changes tied to that implementation.
+Build on this existing Next.js, shadcn, Drizzle and Neon starter. Keep dependency changes tied to the requested implementation.
 
 Product decisions and build order are in `docs/project-setup.md`. Read that file before implementing auth, onboarding, monitoring, connections or the SEO agent.
 

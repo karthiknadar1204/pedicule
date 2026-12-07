@@ -13,10 +13,12 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@better-auth/drizzle-adapter": "^1.7.30",
     "@neondatabase/serverless": "^1.2.2",
     "@next/env": "16.5.1",
     "@shadcn/react": "^0.3.1",
     "@tabler/icons-react": "^3.55.0",
+    "better-auth": "^1.7.30",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
     "cn": "^0.5.2",

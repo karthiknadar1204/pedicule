@@ -2,9 +2,9 @@
 
 ## Current state
 
-The owner supplied the Next.js application, shadcn components, Drizzle configuration and Neon connection setup. Developer skills are installed. Phase 1 is in progress; authentication, integrations, monitoring and the SEO agent are planned work.
+The owner supplied the Next.js application, shadcn components, Drizzle configuration and Neon connection setup. Developer skills and the database foundation are installed. The landing page, Google sign-in and private workspace are implemented. Connected onboarding, monitoring and the SEO agent are the next work.
 
-The database foundation defines users, owner workspaces, projects, connection records and background job records. Its initial migration has been applied to the configured Neon database; the following `push` detected no further changes. The application shell and sidebar are still pending in phase 1. No sign-in or connected-account flow is active yet.
+The database defines users, owner workspaces, projects, connection records, background jobs and Better Auth's accounts, sessions and verifications. The foundation and Google auth migrations have been applied to the configured Neon database. Each migration was followed by `push`, which detected no further changes. The workspace has a responsive sidebar and account overview. Composio connections are not enabled yet.
 
 Use Bun for the existing application scripts. For authorized database work, follow the exact migration command order in `AGENTS.md`.
 
@@ -15,6 +15,7 @@ Follow the organization in the owner's [Nura backend](https://github.com/karthik
 ```text
 src/
   app/          Next.js pages, layouts and API routes
+  auth/         Better Auth server, browser client and session check
   components/   Application UI and existing shadcn components
   hooks/        React hooks
   lib/          Shared utilities
@@ -28,6 +29,22 @@ src/
 Keep environment and configuration files at the repository root. Put `DATABASE_URL` in the ignored `.env.local` file. Next.js loads it for the app; `@next/env` loads it for Drizzle commands. Both use that value directly. No custom URL parser or pooler-host rewriting is needed. Pedicule uses Drizzle 1.0's `drizzle({ client: sql })` form; Nura's older Drizzle version uses a different function signature.
 
 Add feature folders, `queue/` and `workers/` when their features are implemented, following Nura's separation of feature logic, queue definitions and worker processes. Keep Next.js route handlers in `src/app/api/`.
+
+## Running and verifying auth
+
+Use `bun run dev --hostname 127.0.0.1 --port 3000`, then open `http://localhost:3000`. Use the `localhost` URL for Google sign-in, matching its configured callback.
+
+The ignored `.env.local` holds `DATABASE_URL`, `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. `.env.example` lists their names without credentials. Keep the Better Auth secret stable: it signs sessions and encrypts stored Google tokens.
+
+Google Cloud project: `pedicule-517016`. The OAuth client is **Pedicule local development**, with origin `http://localhost:3000` and callback `http://localhost:3000/api/auth/callback/google`. The app is External / Testing, with the owner's account configured as a test user. Production needs its real domain, matching callback and branding/privacy configuration before publishing; no production domain has been configured.
+
+`src/auth/server.ts` uses the shared Drizzle client and explicitly maps the existing table names to Better Auth. Google receives only the default email/profile/OpenID scopes, with online access and no inclusion of previous grants. Session creation provisions the owner's workspace with a unique-owner conflict check. `src/auth/session.ts` checks the actual session on the server before the private workspace reads owner-scoped data. Session reads in React components wait for `connection()` inside Suspense, so Next.js does not run the external auth/database call during speculative prerendering. No auth result is shared through a global data cache.
+
+Run `bun run build`, `bun run typecheck`, `bun test tests/unit` and `bun run test:db`. Database tests use temporary, uniquely named fixture accounts and delete only their own data. Auth tests use Better Auth's test utilities in the test file only; production auth has no test plugin. They cover signed, tampered, expired and revoked sessions, single-workspace provisioning, untrusted origins and unsafe redirects.
+
+Browser verification covered the real Google callback in development and the production build, session persistence, returning-user redirects, sign-out, signed-out protection and responsive layouts at 320, 390 and 768 pixels plus the desktop viewport. The new code passes targeted lint. Full-repository lint still reports the two unchanged starter issues in `src/components/ui/carousel.tsx` and `src/hooks/use-mobile.ts`.
+
+The public landing page's interactive preview is illustrative. The signed-in workspace displays real account data and clearly marks the unimplemented reporting/repository connections as disconnected. The separate Composio onboarding flow remains the next step.
 
 ## Product decisions
 
