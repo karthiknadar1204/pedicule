@@ -1,0 +1,70 @@
+# Pedicule setup and build order
+
+## Current state
+
+The owner supplied the Next.js application, shadcn components, Drizzle configuration and Neon connection setup. This setup adds developer skills and project instructions. Authentication, integrations, monitoring and the SEO agent are planned work. No database command has been run for this setup.
+
+Use Bun for the existing application scripts. For authorized database work, follow the exact migration command order in `AGENTS.md`.
+
+## Product decisions
+
+- Next.js, shadcn, Neon Postgres and Drizzle are the existing foundation.
+- Better Auth handles Google sign-in; one private owner workspace initially.
+- Prompt for Google reporting and GitHub connections during initial onboarding, before the first review.
+- Composio handles Search Console, Google Analytics and GitHub authorizations. Store connection references against the owner and selected project resources. A separate reporting grant can use the same Google account as sign-in.
+- Retain Lettertrace's model API monitoring approach and provider-key/trial pattern initially. Identify the actual model and measurement surface in every run. DataForSEO is outside the first release.
+- The app supplies analysis and SEO agent models with strict per-account usage caps.
+- Redis and BullMQ coordinate background work; a persistent worker executes it. Neon stores project state, evidence, jobs, approvals and history.
+- Run repository edits and checks in an isolated checkout. An owner reviews the concrete change before publication. Record deployment separately and verify live URLs.
+- Public Markdown and root `llms.txt` are required content deliverables from the owner's SEO workflow; exclude private content and keep the public formats synchronized.
+
+## Build in this order
+
+1. **Foundation:** inspect the installed Next.js guides, retain the starter, define owner/project/job records and the application navigation. Verify ownership boundaries and the database workflow.
+2. **Auth and connected onboarding:** implement Google sign-in with Better Auth, resume-safe onboarding, website intake and Composio prompts for Search Console, Analytics and GitHub. Select properties and a repository, then perform a bounded read to verify access. Prepare production OAuth callbacks, branding and applicable review early.
+3. **Lettertrace-style monitoring:** port the portable question, provider-call, answer analysis and reporting logic from the audited Lettertrace revision. Preserve reviewed questions and model settings for each run, separate branded checks, retain sources and show partial failures accurately. Move execution into BullMQ workers rather than copying Supabase auth or cron infrastructure.
+4. **Google reporting:** sync the selected properties' search and analytics reports. Record scopes, date windows, freshness and missing data. Keep visits, conversions and model mention rates distinct.
+5. **SEO skill runner:** package a pinned, selected runtime version of `launch-app-seo` and its required references. Add site inspection, public research and connected-data tools. Preserve the baseline, confirm product facts, select one useful action and produce a reviewable draft. Record the skill version and evidence.
+6. **GitHub changes and approvals:** create an isolated checkout, prepare a branch and draft PR, run relevant checks and show the exact diff and preview. Apply approval to the reviewed revision. Follow repository merge/deployment rules and verify the signed-out live result.
+7. **Recurrence and alerts:** prove one manual end-to-end run, then enable owner-selected monitoring and SEO review schedules. Enforce usage limits, retries and duplicate prevention. Alert on review requests, meaningful findings and failures. Optional Google-owned Apps Script delivery is a later extension; routine reporting needs no customer-installed CLI.
+8. **Beta verification:** test two-owner separation, revoked access, wrong properties, empty reports, interrupted jobs, rejected changes and deployment failures. Verify production OAuth and alert receipt, then invite a small beta.
+
+## Customer walkthrough
+
+1. Sign in with Google and enter the website URL.
+2. Review the suggested brand facts and target market.
+3. Connect Google for reporting through Composio, selecting Search Console and Analytics properties.
+4. Connect GitHub through Composio and select the website repository. Show any missing permission or resource selection clearly.
+5. Review monitoring questions and complete the model-access setup.
+6. Start the first review; background workers continue if the browser closes.
+7. Inspect saved model answers, competitors, sources and available Google data.
+8. Open an SEO proposal, confirm facts and request a draft.
+9. Review the preview, checks and PR, then approve, reject or request changes.
+10. Follow publication, live verification, subsequent measurements and the next useful action.
+
+The onboarding prompts are part of step 1's first session. The customer should not discover required connections only after trying to run an agent. Missing historical data can remain visible while independent monitoring continues.
+
+Keep navigation compact: Overview; AI visibility with questions, competitors and sources; Google performance; SEO agent; Approvals; Activity and alerts; Connections; Settings.
+
+## Developer skill sources
+
+Canonical project copies are in `.agents/skills/`. Read the applicable skill and its referenced resources when a task uses it. The source manifest records exact revisions, local names, adaptations and content hashes.
+
+| Source | Installed scope |
+| --- | --- |
+| [Anthropic skills](https://github.com/anthropics/skills) | `frontend-design`, the relevant design reference |
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | `design-taste-frontend`, including bundled references, scripts and assets |
+| [Hallmark](https://github.com/Nutlope/hallmark) | `hallmark`, including bundled references and scripts |
+| [Impeccable](https://impeccable.style/#why) and [source](https://github.com/pbakaus/impeccable) | The project-local Codex `impeccable` skill and launcher |
+| [Matt Pocock skills](https://github.com/mattpocock/skills) | 31 published engineering, productivity and miscellaneous skills |
+| [Pstack](https://github.com/backnotprop/pstack) | 60 skills, dependencies, help guides and agent-role references |
+
+Matt's `tdd` and `teach` are installed as `matt-tdd` and `matt-teach` to preserve both implementations. References to those commands within Matt's skills use the local names. User-invoked skills have a Codex policy preserving explicit invocation.
+
+Use the existing shadcn components and a deliberate dashboard design system. Taste's marketing-page defaults are references for applicable public surfaces; this authenticated application requires server-backed routes. Choose one leading design workflow for a task and use other references for focused review.
+
+The setup copies skills; it does not run their design initializers, install native hooks, enable background automations or configure external model accounts. Impeccable's launcher may obtain its engine on first use; its optional telemetry/catalog behavior can be disabled through its documented settings. Taste's bundled scripts require Node 22+ and Chromium when used; optional integrations and image generation may require their own access.
+
+The customer-facing SEO agent will use the owner's [launch-app-seo](https://github.com/karthiknadar1204/Backend_Notes/tree/main/.agents/skills/launch-app-seo) workflow and applicable [seo-tooling-setup](https://github.com/karthiknadar1204/Backend_Notes/tree/main/.agents/skills/seo-tooling-setup) procedures. Packaging that runtime is phase 5, separate from installing developer skills here.
+
+To update skills, fetch the chosen upstream revision, review the diff, reinstall into staging and preserve the recorded name/link adaptations and licences. Update the manifest hashes after review. The custom provenance manifest is not an auto-update mechanism or a `skills.sh` lock file.

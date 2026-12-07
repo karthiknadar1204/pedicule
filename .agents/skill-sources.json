@@ -1,0 +1,1093 @@
+{
+  "version": 1,
+  "description": "Pinned project-local developer skills; this is a Pedicule provenance manifest, not a skills.sh lock file.",
+  "sources": [
+    {
+      "id": "anthropic",
+      "repo": "anthropics/skills",
+      "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    },
+    {
+      "id": "taste",
+      "repo": "Leonxlnx/taste-skill",
+      "ref": "952435f63acece7d2fcb4b4d3c1786c1c43603e0"
+    },
+    {
+      "id": "hallmark",
+      "repo": "Nutlope/hallmark",
+      "ref": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
+    },
+    {
+      "id": "matt",
+      "repo": "mattpocock/skills",
+      "ref": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4"
+    },
+    {
+      "id": "pstack",
+      "repo": "backnotprop/pstack",
+      "ref": "691e25858516d00395fa70fd601a57e72fe09fb1"
+    },
+    {
+      "id": "impeccable",
+      "repo": "pbakaus/impeccable",
+      "ref": "d94baf8aebc4a470f0e81cddcb0795d7bf4b76a8"
+    }
+  ],
+  "skills": [
+    {
+      "name": "frontend-design",
+      "source": "anthropics/skills",
+      "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "upstreamPath": "skills/frontend-design",
+      "upstreamSkillBlob": "a5333457c414d20d625f307df945842c0952ecc3",
+      "localPath": ".agents/skills/frontend-design",
+      "localChanges": [],
+      "fileCount": 2,
+      "contentSha256": "ff72963e3ba75a5f778feaad16dc3b8813a53c8d278caa86d83e325c1718b936"
+    },
+    {
+      "name": "design-taste-frontend",
+      "source": "Leonxlnx/taste-skill",
+      "revision": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "upstreamPath": "skills/taste-skill",
+      "upstreamSkillBlob": "7dc7a9fed097364515581a28ec45ef955620eede",
+      "localPath": ".agents/skills/design-taste-frontend",
+      "localChanges": [],
+      "fileCount": 1632,
+      "contentSha256": "3ab15fbcec6f8cc4c7a385508e612ec960fd904beeb466a8e9b1fa6e3cf6f888"
+    },
+    {
+      "name": "hallmark",
+      "source": "Nutlope/hallmark",
+      "revision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "upstreamPath": "skills/hallmark",
+      "upstreamSkillBlob": "d27771723e827baa5e2b34d01492783a42df9174",
+      "localPath": ".agents/skills/hallmark",
+      "localChanges": [],
+      "fileCount": 187,
+      "contentSha256": "89b454c76f5824a58e9b47ad594fd2a0d6e8204ac212fbcfd7d9006210fd0740"
+    },
+    {
+      "name": "ask-matt",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/ask-matt",
+      "upstreamSkillBlob": "8d6256be93d5ab480a61351c63ea23d3261dfd8a",
+      "localPath": ".agents/skills/ask-matt",
+      "localChanges": [
+        "SKILL.md"
+      ],
+      "fileCount": 4,
+      "contentSha256": "b927e100d68d7ae020108cf25f7db964bb445f99b1e11db8745e34fb51ad57da"
+    },
+    {
+      "name": "code-review",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/code-review",
+      "upstreamSkillBlob": "6a5906e2d1592602aee7f72e4d36f9f52e5ad6d0",
+      "localPath": ".agents/skills/code-review",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "d0443f1759271f0f1a689431f2f91f166aa1d3b021301603bec4bb2b847a8d1f"
+    },
+    {
+      "name": "codebase-design",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/codebase-design",
+      "upstreamSkillBlob": "3f63c8146dd2604b419c929e9876b90c30d410e9",
+      "localPath": ".agents/skills/codebase-design",
+      "localChanges": [],
+      "fileCount": 5,
+      "contentSha256": "5910db31cfeb62acfc21ce85514e4fa8e022d38030327a6f9d6c3de9b766672d"
+    },
+    {
+      "name": "diagnosing-bugs",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/diagnosing-bugs",
+      "upstreamSkillBlob": "d039541ddd1c46e6ddbd662fe99d49b686fc5e12",
+      "localPath": ".agents/skills/diagnosing-bugs",
+      "localChanges": [],
+      "fileCount": 4,
+      "contentSha256": "4bc4bb090f12edf8c447585b76420b13c626f60b79e49e72e94897f9c3c6822d"
+    },
+    {
+      "name": "domain-modeling",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/domain-modeling",
+      "upstreamSkillBlob": "310b16e0b7147a1f566921273829574c11e02b39",
+      "localPath": ".agents/skills/domain-modeling",
+      "localChanges": [],
+      "fileCount": 5,
+      "contentSha256": "20cfdb68ffcf5ee7edcad51303ef37b20f5f757bb5900f1793dba50afb260bc4"
+    },
+    {
+      "name": "grill-with-docs",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/grill-with-docs",
+      "upstreamSkillBlob": "62b9efb6f991d1b229adee7506962f13ced0c499",
+      "localPath": ".agents/skills/grill-with-docs",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "52071ec98b7d163df84a525d7f1e6413adcde27eaf4c63c1b7c02e85cd8c8279"
+    },
+    {
+      "name": "implement-spec",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/implement-spec",
+      "upstreamSkillBlob": "df8aaa393c2e704f10fddff348fb4699d3d31887",
+      "localPath": ".agents/skills/implement-spec",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "9bf09a069b2c6c70de5a79d4729f140ec6f93ba937cd08c558465f19c8d81620"
+    },
+    {
+      "name": "implement",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/implement",
+      "upstreamSkillBlob": "0bdad7612a70fdf6f6dbd7be50eac9f6969a2318",
+      "localPath": ".agents/skills/implement",
+      "localChanges": [
+        "SKILL.md"
+      ],
+      "fileCount": 3,
+      "contentSha256": "6683d22b4b5129e6426479c71868eab97aa6f9b80e485a6fa6d4dc8495cd2a56"
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/improve-codebase-architecture",
+      "upstreamSkillBlob": "db3607813c0ed43f546253376f7389a091f39ca7",
+      "localPath": ".agents/skills/improve-codebase-architecture",
+      "localChanges": [],
+      "fileCount": 4,
+      "contentSha256": "62ca8ec02ab453c022a10b7d9fb189a952713d9c849c84fbd0bbd5f26555190f"
+    },
+    {
+      "name": "pr",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/pr",
+      "upstreamSkillBlob": "84dd4fb2f068e9f6282690235d20dd505b418119",
+      "localPath": ".agents/skills/pr",
+      "localChanges": [],
+      "fileCount": 4,
+      "contentSha256": "dd538fb691016b65801845b348774ffb8820afda3a830a273346fb3ed82335bc"
+    },
+    {
+      "name": "prototype",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/prototype",
+      "upstreamSkillBlob": "ef68f24204c3062ddf76c6450f7fa0713854f77d",
+      "localPath": ".agents/skills/prototype",
+      "localChanges": [],
+      "fileCount": 5,
+      "contentSha256": "14641974d9aed823bc4716cbda0a8c18acc7dc3a8d42965addb14758ab0593ba"
+    },
+    {
+      "name": "research",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/research",
+      "upstreamSkillBlob": "ffc9eb89849cc4cf74962ce93d786ffd17c6a5dc",
+      "localPath": ".agents/skills/research",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "dcc1ced8ab388e323d409824f9c69547b3ace07644382174cf481772c86829b1"
+    },
+    {
+      "name": "retro",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/retro",
+      "upstreamSkillBlob": "9b22ff709f52cb435371bf75dfafca6fd4d1220d",
+      "localPath": ".agents/skills/retro",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "56a45dc84a0bfe377ce35d8712180ced0b946651ea671d21cd955b8cd201a2ad"
+    },
+    {
+      "name": "setup-matt-pocock-skills",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/setup-matt-pocock-skills",
+      "upstreamSkillBlob": "200b2da1d7b759971d3c2fa9a2f4aabfe671c9e0",
+      "localPath": ".agents/skills/setup-matt-pocock-skills",
+      "localChanges": [],
+      "fileCount": 8,
+      "contentSha256": "8182bc7894af03c5d62e78728d8d25531b21d0f10161e2fd3e3b0c3f6b90051d"
+    },
+    {
+      "name": "matt-tdd",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/tdd",
+      "upstreamSkillBlob": "01eadaa34e7c9a63a67d6dc3cce1cc81b0e49985",
+      "localPath": ".agents/skills/matt-tdd",
+      "localChanges": [
+        "SKILL.md"
+      ],
+      "fileCount": 5,
+      "contentSha256": "afc86d8f18b924724687dc0ccb5aa10cb714fa8df2271b9c7136369a1306fcf3"
+    },
+    {
+      "name": "to-spec",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/to-spec",
+      "upstreamSkillBlob": "3f52599ae2a4347aee5a07432c2707518e691a7f",
+      "localPath": ".agents/skills/to-spec",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "3ee6a7e586b41a4c5063308d39b001fb90c9f89c7b99f98cbfb66ab4ddec6a7c"
+    },
+    {
+      "name": "to-tickets",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/to-tickets",
+      "upstreamSkillBlob": "a31c1a46a74faf3c423578f8d5edd529f6be36d6",
+      "localPath": ".agents/skills/to-tickets",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "f931324aec5549a234fd1f0d9294c13fd578eb77c777e93d4ddda4785d56bd96"
+    },
+    {
+      "name": "triage",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/triage",
+      "upstreamSkillBlob": "3fd5617e906cf9b71a6b17424791adb905fc248b",
+      "localPath": ".agents/skills/triage",
+      "localChanges": [],
+      "fileCount": 5,
+      "contentSha256": "8128b78998e48fb4be91309fdb08fbacaf986b94bd4af656d549252a7a96adee"
+    },
+    {
+      "name": "wayfinder",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/wayfinder",
+      "upstreamSkillBlob": "ae9a3a3884a978e7661e65bf3b08c30699659e27",
+      "localPath": ".agents/skills/wayfinder",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "26ec6666c940130209e5b4607fba88e9db4a10842ba970a02d2a1e469cb34d46"
+    },
+    {
+      "name": "wizard",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/engineering/wizard",
+      "upstreamSkillBlob": "c4294ad8298b9b95fc727496b1b802b1f7363fba",
+      "localPath": ".agents/skills/wizard",
+      "localChanges": [],
+      "fileCount": 4,
+      "contentSha256": "67d0bafd42ec62f80cdc525e5faf19abf0a529c0dce1c82647ef7ea856f62501"
+    },
+    {
+      "name": "git-guardrails-claude-code",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/misc/git-guardrails-claude-code",
+      "upstreamSkillBlob": "58bcdd875b164093b95f436fa32a65c6cb5eb572",
+      "localPath": ".agents/skills/git-guardrails-claude-code",
+      "localChanges": [],
+      "fileCount": 4,
+      "contentSha256": "b396c128f75a6bd79502207238287140e2fcae3797ff797d31697d31cdabf65f"
+    },
+    {
+      "name": "migrate-to-shoehorn",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/misc/migrate-to-shoehorn",
+      "upstreamSkillBlob": "ae4f965e204fc93cedbc4e2c306e92829d93f800",
+      "localPath": ".agents/skills/migrate-to-shoehorn",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "bff62407180274239a482ee2dc356570d3f999d21f0d11b83de0502beb78b6bb"
+    },
+    {
+      "name": "scaffold-exercises",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/misc/scaffold-exercises",
+      "upstreamSkillBlob": "d87df28e7d8abb4e57ecc6e47d71c274d16054c7",
+      "localPath": ".agents/skills/scaffold-exercises",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "85c2269063e56ade1208e11b4963504e8d16371d7c3c0224151c9840f1814da5"
+    },
+    {
+      "name": "setup-pre-commit",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/misc/setup-pre-commit",
+      "upstreamSkillBlob": "1b9708168263067adb4684d06ebb8f4ccfe9682c",
+      "localPath": ".agents/skills/setup-pre-commit",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "6865cb485ee315f9f65e4615404a523e1f9f64c3bec019ec78ecb49ccae8b433"
+    },
+    {
+      "name": "grill-me",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/productivity/grill-me",
+      "upstreamSkillBlob": "3947ff9c4ad980d14fc07fccbf659d47c114e81d",
+      "localPath": ".agents/skills/grill-me",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "7c3ab346c289ab6b0bc912d237b06de1af5a9fc5844721ea1d506380611106f4"
+    },
+    {
+      "name": "grilling",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/productivity/grilling",
+      "upstreamSkillBlob": "692b3210bcb2cfc964038c543634898fd20fe0ae",
+      "localPath": ".agents/skills/grilling",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "79914d17eea3ea465c0ea26ef7079265b1f294fd6cfe4ffb60656fb48a5663ce"
+    },
+    {
+      "name": "handoff",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/productivity/handoff",
+      "upstreamSkillBlob": "d71825f2bcfb10e2f60ef00866952c9d28213584",
+      "localPath": ".agents/skills/handoff",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "acb5259a8e7d19fd672462e872d70047b932bdcd7302b649d87cf8105371761b"
+    },
+    {
+      "name": "matt-teach",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/productivity/teach",
+      "upstreamSkillBlob": "493fa3bae0dada971c4dfb965790e56920b1dced",
+      "localPath": ".agents/skills/matt-teach",
+      "localChanges": [
+        "SKILL.md"
+      ],
+      "fileCount": 6,
+      "contentSha256": "54089b73ea48ebed4a8ac0b3f63953802ba9a8597f1e07b2a80375f035883382"
+    },
+    {
+      "name": "to-questionnaire",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/productivity/to-questionnaire",
+      "upstreamSkillBlob": "dadd0c00d6a350acaa15bb9ca1b96b20ead684ca",
+      "localPath": ".agents/skills/to-questionnaire",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "2c6b3cf994fb3b8fd5dfe6e103ada291a17651906a537d99f9c661afcc56cdc9"
+    },
+    {
+      "name": "wait-what",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/productivity/wait-what",
+      "upstreamSkillBlob": "9b15cd1a7dda0854ca093e29e3e0de57e241b2ac",
+      "localPath": ".agents/skills/wait-what",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "edf94e4a1a62cd9b4630ca7859b50d9738558c8bf32f361ee6fd35192664bcce"
+    },
+    {
+      "name": "writing-for-agents",
+      "source": "mattpocock/skills",
+      "revision": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "upstreamPath": "skills/productivity/writing-for-agents",
+      "upstreamSkillBlob": "a37608daf6e835e767deecfb498facecaaba82ba",
+      "localPath": ".agents/skills/writing-for-agents",
+      "localChanges": [],
+      "fileCount": 4,
+      "contentSha256": "685475a6354e1c7676d1048b8e557448f9162257cb4b981ed77d48241bc4743c"
+    },
+    {
+      "name": "architect",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/architect",
+      "upstreamSkillBlob": "0c1a1338ff46497bf9086abab9dd9c44d244cd66",
+      "localPath": ".agents/skills/architect",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "97ca09f23b7c0920109444b1c54f2dec298e2cbbb75fa961e1e67253ade5dc73"
+    },
+    {
+      "name": "arena",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/arena",
+      "upstreamSkillBlob": "1cdad31a08df518f9640d44f85d6cb442ffb2f0c",
+      "localPath": ".agents/skills/arena",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "4351bb0a55cc91ff8cc16ad9472180bdd7ed986e9bb7a04ac261fd3ed24dcaf5"
+    },
+    {
+      "name": "automate-me",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/automate-me",
+      "upstreamSkillBlob": "c316d723475091312b39e833d3fec1c9e65c0312",
+      "localPath": ".agents/skills/automate-me",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "a19977bbd5ffe124be73d2d65740f9f0ae8d1f39141026c11ae6a551b60b161b"
+    },
+    {
+      "name": "benchmark-checklist",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/benchmark-checklist",
+      "upstreamSkillBlob": "88546fa684c003625a13d61b975ced97b8fcb90e",
+      "localPath": ".agents/skills/benchmark-checklist",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "55580a522378a7948e5df15f0ff9f20728678199cdff1109074d9247d97eb828"
+    },
+    {
+      "name": "blast-radius",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/blast-radius",
+      "upstreamSkillBlob": "1f5c95140597b8aa42fadf165e1aa0bca01639ff",
+      "localPath": ".agents/skills/blast-radius",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "6761e83449692b96d2b0d11f59146aed717bb989d45bb1fea979bc494629c105"
+    },
+    {
+      "name": "bro",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/bro",
+      "upstreamSkillBlob": "b1701b778639c08bfc306291d70170c525c66a68",
+      "localPath": ".agents/skills/bro",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "02824e4738dfe46da7e62431776c25c6dfbfea456a25bbeb3653f863328797e4"
+    },
+    {
+      "name": "correct",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/correct",
+      "upstreamSkillBlob": "c45e06f48a0982ae19f92c6e83a8cd05988097a3",
+      "localPath": ".agents/skills/correct",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "3ea006af3c50136d6fb82d7083841fff93fadc89ab0ff5bef877840c3e23e324"
+    },
+    {
+      "name": "create-formal-verification-skill",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/create-formal-verification-skill",
+      "upstreamSkillBlob": "92f7aa4fa966b857dd7fcc994b3c59650767c878",
+      "localPath": ".agents/skills/create-formal-verification-skill",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "aa6b48e18c475bff5ad19c62c490222a199f52b472b4495cc40c41339e1167d6"
+    },
+    {
+      "name": "create-verification-skill",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/create-verification-skill",
+      "upstreamSkillBlob": "442292dc607c81a421a2714066c14a338e061500",
+      "localPath": ".agents/skills/create-verification-skill",
+      "localChanges": [],
+      "fileCount": 6,
+      "contentSha256": "6fb5edb52e6f416103b98ab1cab94aff13ce926e9368a7035652f144768c7bf9"
+    },
+    {
+      "name": "figure-it-out",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/figure-it-out",
+      "upstreamSkillBlob": "625a53c4d8be54dcca071952859aeaa1e0ccff9c",
+      "localPath": ".agents/skills/figure-it-out",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "daa3f58fe58d07418b1463085ff4e2c045e36ef2c8b2d0cdde8b384881bf838b"
+    },
+    {
+      "name": "how",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/how",
+      "upstreamSkillBlob": "f1bcf012d95276150b2429ee1eed72bd095f30e1",
+      "localPath": ".agents/skills/how",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "03041b4285a21e7da1f762fbdfd7e72c319f473b6598f0b637e1c44db3871a98"
+    },
+    {
+      "name": "in-your-own-words",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/in-your-own-words",
+      "upstreamSkillBlob": "4b2a476a9017863032c8dba9d12f0a2026943292",
+      "localPath": ".agents/skills/in-your-own-words",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "33c11137256db6165f0db139fe1f153f6c8d93aaaadd3e03c77f08a141654200"
+    },
+    {
+      "name": "interrogate",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/interrogate",
+      "upstreamSkillBlob": "7d9674b72b159e6c4ff5e6c177f583680b935242",
+      "localPath": ".agents/skills/interrogate",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "da0b3e1ec511b074db90403c42f0cfdd99b8dd90b24b91a243f3b3f721c317ef"
+    },
+    {
+      "name": "ketchup-video",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/ketchup-video",
+      "upstreamSkillBlob": "c0c614288dea9f413a418064d7e7d37791dd9e5e",
+      "localPath": ".agents/skills/ketchup-video",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "7cd49bd620a381415bb1a939011ab237d079251e9dd505bc6cd0f52454bf97b6"
+    },
+    {
+      "name": "ketchup",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/ketchup",
+      "upstreamSkillBlob": "667af54bf460173288738ad88c5b83f79b3fa35e",
+      "localPath": ".agents/skills/ketchup",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "d2625aa6308f4029462c48222922e9ab9f73940000ea70e760fd6465cd2572e5"
+    },
+    {
+      "name": "maintain-formal-verification-skill",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/maintain-formal-verification-skill",
+      "upstreamSkillBlob": "5d2f7f2228a3b771ca5b03124fc265ddfc53c5fc",
+      "localPath": ".agents/skills/maintain-formal-verification-skill",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "d29d67bdb8b6cd6261135f770ecb7afdaf9459493e3e0cb336d673bfef3d59db"
+    },
+    {
+      "name": "maintain-verification-skill",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/maintain-verification-skill",
+      "upstreamSkillBlob": "f2a3cdc24b6882b12d634528ca13b917b66259f0",
+      "localPath": ".agents/skills/maintain-verification-skill",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "eee47365c0432eb00c5b02c26e3d5fe4e52c4978e90c795d6c84d13ce0fe9d98"
+    },
+    {
+      "name": "make-bot-ui",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/make-bot-ui",
+      "upstreamSkillBlob": "446342ca35a46af771271e0cd901354a61997589",
+      "localPath": ".agents/skills/make-bot-ui",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "8875d3099742e26ebb8cdbd9946221b9870b6250d5d731da70331e3b7b755585"
+    },
+    {
+      "name": "no-comments",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/no-comments",
+      "upstreamSkillBlob": "c1984e8ad81ae4577a409a8301b52ab54eb3a441",
+      "localPath": ".agents/skills/no-comments",
+      "localChanges": [],
+      "fileCount": 4,
+      "contentSha256": "d6dcc77edf8cd28d026f0658cb45d9b24be33e335f26a5819e47bfa22562870d"
+    },
+    {
+      "name": "no-prose",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/no-prose",
+      "upstreamSkillBlob": "d3a4677ba5236d2a73c9b7e670d95fe2429c5da5",
+      "localPath": ".agents/skills/no-prose",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "19dd47ea45e32b1d19e9affa18e9bf98cd03e8965732224f953cce615385ab04"
+    },
+    {
+      "name": "poteto-help",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/poteto-help",
+      "upstreamSkillBlob": "b46348f22c21fbd8d661d1e578e74215220ccb69",
+      "localPath": ".agents/skills/poteto-help",
+      "localChanges": [
+        "SKILL.md"
+      ],
+      "fileCount": 5,
+      "contentSha256": "58e129d5a6276c14a601f128aa40ec483433ff28ce8afad2ffba5bb5209ee5bf"
+    },
+    {
+      "name": "poteto-mode",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/poteto-mode",
+      "upstreamSkillBlob": "66c9289a0bbfe8edfd0cabe92d1417fcb1fb45aa",
+      "localPath": ".agents/skills/poteto-mode",
+      "localChanges": [],
+      "fileCount": 43,
+      "contentSha256": "4b3f2acbb4b22773723185590b16b6a0fc2360e2daf47c84dfa7832ef4bbbadd"
+    },
+    {
+      "name": "principle-attack-the-premise",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-attack-the-premise",
+      "upstreamSkillBlob": "5ee25b02e701ca3e304122248a412d2372ab097c",
+      "localPath": ".agents/skills/principle-attack-the-premise",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "792a96fef6dae19102a6bd8cffd6b5013672eaf3aeda366a6ca58d66fe711297"
+    },
+    {
+      "name": "principle-boundary-discipline",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-boundary-discipline",
+      "upstreamSkillBlob": "95b2209ce7d15ddbca7c2bf6ef3626ffdc8d595e",
+      "localPath": ".agents/skills/principle-boundary-discipline",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "38864cbda56bc58707acf0b88fdc51db0d55d52ade6b29a9b9db05ba27a81106"
+    },
+    {
+      "name": "principle-build-the-lever",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-build-the-lever",
+      "upstreamSkillBlob": "8f9b5a931b10839ad5ef71ce43d5411c2c7a1f6b",
+      "localPath": ".agents/skills/principle-build-the-lever",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "737b33dffeaddd0f50d01ae68d591f1e830cd9cdd298db771fde09bbda849eb6"
+    },
+    {
+      "name": "principle-encode-lessons-in-structure",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-encode-lessons-in-structure",
+      "upstreamSkillBlob": "4a96f77fe70e36cb030f9c5efa142f66877bf58a",
+      "localPath": ".agents/skills/principle-encode-lessons-in-structure",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "46b87686579f367acd8d1980ff928cef8982b8a21d23f98be4544ce76309a91b"
+    },
+    {
+      "name": "principle-exhaust-the-design-space",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-exhaust-the-design-space",
+      "upstreamSkillBlob": "395a0839126bb231430a9c9da02ebab5422557d5",
+      "localPath": ".agents/skills/principle-exhaust-the-design-space",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "164e63bcaaa2957c20ff6dc1fee6d82e4cd16051ede13f70cab3992e1155e708"
+    },
+    {
+      "name": "principle-experience-first",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-experience-first",
+      "upstreamSkillBlob": "5ea51741302cf3af4cc0b90ec70815bd3208dbf2",
+      "localPath": ".agents/skills/principle-experience-first",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "d80cd79988b8fc9139f20495f782585fbb6cf4ccd9418ef1656c3e55f348de1c"
+    },
+    {
+      "name": "principle-explain-the-number",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-explain-the-number",
+      "upstreamSkillBlob": "7ff00fcf8805872cfb500308ed2bdf5fdd5d6b8b",
+      "localPath": ".agents/skills/principle-explain-the-number",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "fa8544641d01aa9d059489bc4f917ebfe81b4e3a6b7f53c35eac9831edc62fc8"
+    },
+    {
+      "name": "principle-fix-root-causes",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-fix-root-causes",
+      "upstreamSkillBlob": "b5e41168eb5944f583cf1d225e39552a48473dfe",
+      "localPath": ".agents/skills/principle-fix-root-causes",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "c06351cb2d1dd40697f33427fc0432374894a898b1ac5bd524f5ad31dd6b2ca8"
+    },
+    {
+      "name": "principle-foundational-thinking",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-foundational-thinking",
+      "upstreamSkillBlob": "4571b23e34a5037d44c152d966e37650450c9724",
+      "localPath": ".agents/skills/principle-foundational-thinking",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "d37b00d6724cc7e936403fa1f3e65f9fbeeb1567deca3ac47fe0a4585f3bea8f"
+    },
+    {
+      "name": "principle-guard-the-context-window",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-guard-the-context-window",
+      "upstreamSkillBlob": "0a1d3cfcf4539fe048887174000fecbf2fa40e81",
+      "localPath": ".agents/skills/principle-guard-the-context-window",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "7ce663a8b76878eba5804b2109cca9dfcca945598ac4fff15b7c87cf44163ffc"
+    },
+    {
+      "name": "principle-laziness-protocol",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-laziness-protocol",
+      "upstreamSkillBlob": "016c3c7c8dfffd995c1a02135a62248e6625879b",
+      "localPath": ".agents/skills/principle-laziness-protocol",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "a1c979963e0828fd7248207e4e9d0094044cfef3717f952726aa971541cba856"
+    },
+    {
+      "name": "principle-make-operations-idempotent",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-make-operations-idempotent",
+      "upstreamSkillBlob": "7c61fe4b203bfae1de7db570af4c57fd0ba0a3d3",
+      "localPath": ".agents/skills/principle-make-operations-idempotent",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "9e8757c757ceefa9dbede9c607e16a935e9384bcaf070415080e41ab3a3b6607"
+    },
+    {
+      "name": "principle-migrate-callers-then-delete-legacy-apis",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-migrate-callers-then-delete-legacy-apis",
+      "upstreamSkillBlob": "57ddd7b27d06ba4ee9e2d3811880476a18b88df6",
+      "localPath": ".agents/skills/principle-migrate-callers-then-delete-legacy-apis",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "4fa9546e8bcf782c5b9a6ad9a22d2ec6faac1ad8461f426005f3f1051299a8e9"
+    },
+    {
+      "name": "principle-minimize-reader-load",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-minimize-reader-load",
+      "upstreamSkillBlob": "19dd4876d6e92c04caa2729d37ac87ac126d20ed",
+      "localPath": ".agents/skills/principle-minimize-reader-load",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "b86514d13a195a2627cbc0f11db5c9feebea9d9a83529bf0725827e56a4d2069"
+    },
+    {
+      "name": "principle-model-the-domain",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-model-the-domain",
+      "upstreamSkillBlob": "88ba012f47bd51b2db0758c657610d56f871e1ba",
+      "localPath": ".agents/skills/principle-model-the-domain",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "d51867c42f6247ee968a35ac6628cc5d43a645d5d2a35c694c5d101e52f219af"
+    },
+    {
+      "name": "principle-never-block-on-the-human",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-never-block-on-the-human",
+      "upstreamSkillBlob": "4f59bdc69f79d536b30b0014a563ed3be05b8b62",
+      "localPath": ".agents/skills/principle-never-block-on-the-human",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "cbef56d4f03d9e15d3d5f3a2ccbf1e093fcec3fc5edcb9cc6a81c82c8b58dcbd"
+    },
+    {
+      "name": "principle-outcome-oriented-execution",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-outcome-oriented-execution",
+      "upstreamSkillBlob": "c49be0bc74783f0dee013101365ae09b2abb48a2",
+      "localPath": ".agents/skills/principle-outcome-oriented-execution",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "7977b33af44905b9dfcdad06b1fef44691513aef7c962770032ab09bd7d1c120"
+    },
+    {
+      "name": "principle-prove-it-works",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-prove-it-works",
+      "upstreamSkillBlob": "1c293b3c3ad0f7cb021858b17e7588d30a0a1acb",
+      "localPath": ".agents/skills/principle-prove-it-works",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "225a99d909aab2fb77a56d1f67ea5b90ce51a6e2d706f8854bf213fc01580aab"
+    },
+    {
+      "name": "principle-redesign-from-first-principles",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-redesign-from-first-principles",
+      "upstreamSkillBlob": "5ca5246cbb0fa08884ce17b0d22c117ae1ad67b8",
+      "localPath": ".agents/skills/principle-redesign-from-first-principles",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "5e4345cf31d9b100cac7c3dda546b574c5445f4b66da22f9a8fe622dd8ce1136"
+    },
+    {
+      "name": "principle-separate-before-serializing-shared-state",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-separate-before-serializing-shared-state",
+      "upstreamSkillBlob": "6a4c3b876b694097a12003996588f557d2b55d0e",
+      "localPath": ".agents/skills/principle-separate-before-serializing-shared-state",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "1bebb971865da4c45c11bca68eb6315b210c2fe52913294cf3e33bd9470ab2b9"
+    },
+    {
+      "name": "principle-sequence-verifiable-units",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-sequence-verifiable-units",
+      "upstreamSkillBlob": "3998185a29f287f6f30f0909c98ac4e2af5ddb97",
+      "localPath": ".agents/skills/principle-sequence-verifiable-units",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "ab784e12857fac11a2dd40315fa6fff79b9b1b9fdedbcec34485c29768eb54a0"
+    },
+    {
+      "name": "principle-subtract-before-you-add",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-subtract-before-you-add",
+      "upstreamSkillBlob": "b8740ba6f06922d8e7ef3b23f9fb16e0fc4a876f",
+      "localPath": ".agents/skills/principle-subtract-before-you-add",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "4d80d039b6ef7f16784f77bb5a670af881f6e696b55bc42dc796121ddc540b75"
+    },
+    {
+      "name": "principle-test-behavior-not-implementation",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-test-behavior-not-implementation",
+      "upstreamSkillBlob": "094b9427aa64294afd64d83e9495a5ee303631e0",
+      "localPath": ".agents/skills/principle-test-behavior-not-implementation",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "4e59e84042f7fd59b90cd638ad730f17201337f29951f6d46668de0e8b1ef4ae"
+    },
+    {
+      "name": "principle-type-system-discipline",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/principle-type-system-discipline",
+      "upstreamSkillBlob": "852aab0340246c0d0dfd59ea6be962ce40a31272",
+      "localPath": ".agents/skills/principle-type-system-discipline",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "4f897e430527b46269f1f6876f055d174efd0fbbe77139949ddc4a7adebd18e9"
+    },
+    {
+      "name": "recall",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/recall",
+      "upstreamSkillBlob": "8d49fb16d1deeec7abf64eb484806275d1f04d73",
+      "localPath": ".agents/skills/recall",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "56eabf8de17c51ad2cb0cd8a37aeccb78a941bf5e916b534b68c869a137450b6"
+    },
+    {
+      "name": "reflect",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/reflect",
+      "upstreamSkillBlob": "6b167745be7897b06c364fb71c23cbaf2dd72903",
+      "localPath": ".agents/skills/reflect",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "3421e3defda8076374a7df0e4efbfc2e48fa66b8e51f83f06d692c3d7c53e5b3"
+    },
+    {
+      "name": "reframe",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/reframe",
+      "upstreamSkillBlob": "57a219851a939cfb1ee46ed74b20a5196a983539",
+      "localPath": ".agents/skills/reframe",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "56ce096df2277a61cc54cb53ef921332ddd16e1df8609ffc11f48fc7dfba8b10"
+    },
+    {
+      "name": "setup-pstack",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/setup-pstack",
+      "upstreamSkillBlob": "1a53dcfd3c5a0cd1ebca9c7d75d93390e2ca4d93",
+      "localPath": ".agents/skills/setup-pstack",
+      "localChanges": [],
+      "fileCount": 2,
+      "contentSha256": "e8ca3e5e02c2798dad4faeaace7faa7ce1d947e73cbb39fd739c44d385514ccf"
+    },
+    {
+      "name": "sharpen",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/sharpen",
+      "upstreamSkillBlob": "2a03402b704012a626e9351b4db9c05cfd3afd20",
+      "localPath": ".agents/skills/sharpen",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "ebfd7901b71f44c5e238ae140c24289ee016fb87cd060741a7db37a44eb71343"
+    },
+    {
+      "name": "show-me-your-work",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/show-me-your-work",
+      "upstreamSkillBlob": "81f9dc16b7964f00d0044b99bef5259af9db7584",
+      "localPath": ".agents/skills/show-me-your-work",
+      "localChanges": [],
+      "fileCount": 5,
+      "contentSha256": "615f5e2a15de69196f39f1c5c2e14904a1f8093d46fe338b5867178d145a9afc"
+    },
+    {
+      "name": "statechart",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/statechart",
+      "upstreamSkillBlob": "700c456cc9d63e5dc29dcf25a9f1dfc4f9bccbd3",
+      "localPath": ".agents/skills/statechart",
+      "localChanges": [],
+      "fileCount": 500,
+      "contentSha256": "fecfdf1abcb4adb801a8d4995e811ff95092b4be167cfbe88f5df359362adcce"
+    },
+    {
+      "name": "swarm",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/swarm",
+      "upstreamSkillBlob": "cf6d20c87258bc7753076d86f26a22c5734aae93",
+      "localPath": ".agents/skills/swarm",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "30bc1c53a829ba8186742bb08bc9bfdb29155a4e12424b062a2a539d0f02e4a5"
+    },
+    {
+      "name": "tdd",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/tdd",
+      "upstreamSkillBlob": "ca6f24c963001d9d518db2936dfe3d12f29b4e94",
+      "localPath": ".agents/skills/tdd",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "80a8ca1017e260e28a19215d321b0d20cc0e1587804f205dc4de7227622dd8d4"
+    },
+    {
+      "name": "teach",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/teach",
+      "upstreamSkillBlob": "6146b65c4543af52c2693e844fc0ac4e4c010fae",
+      "localPath": ".agents/skills/teach",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "d91740ebb82523a838d3d9f96dd05c065c912c824ed1ed576f04474d0cfd2952"
+    },
+    {
+      "name": "technical-writing",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/technical-writing",
+      "upstreamSkillBlob": "6f53776d935064370738bebe79f9fc8f39987ade",
+      "localPath": ".agents/skills/technical-writing",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "31a86f5f46969e9f4a756b417dceb7c4e25abe2ddeb617618132e871020aec80"
+    },
+    {
+      "name": "typescript-best-practices",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/typescript-best-practices",
+      "upstreamSkillBlob": "e1e5aa7c97ed39c425d60d933a96424a3f14539e",
+      "localPath": ".agents/skills/typescript-best-practices",
+      "localChanges": [],
+      "fileCount": 4,
+      "contentSha256": "956c8d15073b13961c0a777682b54b9c1c134f0de7d9003fd354d58e9ea9e54d"
+    },
+    {
+      "name": "unslop",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/unslop",
+      "upstreamSkillBlob": "583fe48499c8f8f71bd2deef4228d1f0129c03c7",
+      "localPath": ".agents/skills/unslop",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "40cff754ad5ab27f62a4a02796f9549e9275d6b7c67c1bb750df70b8432e12da"
+    },
+    {
+      "name": "why",
+      "source": "backnotprop/pstack",
+      "revision": "691e25858516d00395fa70fd601a57e72fe09fb1",
+      "upstreamPath": "skills/why",
+      "upstreamSkillBlob": "99397830ddc11c8d7118272a4a3b2e59c8803891",
+      "localPath": ".agents/skills/why",
+      "localChanges": [],
+      "fileCount": 3,
+      "contentSha256": "acb114075cab8c9e7b528abbff6d468b156fc05d4a1169a4c2bf6227ff78b65b"
+    },
+    {
+      "name": "impeccable",
+      "source": "pbakaus/impeccable",
+      "revision": "d94baf8aebc4a470f0e81cddcb0795d7bf4b76a8",
+      "upstreamPath": ".agents/skills/impeccable",
+      "upstreamSkillBlob": "082a05163636913a90babf6d3570075bcb0431a7",
+      "localPath": ".agents/skills/impeccable",
+      "localChanges": [],
+      "fileCount": 71,
+      "contentSha256": "725377a941831532dd3a0d5194a928fef435361f6b5c70ba7c2bb4f8d1e43c0c"
+    }
+  ]
+}

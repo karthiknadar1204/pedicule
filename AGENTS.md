@@ -36,3 +36,38 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+<!-- BEGIN:pedicule-project -->
+
+## Pedicule
+
+Build on this existing Next.js, shadcn, Drizzle and Neon starter. The current request is skill setup and planning; begin application implementation when the owner requests it. Keep dependency changes tied to that implementation.
+
+Product decisions and build order are in `docs/project-setup.md`. Read that file before implementing auth, onboarding, monitoring, connections or the SEO agent.
+
+### Database changes
+
+For an authorized schema change, generate and review versioned migration SQL when needed. Run these commands in the owner's required order, stopping if the first command fails:
+
+```sh
+npx drizzle-kit migrate
+npx drizzle-kit push
+```
+
+Use the configured Neon target. Skill or documentation changes do not require database commands. Keep database credentials in ignored environment files.
+
+### Auth and onboarding
+
+Use Better Auth with Google for app sign-in. During the first onboarding, prompt for separate Composio connections to Search Console, Google Analytics and GitHub, then select the properties and website repository. The Google reporting connection may use the same Google account as sign-in. Verify resource access before marking a connection ready. Persist onboarding so interrupted OAuth flows can resume.
+
+Use one owner workspace per account initially. Keep each owner's connected accounts, selected resources, projects and jobs isolated. Repository access permits preparation of reviewable work; publication follows the owner's approval of the concrete change.
+
+### Agent skills
+
+Project-local developer skills live in `.agents/skills/`; source revisions, hashes and local adaptations are recorded in `.agents/skill-sources.json`. Use the design references through `docs/project-setup.md`, retaining the server-backed Next.js application and existing shadcn components. Select one leading design workflow per task.
+
+Matt Pocock's colliding names are `matt-tdd` and `matt-teach`; Pstack retains `tdd` and `teach`. Explicit-invocation skills stay explicit. Resolve required models and tools against the active harness when invoking a skill. These developer skills are separate from the customer-facing SEO agent's versioned runtime instructions.
+
+Issue tracker: GitHub Issues in `karthiknadar1204/pedicule`; see `docs/agents/issue-tracker.md`. Triage vocabulary is in `docs/agents/triage-labels.md`. Domain documentation uses one root glossary and `docs/adr/`; see `docs/agents/domain.md`.
+
+<!-- END:pedicule-project -->
