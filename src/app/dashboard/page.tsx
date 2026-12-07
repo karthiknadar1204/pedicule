@@ -12,6 +12,7 @@ import { requireUser } from "@/auth/session";
 import { findWorkspaceForOwner } from "@/db/queries";
 import { Brand } from "@/components/site/brand";
 import { SignOut } from "@/components/auth/sign-out";
+import { UserAvatar } from "@/components/auth/user-avatar";
 
 export const metadata: Metadata = {
   title: "Your workspace",
@@ -58,9 +59,7 @@ async function Workspace() {
           <section className="account-section" id="account">
             <h2>Your account</h2>
             <div className="account-detail">
-              <span className="account-avatar" aria-hidden="true">
-                {firstName.slice(0, 1).toUpperCase()}
-              </span>
+              <UserAvatar user={user} className="account-avatar" />
               <div>
                 <strong>{user.name}</strong>
                 <span>{user.email}</span>

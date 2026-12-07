@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Brand } from "./brand";
+import { HeaderAccount } from "@/components/auth/header-account";
 
 export function SiteHeader() {
   return (
@@ -10,14 +11,7 @@ export function SiteHeader() {
         <Link href="/#workflow">The workflow</Link>
         <Link href="/#questions">FAQs</Link>
       </nav>
-      <div className="header-actions">
-        <Link href="/login" className="login-link">
-          Log in
-        </Link>
-        <Link href="/login" className="site-button small">
-          Get started
-        </Link>
-      </div>
+      <HeaderAccount />
     </header>
   );
 }
