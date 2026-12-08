@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { posix } from "node:path";
 import { parseHTML } from "linkedom";
+import ts from "typescript";
 import { assertSupportedXml } from "./sitemap-policy";
 import type { PublicResponse } from "./network";
 import type { SeoRepositoryFile } from "./types";
@@ -252,11 +253,49 @@ export function repositoryDependencyDiscovery(
       .filter((entry) => readableSeoRepositoryPath(entry.path))
       .map((entry) => entry.path),
   );
-  const imports = [
-    ...file.content.matchAll(
-      /(?:\b(?:import|export)\s+(?:[^;\n]*?\s+from\s*)?["']([^"']+)["']|\b(?:require|import)\s*\(\s*["']([^"']+)["']\s*\)|@import\s+["']([^"']+)["'])/g,
-    ),
-  ].flatMap((match) => match[1] ?? match[2] ?? match[3] ?? []);
+  const imports: string[] = [];
+  if (/\.[cm]?[jt]sx?$/.test(file.path)) {
+    const source = ts.createSourceFile(
+      file.path,
+      file.content,
+      ts.ScriptTarget.Latest,
+      true,
+    );
+    const visit = (node: ts.Node) => {
+      if (
+        (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
+        node.moduleSpecifier &&
+        ts.isStringLiteralLike(node.moduleSpecifier)
+      )
+        imports.push(node.moduleSpecifier.text);
+      else if (
+        ts.isImportEqualsDeclaration(node) &&
+        ts.isExternalModuleReference(node.moduleReference) &&
+        node.moduleReference.expression &&
+        ts.isStringLiteralLike(node.moduleReference.expression)
+      )
+        imports.push(node.moduleReference.expression.text);
+      else if (
+        ts.isCallExpression(node) &&
+        (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
+          (ts.isIdentifier(node.expression) &&
+            node.expression.text === "require")) &&
+        node.arguments[0] &&
+        ts.isStringLiteralLike(node.arguments[0])
+      )
+        imports.push(node.arguments[0].text);
+      ts.forEachChild(node, visit);
+    };
+    visit(source);
+  } else {
+    imports.push(
+      ...[
+        ...file.content.matchAll(
+          /(?:\b(?:import|export)\s+(?:[^;]*?\s+from\s*)?["']([^"']+)["']|\b(?:require|import)\s*\(\s*["']([^"']+)["']\s*\)|@import\s+["']([^"']+)["'])/g,
+        ),
+      ].flatMap((match) => match[1] ?? match[2] ?? match[3] ?? []),
+    );
+  }
   const paths = new Set<string>();
   const unresolved = new Set<string>();
   const aliases: { pattern: string; destinations: string[]; base: string }[] =

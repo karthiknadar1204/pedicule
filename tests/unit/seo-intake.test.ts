@@ -752,6 +752,63 @@ describe("pinned repository intake", () => {
     ).toEqual(["/blog.md", "/docs.md"]);
   });
 
+  test("discovers multiline public imports and literal modules without treating comments or strings as dependencies", () => {
+    const file = blob(
+      "lib/markdown/registry.ts",
+      `import { absoluteUrl } from "@/lib/site-config";
+import {
+  homeContent,
+} from "@/lib/public-content";
+export {
+  renderFaqMarkdown,
+} from "./renderers";
+import format = require("./format");
+const accept = require("./accept");
+const http = import(
+  "./http"
+);
+const computed = import("./" + moduleName);
+const example = 'import { fake } from "./not-a-module"';
+// import { fake } from "./commented-module";
+import { privateRecords } from "../private/records";
+`,
+      true,
+    );
+    const paths = [
+      "lib/site-config.ts",
+      "lib/public-content.ts",
+      "lib/markdown/renderers.ts",
+      "lib/markdown/format.ts",
+      "lib/markdown/accept.ts",
+      "lib/markdown/http.ts",
+      "lib/markdown/not-a-module.ts",
+      "lib/markdown/commented-module.ts",
+      "lib/private/records.ts",
+    ];
+    expect(
+      repositoryDependencies(file, [
+        file,
+        ...paths.map((path) => blob(path, "export {};")),
+      ]),
+    ).toEqual(paths.slice(0, 6));
+    expect(
+      repositoryDependencies(
+        blob("app/styles.css", '@import "../styles/theme.css";', true),
+        [blob("styles/theme.css", "body {}")],
+      ),
+    ).toEqual(["styles/theme.css"]);
+    expect(
+      repositoryDependencies(
+        blob(
+          "components/page.vue",
+          '<script>import {\n value\n} from "../lib/value";</script>',
+          true,
+        ),
+        [blob("lib/value.ts", "export const value = 1;")],
+      ),
+    ).toEqual(["lib/value.ts"]);
+  });
+
   test("source identity survives JSON object reordering and independently loaded file content", () => {
     const source = repositorySource([
       blob("src/app/page.tsx", "Home", true),
