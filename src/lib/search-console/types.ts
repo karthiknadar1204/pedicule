@@ -1,6 +1,12 @@
+import type {
+  SearchConsoleFilterGroup,
+  SearchConsoleReportOptions,
+  SearchConsoleSearchType,
+} from "./query";
+import type { GoogleAuthMode } from "@/lib/composio";
 import type { ConnectionId } from "@/lib/domain/ids";
 
-export type SearchConsoleDays = 7 | 28 | 90;
+export type SearchConsoleDays = number;
 export type SearchConsoleDateRange = { startDate: string; endDate: string };
 export type SearchConsoleMetrics = {
   clicks: number;
@@ -21,13 +27,18 @@ export type SearchConsoleInput = {
   externalAccountId: string;
   connectionRevision: string;
   siteUrl: string;
-  searchType: "web";
+  searchType: SearchConsoleSearchType;
+  authMode?: GoogleAuthMode;
+  filterGroups?: SearchConsoleFilterGroup[];
+  cohortName?: string;
+  selectionKey?: string;
   dataState: "final";
   timezone: "America/Los_Angeles";
   current: SearchConsoleDateRange;
   previous: SearchConsoleDateRange;
 };
 export type SearchConsoleReport = {
+  aggregation?: "byProperty" | "byPage";
   totals: {
     current: SearchConsoleMetrics | null;
     previous: SearchConsoleMetrics | null;
@@ -50,6 +61,7 @@ export type SearchConsoleSyncSummary = {
 export type SearchConsoleDashboard = {
   project: { name: string; websiteUrl: string } | null;
   days: SearchConsoleDays;
+  options: SearchConsoleReportOptions;
   connection: {
     state: "missing" | "ready" | "needs_attention";
     siteUrl: string | null;

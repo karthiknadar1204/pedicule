@@ -14,6 +14,7 @@ import {
   verifySeoPublication as verifyPublicUrls,
 } from "./agent";
 import { createSeoJournal, SeoActivityError } from "./activity";
+import { executeSeoIntake, reconcileSeoIntakes } from "./intake-service";
 import { createSeoDraftPullRequest, refreshSeoPullRequest } from "./github";
 import {
   SeoError,
@@ -418,6 +419,8 @@ async function executeDelivery(kind: "delivery" | "verification", id: string) {
         return;
       }
       const publication = await verifyPublicUrls({
+        policyVersion: delivery.input.policyVersion,
+        intake: delivery.input.intake,
         source: delivery.input.source,
         revision: delivery.input.revision,
         mergedCommitSha: state.mergedCommitSha,
@@ -439,8 +442,10 @@ async function executeDelivery(kind: "delivery" | "verification", id: string) {
     clearInterval(timer);
   }
 }
-export async function executeSeoWork(kind: SeoWorkKind, id: string) {
+export async function executeSeoWork(kind: SeoWorkKind | "intake", id: string) {
   switch (kind) {
+    case "intake":
+      return executeSeoIntake(id);
     case "review":
       return executeReview(id);
     case "revision":
@@ -455,6 +460,7 @@ export async function executeSeoWork(kind: SeoWorkKind, id: string) {
   }
 }
 export async function reconcileSeoWork() {
+  await reconcileSeoIntakes();
   const [reviews, revisions, deliveries] = await Promise.all([
     db
       .select({ id: seoReviews.id })

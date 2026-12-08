@@ -53,7 +53,10 @@ afterAll(() => {
     delete process.env.COMPOSIO_SEARCH_CONSOLE_AUTH_CONFIG_ID;
   else process.env.COMPOSIO_SEARCH_CONSOLE_AUTH_CONFIG_ID = originalConfig;
 });
-function upstream(handler: (query: Record<string, unknown>) => unknown) {
+function upstream(
+  handler: (query: Record<string, unknown>) => unknown,
+  searchType = "web",
+) {
   fetchSpy.mockImplementation(
     Object.assign(
       async (
@@ -85,7 +88,7 @@ function upstream(handler: (query: Record<string, unknown>) => unknown) {
         expect(body.endpoint).toBe(
           "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aacme.test/searchAnalytics/query",
         );
-        expect(body.body.type).toBe("web");
+        expect(body.body.type).toBe(searchType);
         expect(body.body.dataState).toBe("final");
         return Response.json({ status: 200, data: handler(body.body) });
       },
@@ -235,4 +238,34 @@ test("a failed breakdown rejects the report instead of publishing partial totals
   await expect(
     collectSearchConsoleReport(ownerId, input),
   ).rejects.toBeInstanceOf(SearchConsoleProviderError);
+});
+
+test("page cohorts and alternate search types preserve filters across totals, dates and all breakdowns", async () => {
+  const cohort: SearchConsoleInput = {
+    ...input,
+    searchType: "image",
+    cohortName: "Docs images",
+    filterGroups: [
+      {
+        groupType: "and",
+        filters: [
+          { dimension: "page", operator: "contains", expression: "/docs/" },
+          { dimension: "device", operator: "equals", expression: "MOBILE" },
+        ],
+      },
+    ],
+  };
+  const requests: Record<string, unknown>[] = [];
+  upstream((query) => {
+    requests.push(query);
+    expect(query.dimensionFilterGroups).toEqual(cohort.filterGroups);
+    expect(query.aggregationType).toBe("byPage");
+    return { responseAggregationType: "byPage", rows: [] };
+  }, "image");
+  const result = await collectSearchConsoleReport(ownerId, cohort);
+  expect(result.aggregation).toBe("byPage");
+  expect(result.queries.aggregation).toBe("byPage");
+  expect(requests).toHaveLength(7);
+  expect(requests[0]?.startDate).toBe("2026-11-07");
+  expect(requests[1]?.startDate).toBe("2026-10-10");
 });

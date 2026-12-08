@@ -9,6 +9,7 @@ import {
   seoDecisions,
   seoDeliveries,
   seoReviews,
+  seoIntakes,
   seoRevisions,
   users,
   workspaces,
@@ -46,6 +47,11 @@ import {
   getSeoActivity,
   SeoActivityError,
 } from "../../src/lib/seo/activity";
+import {
+  createSeoIntakeCheckpoint,
+  snapshotSeoIntake,
+} from "../../src/lib/seo/intake";
+import { intakeDigest } from "../../src/lib/seo/intake-service";
 import { seoSourceCurrentSql } from "../../src/lib/seo/service";
 import {
   saveWebsiteForOwner,
@@ -90,7 +96,7 @@ async function fixture() {
         id: sql`${projectId}::uuid`,
         workspaceId: sql`${workspaceId}::uuid`,
         name: "Acme",
-        websiteUrl: "https://acme.example.test/",
+        websiteUrl: "https://acme.example.com/",
       })
       .returning(),
     db
@@ -136,6 +142,39 @@ async function fixture() {
   return { ownerId, project, connection, input };
 }
 type Fixture = Awaited<ReturnType<typeof fixture>>;
+async function intakeFor(value: Fixture) {
+  const intakeId = crypto.randomUUID(),
+    intakeJobId = crypto.randomUUID();
+  const checkpoint = createSeoIntakeCheckpoint(value.input.source);
+  checkpoint.status = "exhausted";
+  checkpoint.frontier = { public: [], repository: [] };
+  const snapshot = snapshotSeoIntake(value.input.source, checkpoint);
+  await db.batch([
+    db.insert(backgroundJobs).values({
+      id: sql`${intakeJobId}::uuid`,
+      workspaceId: value.project.workspaceId,
+      projectId: value.project.id,
+      kind: "seo_intake",
+      status: "succeeded",
+      finishedAt: new Date(),
+      idempotencyKey: `fixture-intake-${intakeId}`,
+      maxAttempts: 1,
+    }),
+    db.insert(seoIntakes).values({
+      id: intakeId,
+      workspaceId: value.project.workspaceId,
+      projectId: value.project.id,
+      jobId: sql`${intakeJobId}::uuid`,
+      requestId: crypto.randomUUID(),
+      source: value.input.source,
+      checkpoint,
+      snapshot,
+      digest: intakeDigest(snapshot),
+      status: "ready",
+      finishedAt: new Date(),
+    }),
+  ]);
+}
 async function remove(value: Fixture) {
   await db.delete(users).where(eq(users.id, value.ownerId));
 }
@@ -388,6 +427,7 @@ test("SEO review starts freeze source context, deduplicate requests and isolate 
     b = await fixture();
   mockGitHub([a, b]);
   try {
+    await intakeFor(a);
     const request = crypto.randomUUID();
     const ids = await Promise.all([
       startSeoReview(a.ownerId, request),
@@ -407,7 +447,12 @@ test("SEO review starts freeze source context, deduplicate requests and isolate 
     const jobs = await db
       .select()
       .from(backgroundJobs)
-      .where(eq(backgroundJobs.projectId, a.project.id));
+      .where(
+        and(
+          eq(backgroundJobs.projectId, a.project.id),
+          eq(backgroundJobs.kind, "seo_review"),
+        ),
+      );
     expect(jobs).toHaveLength(1);
     expect((await getSeoWorkspace(a.ownerId)).activeWork).toEqual({
       kind: "review",
@@ -423,6 +468,7 @@ test("daily review allowance is enforced after completed attempts", async () => 
   const a = await fixture();
   mockGitHub([a]);
   try {
+    await intakeFor(a);
     await reviewFor(a);
     await reviewFor(a);
     const id = await startSeoReview(a.ownerId, crypto.randomUUID());
@@ -1369,5 +1415,41 @@ test("status projections expose only owned task status and change with recorded 
   } finally {
     await remove(a);
     await remove(b);
+  }
+}, 30000);
+
+test("a partial evidence report persists its label and cannot prepare a content draft", async () => {
+  const a = await fixture();
+  try {
+    const id = await reviewFor(a, "queued"),
+      work = await claimReview(id);
+    const result: SeoReviewResult = {
+      completion: {
+        kind: "bounded_partial",
+        detail: "The bounded analysis stopped without a qualified change.",
+      },
+      facts: [],
+      evidence: resultFor(a).evidence,
+      recommendation: {
+        kind: "gather",
+        title: "Evidence saved; analysis needs follow-up",
+        summary: "The evidence is retained and analysis remains incomplete.",
+        evidenceIds: ["home"],
+        missingEvidence: ["A qualified recommendation was not completed."],
+        limitations: ["No accepted product facts or proposed public changes."],
+      },
+      stages: [],
+    };
+    expect(await publishSeoReview(id, work.generation, result)).toBe(true);
+    const detail = await getSeoReview(a.ownerId, id);
+    expect(detail?.review.status).toBe("ready");
+    expect(detail?.result?.completion?.kind).toBe("bounded_partial");
+    expect(detail?.result?.facts).toEqual([]);
+    await expect(
+      prepareSeoRevision(a.ownerId, id, crypto.randomUUID(), ""),
+    ).rejects.toThrow("supported change");
+    expect((await getSeoReview(a.ownerId, id))?.revisions).toEqual([]);
+  } finally {
+    await remove(a);
   }
 }, 30000);

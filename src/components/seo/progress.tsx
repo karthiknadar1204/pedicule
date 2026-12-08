@@ -13,7 +13,7 @@ export function SeoProgress({
   id,
   delayed = false,
 }: {
-  kind: SeoWorkKind;
+  kind: SeoWorkKind | "intake";
   id: string;
   delayed?: boolean;
 }) {

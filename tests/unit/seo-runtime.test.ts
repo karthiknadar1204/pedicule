@@ -181,3 +181,23 @@ test("unlisted files, missing files and symbolic-link replacements are rejected"
     SeoRuntimeIntegrityError,
   );
 });
+
+test("current policy reads bounded hashed procedures while retaining the exact legacy package", async () => {
+  const runtime = await loadSeoRuntime({ policyVersion: "pedicule-seo.2" });
+  const legacy = await loadSeoRuntime();
+  expect(runtime.version).toBe("launch-app-seo@e190d8ea+pedicule.2");
+  expect(runtime.manifestHash).toBe(legacy.manifestHash);
+  const path = "skills/launch-app-seo/references/page-improvement-recipes.md";
+  const original = await readFile(join(packageDirectory, path), "utf8");
+  const first = runtime.readProcedure({ path, cursor: 0, maxCharacters: 8000 });
+  expect(first.excerpt).toBe(original.slice(0, 8000));
+  expect(first.sha256).toBe(createHash("sha256").update(original).digest("hex"));
+  expect(first.nextCursor).toBe(8000);
+  const next = runtime.readProcedure({ path, cursor: first.nextCursor, maxCharacters: 8000 });
+  expect(next.excerpt).toBe(original.slice(8000, 16000));
+  expect(runtime.instructions).not.toContain(original);
+  for (const invalid of ["../AGENTS.md", "skills/launch-app-seo/../../manifest.json", "skills/launch-app-seo/references/missing.md", "skills/launch-app-seo/scripts/review_lookup.py"])
+    expect(() => runtime.readProcedure({ path: invalid, cursor: 0, maxCharacters: 8000 })).toThrow();
+  expect(() => runtime.readProcedure({ path, cursor: original.length + 1, maxCharacters: 8000 })).toThrow();
+  expect(() => runtime.readProcedure({ path, cursor: 0, maxCharacters: 8001 })).toThrow();
+});

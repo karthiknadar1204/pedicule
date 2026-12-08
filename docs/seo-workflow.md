@@ -2,11 +2,25 @@
 
 An owner uses saved measurements, public website evidence and the selected website repository to decide one useful SEO action. Each step records what happened and the source version it used.
 
+## Collection and Google onboarding
+
+App sign-in and website reporting use separate Google authorizations. Onboarding offers Search Console, optional Analytics, and GitHub connections. The reporting account can differ from the sign-in account. A pending replacement does not erase the verified account or property. Callback state expires, is single use, and binds the owner, project, and connection attempt. A selected Search Console property must cover the website and pass a provider read.
+
+Website inspection runs before paid analysis. It follows signed-out public links, robots declarations, nested sitemaps, Markdown, root content indexes, and safe repository routes. The collector preserves URL paths until a real response establishes a redirect. Repository reads use a frozen tree and verify each blob's SHA, size, mode, and UTF-8 content. Static imports can discover supporting wording and content files. Private routes, credentials, unsupported imports, JavaScript shells, and missing formats remain explicit gaps.
+
+Neon checkpoints the frontier and captured evidence after bounded batches. An inspection can resume without a model call or repeating verified blobs. Each attempt allows at most 200 public requests, 12 MB of public responses, 150 repository reads, and 2 MB of repository contents. A job pauses at its time or collection boundary. An owner can explicitly freeze partial evidence; it never becomes a complete audit. A new review requires a ready inspection matching the current selected source and pinned repository head.
+
+Search Console supports explicit dates, Web and Image search, typed AND filters, regex cohorts, URL inspection, and sitemap status through Composio. The model's fresh Google reads bind the complete frozen connection identity and recheck it after responses. Search Console queries are owned-site observations, not market search volumes. Google Ads keyword estimates, Analytics reporting, schedules, and alerts remain outside this release.
+
 ## Review
 
 The review captures the website, selected connections, repository commit, runtime manifest, saved AI answer sample and Search Console report windows. A bounded fresh query/page request can investigate actual landing-page pairs. Independent query and page lists are never joined as evidence.
 
 Website and repository content are untrusted input. The model cannot select credentials, run shell commands, contact people or publish. Reviews may recommend a change, gather missing evidence, observe or leave the site unchanged. Unknown facts stay unknown. Private measurements inform the decision and are not automatically public content.
+
+The current application policy exposes bounded, hashed reads of the pinned Markdown procedures. All original runtime bytes remain unchanged. A procedure being readable does not establish that its work ran. Twenty-two workflow assessments require matching observed evidence and supported capabilities. Unavailable specialist work stays pending.
+
+Model-facing product facts omit internal identifiers. Current-policy facts must quote observed public text or repository literals. The server validates their citations, deduplicates them, and assigns stable identifiers. A change requires a saved opportunity for its exact target, a specific saved buyer question or keyword, and a matching contribution. Owned-site wording is labelled as a candidate, not measured demand. Saved keywords, customer questions, and opportunities retain source IDs, market, language, and observation time. Market volume and predicted gains remain unknown unless a separate supported source supplies them. The exact fifteen source questions form the page brief.
 
 The owner confirms public product facts before requesting a draft. The review preserves citations, the brief, a public-route inventory, the required content-format checks and a next measurement trigger. GumCLI reporting is supplied by the existing Composio adapter. Analytics, Apps Script alerts and recurrence remain later work.
 
@@ -28,6 +42,14 @@ Draft PR creation is separate from merge, deployment and verified publication. T
 
 After a merge, explicit live verification reads the affected public HTML, Markdown and root index on the project's canonical website. A commit, build or merged PR alone never becomes a verified live release.
 
+## Optional sitemap submission
+
+A live-verified, currently approved delivery can offer a separate sitemap approval. It identifies the exact canonical sitemap, Google account, property, delivered digest, and immutable target hash. A reporting grant cannot submit it. The optional management authorization needs its configured Composio connection and the owner's consent.
+
+The app verifies successful live XML and every affected HTML path before saving the write intent. The receipt is durable before the fixed Google PUT. A repeated request never resends an intent or uncertain outcome. A read-only status check reconciles the exact URL and Google submission timestamp. Acceptance does not establish indexing or ranking improvement.
+
+An uncertain receipt protects its original source and approval while recovery remains active. If the original Google grant is revoked, the owner can explicitly stop recovery without resubmitting. That terminal state preserves the unknown outcome and original target, releases source locks, and cannot create another submission for the same delivery. Missing management access offers the manual Search Console path.
+
 ## Verification
 
 The implementation must prove owner isolation, duplicate prevention, quota limits, facts and base changes, approval invalidation, stale worker fencing, interrupted GitHub operations, closed or changed PRs, safe file paths, preview isolation, truthful check states and public-format coverage. Real model, website, repository and browser checks complement controlled provider tests. Customer GitHub writes require approval of a concrete reviewed draft.
@@ -44,7 +66,7 @@ The implementation must prove owner isolation, duplicate prevention, quota limit
 
 Research and drafting each run as one bounded BullMQ job. The model selects a scoped native function, the server validates and executes it, and its actual observation becomes input to the next model round. The tool registry defines both advertised schemas and permitted execution. Citation schemas restrict the model to evidence already observed. Initial reads use an empty evidence list.
 
-Neon saves ordered model request intents and outcomes, tool inputs, bounded observations, evidence references, concise action explanations and final decision summaries. These records describe actions and evidence. Private model chain-of-thought is neither requested nor stored. Provider continuation items remain in worker memory. A stopped job retains its activity and requires explicit restart; automatic continuation across arbitrary process crashes is not implemented.
+Neon saves ordered model request intents and outcomes, tool inputs, bounded observations, evidence references, concise action explanations and final decision summaries. These records describe actions and evidence. Private model chain-of-thought is neither requested nor stored. Provider continuation items remain in worker memory. A stopped job retains its activity. Current-policy analysis that exhausts its limits after a completed model round can retain a labelled partial evidence report. It has no accepted product facts or content change and cannot create a draft. Startup quota refusals, unknown paid outcomes, stale sources, and journal failures remain failures. Automatic continuation across arbitrary process crashes is not implemented.
 
 Launch limits are ten model rounds, twenty tool calls, five minutes, fourteen actual model request attempts and a reported-token limit. Each attempt also reserves the owner's daily analysis allowance. Timeouts and other unknown paid outcomes stop without automatic replay. Repeated unchanged tools reuse captured observations and stop if they make no progress.
 
@@ -58,8 +80,14 @@ The model request budget also respects the account's remaining included allowanc
 
 ## Verification record
 
-On 8 December 2026, the production build, 127 unit tests and 15 SEO database tests passed. The database tests cover ownership, immutable approvals, stale workers, explicit review restarts, lost activity acknowledgements and uncertain GitHub outcomes. Delivery writes are tested with controlled provider responses. No customer pull request was published during verification.
+Before this extension on 8 December 2026, the production build, 127 unit tests and 15 SEO database tests passed. The database tests cover ownership, immutable approvals, stale workers, explicit review restarts, lost activity acknowledgements and uncertain GitHub outcomes. Delivery writes are tested with controlled provider responses. No customer pull request was published during verification.
 
 A real browser-triggered review restart inspected Magnify's public homepage and saved Search Console report. Its activity retained the original failed generation, the explicit restart and every subsequent request and observation. The final model answer reused fact identifiers and was rejected. The run then stopped at the existing daily allowance of 30 analysis calls. This verifies the activity and stopping behavior, but does not establish a successful live recommendation. The allowance was not reset or increased.
 
 The actual pinned Magnify checkout passed isolated dependency installation, type generation, TypeScript and Vitest checks. Its network-disabled production build could not fetch Google Fonts and remains unavailable. A successful Pedicule build does not change that customer check result.
+
+The manual-workflow extension passed 189 unit tests, a 44-test full database suite, and the expanded eight-test sitemap recovery suite. Follow-up checks cover partial-result persistence and its draft prohibition. TypeScript and lint for changed files pass. Full-repository lint retains the two unchanged starter effect-state errors in the carousel and mobile hook.
+
+Magnify's live inspection made 20 public requests and captured 41 pinned repository files. It recorded six successful HTML pages, eight Markdown representations, and explicit coverage gaps. Real Composio reads verified Google identity, owned account listing, a filtered query, URL inspection, and sitemap status. No live Google write ran.
+
+A separate developer verification used the owner's approved limit of 12 model request attempts without changing customer usage or review counts. The first result was structurally valid but too generic and included an unsupported citation. Stricter evidence qualification rejected the later proposed change. It did not establish a publishable live recommendation. An offline replay of the recorded invalid final response verified labelled partial evidence retention with no further paid requests. No customer PR, merge, or deployment was performed.

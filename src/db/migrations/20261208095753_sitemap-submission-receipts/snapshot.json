@@ -1,0 +1,444 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "0a2aca6e-4558-4277-975f-222cda6bd9b8",
+  "prevIds": [
+    "9c74aece-c35c-405d-83d8-3c90d4846e9b"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_sitemap_submissions"
+      ],
+      "writes": [
+        "s|tbl|public.seo_sitemap_submissions",
+        "n|tbl|public.seo_sitemap_submissions",
+        "e|tbl|public.seo_sitemap_submissions",
+        "n|rel|public.seo_sitemap_submissions",
+        "n|type|public.seo_sitemap_submissions",
+        "n|rel|public.seo_sitemap_submissions_pkey",
+        "n|rel|public.seo_sitemap_submission_delivery_unique",
+        "n|rel|public.seo_sitemap_submission_request_unique"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_deliveries"
+      ],
+      "writes": [
+        "s|uq|public.seo_deliveries.seo_deliveries_id_project_workspace_unique",
+        "n|uq|public.seo_deliveries.seo_deliveries_id_project_workspace_unique",
+        "e|uq|public.seo_deliveries.seo_deliveries_id_project_workspace_unique",
+        "n|con|public.seo_deliveries.seo_deliveries_id_project_workspace_unique",
+        "n|rel|public.seo_deliveries_id_project_workspace_unique"
+      ],
+      "reads": [
+        "n|tbl|public.seo_deliveries",
+        "n|sch|public",
+        "n|col|public.seo_deliveries.id",
+        "n|col|public.seo_deliveries.project_id",
+        "n|col|public.seo_deliveries.workspace_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_sitemap_submissions"
+      ],
+      "writes": [
+        "s|fk|public.seo_sitemap_submissions.seo_sitemap_submission_delivery_scope_fk",
+        "n|fk|public.seo_sitemap_submissions.seo_sitemap_submission_delivery_scope_fk",
+        "e|fk|public.seo_sitemap_submissions.seo_sitemap_submission_delivery_scope_fk",
+        "n|con|public.seo_sitemap_submissions.seo_sitemap_submission_delivery_scope_fk"
+      ],
+      "reads": [
+        "n|tbl|public.seo_sitemap_submissions",
+        "n|sch|public",
+        "n|tbl|public.seo_deliveries",
+        "n|sch|public",
+        "n|col|public.seo_sitemap_submissions.delivery_id",
+        "n|col|public.seo_sitemap_submissions.project_id",
+        "n|col|public.seo_sitemap_submissions.workspace_id",
+        "n|col|public.seo_deliveries.id",
+        "n|col|public.seo_deliveries.project_id",
+        "n|col|public.seo_deliveries.workspace_id",
+        "e|uniqueness|public.seo_deliveries.id.project_id.workspace_id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "seo_sitemap_submissions",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "delivery_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "project_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "request_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "source",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "digest",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "sitemap_url",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'intent'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "requested_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "completed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "error",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "receipt",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "seo_sitemap_submission_delivery_scope_fk",
+        "nameExplicit": true,
+        "columns": [
+          "delivery_id",
+          "project_id",
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "seo_deliveries",
+        "columnsTo": [
+          "id",
+          "project_id",
+          "workspace_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "seo_sitemap_submissions_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "seo_deliveries_id_project_workspace_unique",
+        "nameExplicit": true,
+        "columns": [
+          "id",
+          "project_id",
+          "workspace_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "seo_sitemap_submission_delivery_unique",
+        "nameExplicit": true,
+        "columns": [
+          "delivery_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "seo_sitemap_submission_request_unique",
+        "nameExplicit": true,
+        "columns": [
+          "project_id",
+          "request_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "seo_sitemap_submission_status",
+        "value": "\"status\" in ('intent','submitted','unknown','failed')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "seo_sitemap_submission_digest",
+        "value": "\"digest\" ~ '^[a-f0-9]{64}$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_sitemap_submissions",
+        "name": "seo_sitemap_submission_completed",
+        "value": "(\"status\" in ('submitted','failed')) = (\"completed_at\" is not null)",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

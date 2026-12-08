@@ -133,7 +133,7 @@ describe("Composio connection boundary", () => {
     );
     await expect(
       verifyResource("github", "ca_test", ownerId, "owner/allowed"),
-    ).rejects.toMatchObject({ code: "connection_revoked" });
+    ).rejects.toMatchObject({ code: "insufficient_grant" });
     expect(endpoints).toContain(
       "https://api.github.com/repos/owner/allowed/contents?per_page=1",
     );

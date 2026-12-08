@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { UserId } from "@/lib/domain/ids";
 import type { SeoAgentJournal } from "./activity-types";
 import { SeoValidationError } from "./prompt";
+import { SeoResearchValidationError } from "./research";
 import {
   SeoBudgetError,
   SeoModelError,
@@ -323,7 +324,7 @@ export async function runSeoToolLoop<T>({
                     0,
                     1000,
                   )
-                : error instanceof SeoValidationError
+                : (error instanceof SeoValidationError || error instanceof SeoResearchValidationError)
                   ? error.message
                   : "This operation could not complete within the permitted source, network or validation limits. Choose a supported correction or finish with the evidence gap.";
           }

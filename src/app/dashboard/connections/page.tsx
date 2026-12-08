@@ -19,8 +19,24 @@ export const metadata: Metadata = {
   title: "Connections",
   robots: { index: false, follow: false },
 };
-type SearchParams = Promise<{ error?: string; notice?: string }>;
+type SearchParams = Promise<{
+  error?: string;
+  notice?: string;
+  returnPath?: string;
+}>;
 const errors: Record<string, string> = {
+  invalid_callback:
+    "This authorization link expired or was already used. Start a new connection. Your saved selection is unchanged.",
+  identity_unavailable:
+    "Google identity could not be verified. Allow email/profile access when reconnecting.",
+  property_mismatch:
+    "Choose the exact Search Console property that covers the saved website URL.",
+  missing_property:
+    "This Google account cannot access the selected property. Choose another Google account or ask the property owner for access.",
+  insufficient_grant:
+    "Google has not granted the required access. Reconnect and allow the requested access.",
+  temporary_failure:
+    "Google or the connection service is temporarily unavailable. Your saved selection is unchanged. Try again.",
   delivery_in_progress:
     "A GitHub delivery is in progress. Wait for it to finish before changing your website or GitHub connection.",
   invalid_website:
@@ -38,9 +54,11 @@ const errors: Record<string, string> = {
   resource_unavailable:
     "We couldn't verify access to that resource. Choose another resource or reconnect.",
   connections_required:
-    "Connect Search Console and GitHub and verify their selected resources before continuing. Analytics is optional.",
+    "Save your website before continuing. Google and GitHub can be connected later. GitHub is required to prepare repository changes.",
 };
 const notices: Record<string, string> = {
+  authorization_cancelled:
+    "Authorization cancelled. Your existing verified selection is unchanged.",
   website_saved: "Your website is saved. Connect your tools below.",
   connection_pending:
     "Authorization has started. Finish with the provider, then check its status.",
@@ -69,6 +87,7 @@ async function Workspace({ searchParams }: { searchParams: SearchParams }) {
         loadProviderState({
           provider,
           ownerId: user.id,
+          returnPath: params.returnPath,
           connection: connections.find(
             (connection) => connection.provider === provider,
           ),
@@ -78,12 +97,8 @@ async function Workspace({ searchParams }: { searchParams: SearchParams }) {
   const requiredCount = providerStates.filter(
     (state) => requiredProviders.includes(state.provider) && state.verified,
   ).length;
-  const analyticsReady = providerStates.some(
-    (state) => state.provider === "google_analytics" && state.verified,
-  );
   const complete =
     project &&
-    requiredCount === requiredProviders.length &&
     ["questions", "review", "complete"].includes(workspace.onboardingStep);
   return (
     <div className="onboarding-content">
@@ -114,7 +129,7 @@ async function Workspace({ searchParams }: { searchParams: SearchParams }) {
       </h1>
       <p className="dashboard-intro">
         {complete
-          ? "Search Console and GitHub are verified. Review your questions and model access to start an AI visibility check. Add Analytics whenever you are ready."
+          ? "Your website is saved. Start the manual SEO workflow, and connect Google or GitHub when the task needs them. Analytics remains optional."
           : "Save your website, then connect the tools that tell its story. Your progress is saved as you go, so you can return any time."}
       </p>
       {!project ? (
@@ -213,7 +228,8 @@ async function Workspace({ searchParams }: { searchParams: SearchParams }) {
                 </p>
               </div>
               <span>
-                {requiredCount} of {requiredProviders.length} required verified
+                {requiredCount} of {requiredProviders.length} connections
+                verified
               </span>
             </div>
             <p className="connection-privacy">
@@ -230,17 +246,12 @@ async function Workspace({ searchParams }: { searchParams: SearchParams }) {
               <div className="onboarding-finish">
                 <p>
                   {requiredCount === requiredProviders.length
-                    ? "Your required connections have verified access. You're ready to save this step."
-                    : "Connect and verify Search Console and GitHub to finish this step. You can add Analytics later."}
+                    ? "Search Console and GitHub have verified access. You're ready to save this step."
+                    : "You can continue with public website work while Google or GitHub authorization is pending. GitHub is needed for repository edits. Analytics is optional."}
                 </p>
                 <form action={finishOnboarding}>
-                  <SubmitButton
-                    disabled={requiredCount !== requiredProviders.length}
-                    pendingLabel="Saving setup…"
-                  >
-                    {analyticsReady
-                      ? "Finish connection setup"
-                      : "Continue without Analytics"}
+                  <SubmitButton pendingLabel="Saving setup…">
+                    Continue to workspace
                   </SubmitButton>
                 </form>
               </div>
@@ -249,8 +260,7 @@ async function Workspace({ searchParams }: { searchParams: SearchParams }) {
               <p className="onboarding-saved">
                 <IconCheck size={16} aria-hidden="true" />
                 Connection setup saved. You can update your connections here any
-                time.{" "}
-                <Link href="/dashboard/visibility">Set up AI visibility</Link>
+                time. <Link href="/dashboard/seo">Open SEO workflow</Link>
               </p>
             )}
           </section>

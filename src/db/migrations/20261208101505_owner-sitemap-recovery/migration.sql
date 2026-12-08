@@ -1,0 +1,2 @@
+ALTER TABLE "seo_sitemap_submissions" DROP CONSTRAINT "seo_sitemap_submission_status", ADD CONSTRAINT "seo_sitemap_submission_status" CHECK ("status" in ('intent','submitted','unknown','failed','closed_unknown'));--> statement-breakpoint
+ALTER TABLE "seo_sitemap_submissions" DROP CONSTRAINT "seo_sitemap_submission_completed", ADD CONSTRAINT "seo_sitemap_submission_completed" CHECK (("status" in ('submitted','failed','closed_unknown')) = ("completed_at" is not null));

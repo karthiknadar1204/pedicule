@@ -1,5 +1,7 @@
 import "server-only";
 import { z } from "zod";
+import { createHash, randomBytes } from "node:crypto";
+import { propertyCoversUrl } from "./search-console/query";
 import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { db } from "@/db/client";
 import { connections, projects, workspaces } from "@/db/schema";
@@ -10,7 +12,9 @@ import {
   ConnectionError,
   createConnectLink,
   listResources,
-  requiredProviders,
+  readGoogleIdentity,
+  listConnectedGoogleAccounts,
+  type GoogleAuthMode,
   verifyResource,
   type Provider,
 } from "./composio";
@@ -21,7 +25,7 @@ function sourceLock(ownerId: UserId) {
 }
 function sourceGuard(workspaceId: string, protectedSource = true) {
   return db.execute(
-    sql`select 1 / (case when ${protectedSource} and exists(select 1 from seo_deliveries where workspace_id=${workspaceId}::uuid and operation='delivery' and (status in ('queued','running') or outcome_unknown)) then 0 else 1 end)`,
+    sql`select 1 / (case when ((${protectedSource} and exists(select 1 from seo_deliveries where workspace_id=${workspaceId}::uuid and operation='delivery' and (status in ('queued','running') or outcome_unknown))) or exists(select 1 from seo_sitemap_submissions where workspace_id=${workspaceId}::uuid and status in ('intent','unknown'))) then 0 else 1 end)`,
   );
 }
 function sourceMutationFailure(error: unknown): never {
@@ -134,6 +138,7 @@ export async function saveWebsiteForOwner(
           .update(connections)
           .set({
             resourceId: null,
+            ...clearPending,
             verifiedAt: null,
             status: "needs_attention",
             updatedAt: nextConnectionRevision,
@@ -163,21 +168,62 @@ async function ownedConnection(ownerId: UserId, provider: Provider) {
   const connection = data.connections.find(
     (entry) => entry.provider === provider,
   );
-  if (!connection?.externalAccountId)
+  if (!connection?.externalAccountId && !connection?.pendingAccountId)
     throw new ConnectionError("connection_pending");
   return connection;
 }
+export function connectionReturnPath(value: unknown): string {
+  if (typeof value !== "string") return "/dashboard/connections";
+  const path = value.split("?")[0];
+  return [
+    "/dashboard/connections",
+    "/dashboard/seo",
+    "/dashboard/search-console",
+    "/dashboard/visibility",
+  ].includes(path)
+    ? value.slice(0, 2048)
+    : "/dashboard/connections";
+}
+function stateHash(value: string) {
+  return createHash("sha256").update(value).digest("hex");
+}
+const clearAuthorization = {
+  authorizationStateHash: null,
+  authorizationExpiresAt: null,
+  authorizationReturnPath: null,
+  authorizationConsumedAt: null,
+};
+const clearPending = {
+  pendingAccountId: null,
+  pendingIdentity: null,
+  pendingAuthMode: null,
+  ...clearAuthorization,
+};
 export async function connectProviderForOwner(
   ownerId: UserId,
   provider: Provider,
+  returnPath: unknown = "/dashboard/connections",
+  mode: GoogleAuthMode = "reporting",
 ) {
+  if (provider !== "google_search_console" && mode !== "reporting")
+    throw new ConnectionError("invalid_provider");
   const { project } = await getOnboardingData(ownerId);
   if (!project) throw new ConnectionError("website_required");
   const baseUrl = process.env.BETTER_AUTH_URL;
   if (!baseUrl) throw new ConnectionError("not_configured");
+  const state = randomBytes(32).toString("base64url");
   const callback = new URL("/dashboard/connections/callback", baseUrl);
-  callback.searchParams.set("provider", provider);
-  const link = await createConnectLink(provider, ownerId, callback.href);
+  callback.searchParams.set("state", state);
+  const link = await createConnectLink(provider, ownerId, callback.href, mode);
+  const pending = {
+    pendingAccountId: link.accountId,
+    pendingIdentity: null,
+    pendingAuthMode: mode,
+    authorizationStateHash: stateHash(state),
+    authorizationExpiresAt: new Date(Date.now() + 15 * 60_000),
+    authorizationReturnPath: connectionReturnPath(returnPath),
+    authorizationConsumedAt: null,
+  };
   await db
     .batch([
       sourceLock(ownerId),
@@ -188,29 +234,165 @@ export async function connectProviderForOwner(
           workspaceId: project.workspaceId,
           projectId: project.id,
           provider,
-          externalAccountId: link.accountId,
           status: "pending",
+          ...pending,
         })
         .onConflictDoUpdate({
           target: [connections.projectId, connections.provider],
-          set: {
-            externalAccountId: link.accountId,
-            status: "pending",
-            resourceId: null,
-            verifiedAt: null,
-            updatedAt: nextConnectionRevision,
-          },
+          set: { ...pending, updatedAt: connections.updatedAt },
         }),
     ])
     .catch(sourceMutationFailure);
   return link.redirectUrl;
 }
+export async function completeConnectionAuthorization(
+  ownerId: UserId,
+  rawState: unknown,
+  cancelled = false,
+) {
+  const state = z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{43}$/)
+    .safeParse(rawState);
+  if (!state.success) throw new ConnectionError("invalid_callback");
+  const { project } = await getOnboardingData(ownerId);
+  if (!project) throw new ConnectionError("website_required");
+  const [attempt] = await db
+    .update(connections)
+    .set({
+      authorizationConsumedAt: new Date(),
+      updatedAt: connections.updatedAt,
+    })
+    .where(
+      and(
+        eq(connections.projectId, project.id),
+        eq(connections.workspaceId, project.workspaceId),
+        eq(connections.authorizationStateHash, stateHash(state.data)),
+        isNull(connections.authorizationConsumedAt),
+        sql`${connections.authorizationExpiresAt} > now()`,
+      ),
+    )
+    .returning();
+  if (!attempt) throw new ConnectionError("invalid_callback");
+  const returnPath = connectionReturnPath(attempt.authorizationReturnPath);
+  if (cancelled) {
+    await cancelPendingConnectionForOwner(
+      ownerId,
+      attempt.provider,
+      attempt.pendingAccountId,
+    );
+    return { returnPath, notice: "authorization_cancelled" };
+  }
+  try {
+    await refreshProviderForOwner(ownerId, attempt.provider, {
+      pendingAccountId: attempt.pendingAccountId,
+      stateHash: attempt.authorizationStateHash,
+    });
+    return { returnPath, notice: "choose_resource" };
+  } catch (error) {
+    return {
+      returnPath,
+      error:
+        error instanceof ConnectionError ? error.code : "temporary_failure",
+    };
+  }
+}
+export async function cancelPendingConnectionForOwner(
+  ownerId: UserId,
+  provider: Provider,
+  expectedAccountId?: string | null,
+) {
+  const connection = await ownedConnection(ownerId, provider);
+  if (expectedAccountId && connection.pendingAccountId !== expectedAccountId)
+    throw new ConnectionError("connection_pending");
+  await db
+    .batch([
+      sourceLock(ownerId),
+      sourceGuard(connection.workspaceId, provider === "github"),
+      db
+        .update(connections)
+        .set({
+          ...clearPending,
+          status: connection.externalAccountId
+            ? connection.status
+            : "disconnected",
+          updatedAt: connection.updatedAt,
+        })
+        .where(sameAttempt(connection)),
+    ])
+    .catch(sourceMutationFailure);
+}
+export async function chooseConnectedAccountForOwner(
+  ownerId: UserId,
+  provider: Provider,
+  accountId: unknown,
+) {
+  if (
+    provider === "github" ||
+    typeof accountId !== "string" ||
+    !accountId ||
+    accountId.length > 200
+  )
+    throw new ConnectionError("invalid_provider");
+  const { project, connections: rows } = await getOnboardingData(ownerId);
+  if (!project) throw new ConnectionError("website_required");
+  const connection = rows.find((row) => row.provider === provider);
+  const identity = await readGoogleIdentity(provider, accountId, ownerId);
+  const pending = {
+    ...clearAuthorization,
+    authorizationConsumedAt: new Date(),
+    pendingAccountId: accountId,
+    pendingIdentity: identity,
+    pendingAuthMode: "reporting" as const,
+  };
+  const [, , changed] = await db
+    .batch([
+      sourceLock(ownerId),
+      sourceGuard(project.workspaceId, false),
+      connection
+        ? db
+            .update(connections)
+            .set({ ...pending, updatedAt: connection.updatedAt })
+            .where(sameAttempt(connection))
+            .returning({ id: connections.id })
+        : db
+            .insert(connections)
+            .values({
+              workspaceId: project.workspaceId,
+              projectId: project.id,
+              provider,
+              ...pending,
+            })
+            .onConflictDoNothing()
+            .returning({ id: connections.id }),
+    ])
+    .catch(sourceMutationFailure);
+  if (!changed[0]) throw new ConnectionError("connection_pending");
+}
+export async function listGoogleAccountsForOwner(
+  ownerId: UserId,
+  provider: Provider,
+) {
+  if (provider === "github") return [];
+  return listConnectedGoogleAccounts(provider, ownerId);
+}
 function sameAttempt(connection: Connection) {
   return and(
     eq(connections.id, connection.id),
     eq(connections.workspaceId, connection.workspaceId),
-    eq(connections.externalAccountId, connection.externalAccountId ?? ""),
+    connection.externalAccountId === null
+      ? isNull(connections.externalAccountId)
+      : eq(connections.externalAccountId, connection.externalAccountId),
     eq(connections.status, connection.status),
+    connection.authorizationStateHash === null
+      ? isNull(connections.authorizationStateHash)
+      : eq(
+          connections.authorizationStateHash,
+          connection.authorizationStateHash,
+        ),
+    connection.pendingAccountId === null
+      ? isNull(connections.pendingAccountId)
+      : eq(connections.pendingAccountId, connection.pendingAccountId),
     connection.resourceId === null
       ? isNull(connections.resourceId)
       : eq(connections.resourceId, connection.resourceId),
@@ -220,49 +402,92 @@ function sameAttempt(connection: Connection) {
 export async function refreshProviderForOwner(
   ownerId: UserId,
   provider: Provider,
+  expectedAttempt?: {
+    pendingAccountId: string | null;
+    stateHash: string | null;
+  },
 ) {
   const connection = await ownedConnection(ownerId, provider);
+  if (
+    expectedAttempt &&
+    (connection.pendingAccountId !== expectedAttempt.pendingAccountId ||
+      connection.authorizationStateHash !== expectedAttempt.stateHash)
+  )
+    throw new ConnectionError("connection_pending");
+  const accountId =
+    connection.pendingAccountId ?? connection.externalAccountId ?? "";
+  const mode = connection.pendingAccountId
+    ? (connection.pendingAuthMode ?? "reporting")
+    : connection.authMode;
   try {
-    await assertAccount(provider, connection.externalAccountId ?? "", ownerId);
-    if (connection.resourceId)
+    await assertAccount(provider, accountId, ownerId, mode);
+    const identity =
+      provider === "github"
+        ? null
+        : await readGoogleIdentity(provider, accountId, ownerId, mode);
+    if (connection.pendingAccountId) {
+      const [, , changed] = await db
+        .batch([
+          sourceLock(ownerId),
+          sourceGuard(connection.workspaceId, provider === "github"),
+          db
+            .update(connections)
+            .set({
+              pendingIdentity: identity,
+              authorizationConsumedAt: new Date(),
+              updatedAt: connection.updatedAt,
+            })
+            .where(sameAttempt(connection))
+            .returning({ id: connections.id }),
+        ])
+        .catch(sourceMutationFailure);
+      if (!changed[0]) throw new ConnectionError("connection_pending");
+      return "choose_resource";
+    }
+    if (connection.resourceId) {
+      const { project } = await getOnboardingData(ownerId);
+      if (
+        provider === "google_search_console" &&
+        (!project ||
+          !propertyCoversUrl(connection.resourceId, project.websiteUrl))
+      )
+        throw new ConnectionError("property_mismatch");
       await verifyResource(
         provider,
-        connection.externalAccountId ?? "",
+        accountId,
         ownerId,
         connection.resourceId,
+        mode,
       );
+    }
     const [, , changed] = await db
       .batch([
         sourceLock(ownerId),
         sourceGuard(connection.workspaceId, provider === "github"),
         db
           .update(connections)
-          .set(
-            connection.resourceId
-              ? {
-                  status: "ready",
-                  verifiedAt: new Date(),
-                  updatedAt: nextConnectionRevision,
-                }
-              : {
-                  status: "needs_selection",
-                  resourceId: null,
-                  verifiedAt: null,
-                  updatedAt: nextConnectionRevision,
-                },
-          )
+          .set({
+            accountIdentity: identity,
+            status: connection.resourceId ? "ready" : "needs_selection",
+            verifiedAt: connection.resourceId ? new Date() : null,
+            updatedAt: nextConnectionRevision,
+          })
           .where(sameAttempt(connection))
           .returning({ id: connections.id }),
       ])
       .catch(sourceMutationFailure);
-    const [updated] = changed;
-    if (!updated) throw new ConnectionError("connection_pending");
+    if (!changed[0]) throw new ConnectionError("connection_pending");
     return connection.resourceId ? "resource_verified" : "choose_resource";
   } catch (error) {
     if (
+      !connection.pendingAccountId &&
       error instanceof ConnectionError &&
-      error.code !== "connection_pending" &&
-      error.code !== "delivery_in_progress"
+      [
+        "connection_revoked",
+        "insufficient_grant",
+        "missing_property",
+        "property_mismatch",
+      ].includes(error.code)
     )
       await db
         .batch([
@@ -289,9 +514,24 @@ export async function listResourcesForConnection(
     ownerId,
     connectionId: connection.id,
   });
-  if (!owned?.externalAccountId)
+  if (!owned || (!owned.externalAccountId && !owned.pendingAccountId))
     throw new ConnectionError("resource_unavailable");
-  return listResources(owned.provider, owned.externalAccountId, ownerId);
+  const pendingReady = owned.pendingAccountId && owned.authorizationConsumedAt;
+  const resources = await listResources(
+    owned.provider,
+    pendingReady
+      ? (owned.pendingAccountId ?? "")
+      : (owned.externalAccountId ?? ""),
+    ownerId,
+    pendingReady ? (owned.pendingAuthMode ?? "reporting") : owned.authMode,
+  );
+  const { project } = await getOnboardingData(ownerId);
+  return owned.provider === "google_search_console"
+    ? resources.filter(
+        (resource) =>
+          project && propertyCoversUrl(resource.id, project.websiteUrl),
+      )
+    : resources;
 }
 export async function selectResourceForOwner(
   ownerId: UserId,
@@ -301,12 +541,24 @@ export async function selectResourceForOwner(
   if (typeof resourceId !== "string" || !resourceId || resourceId.length > 2048)
     throw new ConnectionError("resource_unavailable");
   const connection = await ownedConnection(ownerId, provider);
-  await verifyResource(
-    provider,
-    connection.externalAccountId ?? "",
-    ownerId,
-    resourceId,
-  );
+  if (connection.pendingAccountId && !connection.authorizationConsumedAt)
+    throw new ConnectionError("connection_pending");
+  const { project } = await getOnboardingData(ownerId);
+  if (
+    provider === "google_search_console" &&
+    (!project || !propertyCoversUrl(resourceId, project.websiteUrl))
+  )
+    throw new ConnectionError("property_mismatch");
+  const accountId =
+    connection.pendingAccountId ?? connection.externalAccountId ?? "";
+  const mode = connection.pendingAccountId
+    ? (connection.pendingAuthMode ?? "reporting")
+    : connection.authMode;
+  await verifyResource(provider, accountId, ownerId, resourceId, mode);
+  const identity =
+    provider === "github"
+      ? null
+      : await readGoogleIdentity(provider, accountId, ownerId, mode);
   const [, , changed] = await db
     .batch([
       sourceLock(ownerId),
@@ -314,6 +566,10 @@ export async function selectResourceForOwner(
       db
         .update(connections)
         .set({
+          externalAccountId: accountId,
+          accountIdentity: identity,
+          authMode: mode,
+          ...clearPending,
           resourceId,
           status: "ready",
           verifiedAt: new Date(),
@@ -327,32 +583,8 @@ export async function selectResourceForOwner(
   if (!updated) throw new ConnectionError("connection_pending");
 }
 export async function finishOnboardingForOwner(ownerId: UserId) {
-  const { project, connections: rows } = await getOnboardingData(ownerId);
-  if (
-    !project ||
-    requiredProviders.some((provider) => {
-      const entry = rows.find((row) => row.provider === provider);
-      return (
-        !entry ||
-        entry.status !== "ready" ||
-        !entry.resourceId ||
-        !entry.verifiedAt
-      );
-    })
-  )
-    throw new ConnectionError("connections_required");
-  for (const provider of requiredProviders)
-    await refreshProviderForOwner(ownerId, provider);
-  const current = await getOnboardingData(ownerId);
-  if (
-    requiredProviders.some(
-      (provider) =>
-        !current.connections.some(
-          (entry) => entry.provider === provider && entry.status === "ready",
-        ),
-    )
-  )
-    throw new ConnectionError("connections_required");
+  const { project } = await getOnboardingData(ownerId);
+  if (!project) throw new ConnectionError("website_required");
   const [advanced] = await db
     .update(workspaces)
     .set({ onboardingStep: "questions" })
@@ -365,7 +597,6 @@ export async function finishOnboardingForOwner(ownerId: UserId) {
           "connections",
           "questions",
         ]),
-        sql`(select count(*) from ${connections} where ${connections.projectId} = ${project.id} and ${connections.workspaceId} = ${project.workspaceId} and ${inArray(connections.provider, requiredProviders)} and ${connections.status} = 'ready' and ${connections.resourceId} is not null and ${connections.verifiedAt} is not null) = ${requiredProviders.length}`,
       ),
     )
     .returning({ id: workspaces.id });

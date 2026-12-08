@@ -29,6 +29,7 @@ type FetchOptions = {
   maxBytes?: number;
   maxRedirects?: number;
   timeoutMs?: number;
+  allowUrl?: (url: URL) => boolean;
 };
 
 export function isPublicAddress(address: string) {
@@ -148,6 +149,8 @@ export function createPublicFetcher({
       Date.now() + Math.min(20_000, Math.max(1, options.timeoutMs ?? 15_000));
     let url = publicUrl(raw);
     for (let hop = 0; ; hop++) {
+      if (options.allowUrl && !options.allowUrl(url))
+        throw new SeoNetworkError("This request redirected outside its permitted website.");
       const remaining = deadline - Date.now();
       if (remaining <= 0)
         throw new SeoNetworkError("The public request timed out.");

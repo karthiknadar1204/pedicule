@@ -14,6 +14,7 @@ const currentSource = sql`exists (
   where c.id=search_console_syncs.connection_id and c.project_id=search_console_syncs.project_id and c.workspace_id=search_console_syncs.workspace_id
   and c.provider='google_search_console' and c.status='ready' and c.verified_at is not null
   and c.external_account_id=search_console_syncs.input->>'externalAccountId'
+  and c.auth_mode=coalesce(search_console_syncs.input->>'authMode','reporting')
   and c.resource_id=search_console_syncs.input->>'siteUrl'
   and p.website_url=search_console_syncs.input->>'websiteUrl'
   and date_trunc('milliseconds',c.updated_at)=(search_console_syncs.input->>'connectionRevision')::timestamptz
@@ -78,6 +79,10 @@ function safeFailure(error: unknown) {
   if (error instanceof ConnectionError) {
     if (error.code === "connection_revoked")
       return "Google access was revoked or expired. Reconnect Search Console in Connections, then sync again.";
+    if (error.code === "insufficient_grant")
+      return "Google has not granted reporting access. Reconnect Search Console and allow the required read access.";
+    if (error.code === "temporary_failure")
+      return "Google is temporarily unavailable. Your last saved report is unchanged. Try again.";
     if (error.code === "resource_unavailable")
       return "Search Console data is unavailable for this report. Try syncing again. If the problem persists, verify the property in Connections.";
   }

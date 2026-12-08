@@ -7,6 +7,11 @@ import {
   IconRefresh,
 } from "@tabler/icons-react";
 import { requireUser } from "@/auth/session";
+import {
+  reportOptionsFromForm,
+  reportOptionsSchema,
+  searchTypeSchema,
+} from "@/lib/search-console/query";
 import { getSearchConsoleDashboard } from "@/lib/search-console/service";
 import { SubmitButton } from "@/components/onboarding/submit-button";
 import { SearchConsoleMetrics } from "@/components/search-console/metrics";
@@ -25,7 +30,37 @@ const periods = [7, 28, 90];
 async function SearchConsole({ searchParams }: { searchParams: SearchParams }) {
   const user = await requireUser();
   const params = await searchParams;
-  const data = await getSearchConsoleDashboard(user.id, params.days);
+  let options = reportOptionsSchema.parse(undefined);
+  let filterError = "";
+  try {
+    options = reportOptionsFromForm({ get: (name) => params[name] });
+  } catch {
+    filterError =
+      "Choose valid report filters and a date range of at most 90 days.";
+  }
+  const data = await getSearchConsoleDashboard(user.id, params.days, options);
+  const filterNames = [
+    "searchType",
+    "queryContains",
+    "pageContains",
+    "country",
+    "device",
+    "cohortName",
+    "startDate",
+    "endDate",
+  ];
+  const fieldValue = (name: string) =>
+    typeof params[name] === "string" ? params[name] : "";
+  const periodLink = (days: number) => {
+    const next = new URLSearchParams({ days: String(days) });
+    for (const name of filterNames.filter(
+      (name) => name !== "startDate" && name !== "endDate",
+    )) {
+      const value = fieldValue(name);
+      if (value) next.set(name, value);
+    }
+    return `/dashboard/search-console?${next}`;
+  };
   const { report, connection, latestSync, activeSync } = data;
   const lastUpdated = report?.sync.finishedAt ?? report?.sync.createdAt;
   const failedRefresh =
@@ -46,6 +81,14 @@ async function SearchConsole({ searchParams }: { searchParams: SearchParams }) {
         <form action={syncSearchConsole}>
           <input type="hidden" name="requestId" value={crypto.randomUUID()} />
           <input type="hidden" name="days" value={data.days} />
+          {filterNames.map((name) => (
+            <input
+              key={name}
+              type="hidden"
+              name={name}
+              value={fieldValue(name)}
+            />
+          ))}
           <SubmitButton
             className="search-sync-button"
             pendingLabel="Starting sync..."
@@ -57,6 +100,11 @@ async function SearchConsole({ searchParams }: { searchParams: SearchParams }) {
         </form>
       </header>
 
+      {filterError && (
+        <div className="search-notice search-notice-error" role="alert">
+          {filterError}
+        </div>
+      )}
       {error && (
         <div className="search-notice search-notice-error" role="alert">
           {error}
@@ -98,7 +146,7 @@ async function SearchConsole({ searchParams }: { searchParams: SearchParams }) {
           {periods.map((days) => (
             <Link
               key={days}
-              href={`/dashboard/search-console?days=${days}`}
+              href={periodLink(days)}
               aria-current={days === data.days ? "page" : undefined}
             >
               {days} days
@@ -117,6 +165,84 @@ async function SearchConsole({ searchParams }: { searchParams: SearchParams }) {
         </p>
       </div>
 
+      <details className="search-panel resource-picker">
+        <summary>Filter report or compare a cohort</summary>
+        <form method="get" className="onboarding-field">
+          <input type="hidden" name="days" value={data.days} />
+          <label htmlFor="report-search-type">Search type</label>
+          <select
+            id="report-search-type"
+            name="searchType"
+            defaultValue={options.searchType}
+          >
+            {searchTypeSchema.options.map((type) => (
+              <option key={type} value={type}>
+                {type}
+              </option>
+            ))}
+          </select>
+          <label htmlFor="report-cohort">Cohort name, optional</label>
+          <input
+            id="report-cohort"
+            name="cohortName"
+            maxLength={80}
+            defaultValue={fieldValue("cohortName")}
+          />
+          <label htmlFor="report-query">Query contains</label>
+          <input
+            id="report-query"
+            name="queryContains"
+            maxLength={1024}
+            defaultValue={fieldValue("queryContains")}
+          />
+          <label htmlFor="report-page">Page URL contains</label>
+          <input
+            id="report-page"
+            name="pageContains"
+            maxLength={1024}
+            defaultValue={fieldValue("pageContains")}
+          />
+          <label htmlFor="report-country">Country, three-letter code</label>
+          <input
+            id="report-country"
+            name="country"
+            maxLength={3}
+            placeholder="USA"
+            defaultValue={fieldValue("country")}
+          />
+          <label htmlFor="report-device">Device</label>
+          <select
+            id="report-device"
+            name="device"
+            defaultValue={fieldValue("device")}
+          >
+            <option value="">All devices</option>
+            {["DESKTOP", "MOBILE", "TABLET"].map((device) => (
+              <option key={device}>{device}</option>
+            ))}
+          </select>
+          <label htmlFor="report-start">Start date, optional</label>
+          <input
+            id="report-start"
+            type="date"
+            name="startDate"
+            defaultValue={fieldValue("startDate")}
+          />
+          <label htmlFor="report-end">End date, optional</label>
+          <input
+            id="report-end"
+            type="date"
+            name="endDate"
+            defaultValue={fieldValue("endDate")}
+          />
+          <p>
+            Filters combine with AND. Custom dates compare the preceding equal
+            period. Reports show finalized Pacific calendar dates. Page filters,
+            Discover and Google News use page aggregation.
+          </p>
+          <SubmitButton variant="outline">Apply filters</SubmitButton>
+        </form>
+      </details>
       {activeSync && (
         <SearchConsoleSyncProgress key={activeSync.id} sync={activeSync} />
       )}
@@ -162,7 +288,16 @@ async function SearchConsole({ searchParams }: { searchParams: SearchParams }) {
           <div className="search-report-dates">
             <h2>{reportRange(report.input.current)}</h2>
             <p>Compared with {reportRange(report.input.previous)}</p>
-            <span>Google Web Search. Finalized data. Pacific Time.</span>
+            <span>
+              Google {report.input.searchType} search. Finalized data. Pacific
+              Time.{" "}
+              {report.data.aggregation === "byPage"
+                ? "Page aggregation."
+                : "Property aggregation."}{" "}
+              {report.input.cohortName
+                ? `Cohort ${report.input.cohortName}.`
+                : ""}
+            </span>
           </div>
           {report.data.totals.current === null && (
             <div className="search-notice search-notice-neutral" role="status">

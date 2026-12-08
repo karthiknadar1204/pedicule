@@ -5,6 +5,8 @@ import { requireUser } from "@/auth/session";
 import { ConnectionError, parseProvider } from "@/lib/composio";
 import {
   connectProviderForOwner,
+  cancelPendingConnectionForOwner,
+  chooseConnectedAccountForOwner,
   finishOnboardingForOwner,
   refreshProviderForOwner,
   saveWebsiteForOwner,
@@ -39,7 +41,12 @@ export async function saveWebsite(formData: FormData) {
 }
 export async function connectProvider(formData: FormData) {
   return mutate((ownerId) =>
-    connectProviderForOwner(ownerId, parseProvider(formData.get("provider"))),
+    connectProviderForOwner(
+      ownerId,
+      parseProvider(formData.get("provider")),
+      formData.get("returnPath"),
+      formData.get("mode") === "management" ? "management" : "reporting",
+    ),
   );
 }
 export async function refreshProvider(formData: FormData) {
@@ -61,6 +68,26 @@ export async function selectResource(formData: FormData) {
 export async function finishOnboarding() {
   return mutate(async (ownerId) => {
     await finishOnboardingForOwner(ownerId);
-    return "/dashboard/visibility?notice=connections_verified";
+    return "/dashboard/seo?notice=connections_verified";
+  });
+}
+
+export async function cancelProvider(formData: FormData) {
+  return mutate(async (ownerId) => {
+    await cancelPendingConnectionForOwner(
+      ownerId,
+      parseProvider(formData.get("provider")),
+    );
+    return "/dashboard/connections?notice=authorization_cancelled";
+  });
+}
+export async function chooseGoogleAccount(formData: FormData) {
+  return mutate(async (ownerId) => {
+    await chooseConnectedAccountForOwner(
+      ownerId,
+      parseProvider(formData.get("provider")),
+      formData.get("accountId"),
+    );
+    return "/dashboard/connections?notice=choose_resource";
   });
 }

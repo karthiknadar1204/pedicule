@@ -1,6 +1,8 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { parseHTML } from "linkedom";
+import { allowedIntakeUrl, sitemapLinks } from "./inventory";
+import type { SeoIntakeSnapshot } from "./intake-types";
 import { z } from "zod";
 import { safePublicFetch, type PublicResponse } from "./network";
 import { safePublicPath, sameWebsiteUrl } from "./prompt";
@@ -325,60 +327,18 @@ export async function collectSearchConsolePairs(
   input: SeoReviewInput,
 ): Promise<SeoEvidence | null> {
   const baseline = input.baseline.searchConsole;
-  if (!baseline) return null;
+  if (
+    !baseline?.source ||
+    baseline.source.websiteUrl !== input.source.websiteUrl
+  )
+    return null;
   try {
-    const [
-      { db },
-      { searchConsoleSyncs },
-      { getOnboardingData },
-      { querySearchConsole, assertAccount },
-      { and, eq },
-    ] = await Promise.all([
-      import("@/db/client"),
-      import("@/db/schema"),
-      import("@/lib/connections"),
-      import("@/lib/composio"),
-      import("drizzle-orm"),
-    ]);
-    const { project, connections } = await getOnboardingData(ownerId);
-    if (!project || project.websiteUrl !== input.source.websiteUrl) return null;
-    const [sync] = await db
-      .select({ input: searchConsoleSyncs.input })
-      .from(searchConsoleSyncs)
-      .where(
-        and(
-          eq(searchConsoleSyncs.id, baseline.syncId),
-          eq(searchConsoleSyncs.projectId, project.id),
-          eq(searchConsoleSyncs.workspaceId, project.workspaceId),
-        ),
-      );
-    const connection = connections.find(
-      (c) =>
-        c.provider === "google_search_console" &&
-        c.status === "ready" &&
-        c.verifiedAt,
-    );
-    if (
-      !sync ||
-      !connection?.externalAccountId ||
-      sync.input.connectionId !== connection.id ||
-      sync.input.externalAccountId !== connection.externalAccountId ||
-      sync.input.siteUrl !== connection.resourceId ||
-      sync.input.siteUrl !== baseline.siteUrl ||
-      sync.input.websiteUrl !== input.source.websiteUrl
-    )
-      return null;
-    await assertAccount(
-      "google_search_console",
-      connection.externalAccountId,
-      ownerId,
-    );
+    const { querySearchConsoleForOwner } =
+      await import("@/lib/search-console/operations");
     const data = pairResponse.parse(
-      await querySearchConsole({
+      await querySearchConsoleForOwner(
         ownerId,
-        accountId: connection.externalAccountId,
-        siteUrl: baseline.siteUrl,
-        query: {
+        {
           startDate: baseline.startDate,
           endDate: baseline.endDate,
           type: "web",
@@ -388,7 +348,8 @@ export async function collectSearchConsolePairs(
           rowLimit: 1000,
           startRow: 0,
         },
-      }),
+        baseline.source,
+      ),
     );
     return {
       id: `gsc_pairs_${baseline.syncId}`,
@@ -422,10 +383,14 @@ export function createPublicationVerifier(
     source,
     revision,
     mergedCommitSha,
+    policyVersion,
+    intake,
   }: {
     source: SeoSourceSnapshot;
     revision: SeoRevisionResult;
     mergedCommitSha: string;
+    policyVersion?: string;
+    intake?: SeoIntakeSnapshot;
   }): Promise<SeoPublicationResult> {
     const checks: SeoCheck[] = [];
     const checkedAt = new Date().toISOString();
@@ -444,11 +409,13 @@ export function createPublicationVerifier(
           },
         ],
       };
+    const currentPolicy = policyVersion === "pedicule-seo.2";
+    const allowUrl = (url: URL) => allowedIntakeUrl(url, source.websiteUrl);
     let llms: string | null = null;
     try {
       const response = await fetchPublic(
         new URL("/llms.txt", source.websiteUrl),
-        { maxBytes: 500_000 },
+        { maxBytes: 500_000, allowUrl },
       );
       const body = response.body.toString("utf8");
       const good =
@@ -513,6 +480,7 @@ export function createPublicationVerifier(
         try {
           const response = await fetchPublic(new URL(path, source.websiteUrl), {
             maxBytes: 1_000_000,
+            allowUrl,
           });
           const body = response.body.toString("utf8"),
             type = response.headers["content-type"] ?? "";
@@ -531,7 +499,23 @@ export function createPublicationVerifier(
             route.expectedTexts.every((text) =>
               searchable.includes(normalize(text)),
             ) &&
-            novel.every((text) => searchable.includes(normalize(text)));
+            novel.every((text) => searchable.includes(normalize(text))) &&
+            (!currentPolicy ||
+              format !== "html" ||
+              !/noindex|none/i.test(
+                `${response.headers["x-robots-tag"] ?? ""} ${observation.robots ?? ""}`,
+              )) &&
+            (!currentPolicy ||
+              format !== "html" ||
+              Boolean(
+                observation.canonical &&
+                allowedIntakeUrl(
+                  new URL(observation.canonical),
+                  source.websiteUrl,
+                ) &&
+                new URL(observation.canonical).pathname.replace(/\/$/, "") ===
+                  new URL(response.url).pathname.replace(/\/$/, ""),
+              ));
           checks.push({
             id: `${format}_${index}`,
             label: `Live ${format} ${path}`,
@@ -552,7 +536,21 @@ export function createPublicationVerifier(
           });
         }
       }
-      const linked = Boolean(llms?.includes(route.markdownPath));
+      const linked = [
+        ...(llms ?? "").matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g),
+      ].some((match) => {
+        try {
+          const url = new URL(match[1], source.websiteUrl);
+          return (
+            allowedIntakeUrl(url, source.websiteUrl) &&
+            url.pathname === route.markdownPath &&
+            !url.search &&
+            !url.hash
+          );
+        } catch {
+          return false;
+        }
+      });
       checks.push({
         id: `index_${index}`,
         label: "Root index links the public representation",
@@ -561,6 +559,65 @@ export function createPublicationVerifier(
           ? `The root index includes ${route.markdownPath}.`
           : "The root index did not include the required Markdown representation.",
         required: true,
+      });
+    }
+    if (currentPolicy) {
+      const frontier = [
+        new URL("/sitemap.xml", source.websiteUrl).href,
+        ...(intake?.publicInventory
+          .filter((entry) => entry.kind === "sitemap" && entry.status === 200)
+          .map((entry) => entry.finalUrl ?? entry.url) ?? []),
+      ];
+      const visited = new Set<string>(),
+        listed = new Set<string>();
+      let budget = 2_000_000;
+      while (frontier.length && visited.size < 12 && budget > 0) {
+        const url = frontier.shift();
+        if (!url || visited.has(url) || !allowUrl(new URL(url))) continue;
+        visited.add(url);
+        try {
+          const response = await fetchPublic(url, {
+            maxBytes: Math.min(500_000, budget),
+            allowUrl,
+            timeoutMs: 8000,
+          });
+          budget -= response.body.length;
+          if (
+            response.status !== 200 ||
+            !allowUrl(new URL(response.url)) ||
+            !/^(?:(?:application|text)\/(?:[\w.+-]*\+)?xml|text\/plain)(?:;|$)/i.test(
+              response.headers["content-type"] ?? "",
+            )
+          )
+            continue;
+          const entries = sitemapLinks(response.body.toString("utf8"));
+          if (!entries) continue;
+          for (const entry of entries.links) {
+            const target = new URL(entry, response.url);
+            if (!allowUrl(target) || target.search || target.hash) continue;
+            if (entries.index) frontier.push(target.href);
+            else listed.add(target.pathname.replace(/\/$/, "") || "/");
+          }
+        } catch {}
+      }
+      for (const [index, route] of revision.publicRoutes.entries()) {
+        const found = listed.has(route.htmlPath.replace(/\/$/, "") || "/");
+        checks.push({
+          id: `sitemap_${index}`,
+          label: `Live sitemap includes ${route.htmlPath}`,
+          status: found ? "passed" : "failed",
+          details: found
+            ? "A signed-out successful canonical sitemap lists the affected HTML path. This does not establish Google indexing."
+            : "The affected HTML path was not found in the bounded canonical sitemap reads.",
+          required: true,
+        });
+      }
+      checks.push({
+        id: "inventory_scope",
+        label: "Verification coverage",
+        status: "passed",
+        details: `Verified affected routes and their declared revised text. ${intake?.publicInventory.length ?? 0} earlier inventory observations remain historical. Unchanged pages, full render equivalence and indexing are not established by this check.`,
+        required: false,
       });
     }
     return {

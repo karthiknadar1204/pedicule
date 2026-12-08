@@ -6,7 +6,9 @@ import {
   backgroundJobs,
   monitoringAnswers,
   monitoringRuns,
+  monitoringUsage,
   seoAgentEvents,
+  seoIntakes,
   seoDecisions,
   seoDeliveries,
   seoReviews,
@@ -15,12 +17,19 @@ import {
 } from "@/db/schema";
 import { getOnboardingData } from "@/lib/connections";
 import type { UserId } from "@/lib/domain/ids";
+import { ANALYSIS_LIMIT } from "@/lib/monitoring/service";
 import { calculateMetrics } from "@/lib/monitoring/metrics";
 import { getSearchConsoleDashboard } from "@/lib/search-console/service";
-import { loadSeoRuntime } from "./runtime";
+import { loadSeoRuntime, CURRENT_SEO_POLICY_VERSION } from "./runtime";
 import { getSeoActivity } from "./activity";
 import { refreshedSeoDeliveryStatus } from "./delivery-status";
-import { inspectSeoRepository, refreshSeoPullRequest } from "./github";
+import {
+  inspectSeoRepository,
+  refreshSeoPullRequest,
+  readSeoRepositoryBlob,
+} from "./github";
+import { hydrateSeoReviewSource } from "./intake";
+import { verifySeoRepositoryFile } from "./inventory";
 import { enqueueSeoWork, requireSeoQueue } from "@/queue/seo";
 import type {
   SeoBaseline,
@@ -101,10 +110,10 @@ function guard(condition: SQL) {
 }
 const todaySql = sql`(date_trunc('day', now() at time zone 'UTC') at time zone 'UTC')`;
 function noActiveWork(projectId: string) {
-  return sql`not exists(select 1 from background_jobs where project_id=${projectId}::uuid and kind in ('seo_review','repository_change','publication_check') and status in ('queued','running'))`;
+  return sql`not exists(select 1 from background_jobs where project_id=${projectId}::uuid and kind in ('seo_review','repository_change','publication_check') and status in ('queued','running')) and not exists(select 1 from seo_sitemap_submissions where project_id=${projectId}::uuid and status in ('intent','unknown'))`;
 }
 function noActiveDelivery(reviewId: string) {
-  return sql`not exists(select 1 from seo_deliveries where review_id=${reviewId}::uuid and operation='delivery' and (status in ('queued','running') or outcome_unknown))`;
+  return sql`not exists(select 1 from seo_deliveries where review_id=${reviewId}::uuid and operation='delivery' and (status in ('queued','running') or outcome_unknown)) and not exists(select 1 from seo_sitemap_submissions s join seo_deliveries d on d.id=s.delivery_id where d.review_id=${reviewId}::uuid and s.status in ('intent','unknown'))`;
 }
 export function seoSourceCurrentSql(
   source: SeoSourceSnapshot,
@@ -405,7 +414,20 @@ export async function getSeoWorkspace(ownerId: UserId): Promise<SeoWorkspace> {
   const data = await getOnboardingData(ownerId),
     project = data.project;
   const github = data.connections.find((c) => c.provider === "github");
+  const [analysisUsage] = await db
+    .select({ used: monitoringUsage.used })
+    .from(monitoringUsage)
+    .where(
+      and(
+        eq(monitoringUsage.ownerId, ownerId),
+        eq(monitoringUsage.kind, "analysis"),
+        eq(monitoringUsage.period, new Date().toISOString().slice(0, 10)),
+      ),
+    )
+    .limit(1);
   const base = {
+    analysisUsedToday: analysisUsage?.used ?? 0,
+    analysisLimit: ANALYSIS_LIMIT,
     project: project
       ? { name: project.name, websiteUrl: project.websiteUrl }
       : null,
@@ -708,6 +730,14 @@ async function captureBaseline(
     monitoring,
     searchConsole: gsc.report
       ? {
+          source: {
+            websiteUrl: gsc.report.input.websiteUrl,
+            connectionId: gsc.report.input.connectionId,
+            externalAccountId: gsc.report.input.externalAccountId,
+            connectionRevision: gsc.report.input.connectionRevision,
+            siteUrl: gsc.report.input.siteUrl,
+            authMode: gsc.report.input.authMode ?? "reporting",
+          },
           syncId: gsc.report.sync.id,
           capturedAt: gsc.report.sync.finishedAt ?? gsc.report.sync.createdAt,
           siteUrl: gsc.report.input.siteUrl,
@@ -720,6 +750,25 @@ async function captureBaseline(
       : null,
   };
 }
+async function rememberReviewRequest(id: string, requestId: string) {
+  const [saved] = await db
+    .update(seoReviews)
+    .set({
+      startRequests: sql`case when start_requests @> ${JSON.stringify([requestId])}::jsonb then start_requests else start_requests || ${JSON.stringify([requestId])}::jsonb end`,
+    })
+    .where(
+      and(
+        eq(seoReviews.id, id),
+        sql`(jsonb_array_length(start_requests)<128 or start_requests @> ${JSON.stringify([requestId])}::jsonb)`,
+      ),
+    )
+    .returning({ id: seoReviews.id });
+  if (!saved)
+    throw new SeoError(
+      "This review received too many start requests. Open its saved result directly.",
+    );
+  return saved.id;
+}
 export async function startSeoReview(ownerId: UserId, rawRequestId: unknown) {
   configuredQueue();
   const requestId = parseId(rawRequestId),
@@ -730,7 +779,7 @@ export async function startSeoReview(ownerId: UserId, rawRequestId: unknown) {
     .where(
       and(
         eq(seoReviews.projectId, data.project.id),
-        eq(seoReviews.requestId, requestId),
+        sql`(${seoReviews.requestId}=${requestId}::uuid or ${seoReviews.startRequests} @> ${JSON.stringify([requestId])}::jsonb)`,
       ),
     )
     .limit(1);
@@ -745,7 +794,7 @@ export async function startSeoReview(ownerId: UserId, rawRequestId: unknown) {
       ),
     )
     .limit(1);
-  if (active) return active.id;
+  if (active) return rememberReviewRequest(active.id, requestId);
   const connection = data.connections.find((c) => c.provider === "github");
   if (
     !connection ||
@@ -772,7 +821,10 @@ export async function startSeoReview(ownerId: UserId, rawRequestId: unknown) {
     );
   }
   const [runtime, baseline] = await Promise.all([
-    loadSeoRuntime({ mode: "review" }),
+    loadSeoRuntime({
+      mode: "review",
+      policyVersion: CURRENT_SEO_POLICY_VERSION,
+    }),
     captureBaseline(ownerId, data.project),
   ]);
   const input: SeoReviewInput = {
@@ -783,9 +835,42 @@ export async function startSeoReview(ownerId: UserId, rawRequestId: unknown) {
       github,
       repository,
     },
-    skill: { version: runtime.version, manifestHash: runtime.manifestHash },
+    skill: {
+      version: runtime.version,
+      manifestHash: runtime.manifestHash,
+      policyVersion: CURRENT_SEO_POLICY_VERSION,
+    },
     baseline,
   };
+  const [intake] = await db
+    .select()
+    .from(seoIntakes)
+    .where(
+      and(
+        eq(seoIntakes.projectId, data.project.id),
+        eq(seoIntakes.workspaceId, data.project.workspaceId),
+        eq(seoIntakes.status, "ready"),
+      ),
+    )
+    .orderBy(desc(seoIntakes.createdAt))
+    .limit(1);
+  if (
+    !intake?.snapshot ||
+    intake.source.websiteUrl !== input.source.websiteUrl ||
+    intake.source.countryCode !== input.source.countryCode ||
+    intake.source.languageCode !== input.source.languageCode ||
+    intake.source.repository?.baseSha !== repository.baseSha ||
+    intake.source.repository.treeSha !== repository.treeSha ||
+    intake.source.github?.connectionId !== github.connectionId ||
+    intake.source.github.externalAccountId !== github.externalAccountId ||
+    intake.source.github.connectionRevision !== github.connectionRevision ||
+    intake.source.github.repository !== github.repository
+  )
+    throw new SeoError(
+      "Inspect the website and selected repository before starting a review. A new inspection is needed after its source changes.",
+    );
+  input.source = hydrateSeoReviewSource(intake.source, intake.snapshot);
+  input.intake = intake.snapshot;
   const id = crypto.randomUUID(),
     jobId = crypto.randomUUID();
   try {
@@ -827,7 +912,7 @@ export async function startSeoReview(ownerId: UserId, rawRequestId: unknown) {
       .where(
         and(
           eq(seoReviews.projectId, data.project.id),
-          eq(seoReviews.requestId, requestId),
+          sql`(${seoReviews.requestId}=${requestId}::uuid or ${seoReviews.startRequests} @> ${JSON.stringify([requestId])}::jsonb)`,
         ),
       )
       .limit(1);
@@ -842,7 +927,7 @@ export async function startSeoReview(ownerId: UserId, rawRequestId: unknown) {
         ),
       )
       .limit(1);
-    if (active) return active.id;
+    if (active) return rememberReviewRequest(active.id, requestId);
     throw new SeoError(
       "A review could not start. Finish the active SEO task, check the connection and the daily review allowance, then try again.",
     );
@@ -1071,12 +1156,30 @@ export async function prepareSeoRevision(
   const id = crypto.randomUUID(),
     jobId = crypto.randomUUID(),
     number = review.currentRevisionNumber + 1;
+  const hydratedSource = structuredClone(review.input.source);
+  for (const path of review.result.recommendation.brief.writeScope) {
+    const file = hydratedSource.repository.files.find(
+      (entry) => entry.path === path,
+    );
+    if (file && file.content === null) {
+      const bytes = await readSeoRepositoryBlob(
+        ownerId,
+        hydratedSource.github,
+        file.sha,
+      );
+      file.content = verifySeoRepositoryFile(file, bytes).content;
+      if (file.content === null)
+        throw new SeoError(
+          "A scoped file could not be captured safely at the original commit.",
+        );
+    }
+  }
   const input = {
     reviewId: review.id,
     number,
     factsVersion: review.factsVersion,
     facts: review.confirmedFacts,
-    review: review.input,
+    review: { ...review.input, source: hydratedSource },
     result: review.result,
     instructions: instructions.data,
   };
@@ -1301,6 +1404,8 @@ export async function startSeoDelivery(
   const id = existing?.id ?? crypto.randomUUID(),
     jobId = crypto.randomUUID();
   const snapshot: SeoDeliverySnapshot = existing?.input ?? {
+    policyVersion: review.input.skill.policyVersion,
+    intake: review.input.intake,
     revisionId: revision.id,
     reviewId: review.id,
     approvalId: approval.id,
@@ -1432,6 +1537,7 @@ export async function refreshSeoDelivery(
           eq(seoDeliveries.generation, delivery.generation),
           eq(seoDeliveries.outcomeUnknown, false),
           sql`${seoDeliveries.status} not in ('queued','running')`,
+          sql`not exists(select 1 from seo_sitemap_submissions where delivery_id=${delivery.id}::uuid and status in ('intent','unknown'))`,
         ),
       )
       .returning(),
@@ -1527,6 +1633,7 @@ export async function verifySeoPublication(
             eq(seoDeliveries.generation, delivery.generation),
             eq(seoDeliveries.outcomeUnknown, false),
             sql`${seoDeliveries.status} not in ('queued','running')`,
+            sql`not exists(select 1 from seo_sitemap_submissions where delivery_id=${delivery.id}::uuid and status in ('intent','unknown'))`,
           ),
         ),
     ]);

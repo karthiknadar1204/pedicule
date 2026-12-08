@@ -98,6 +98,16 @@ test("onboarding persists verified selection, rejects foreign access and stale O
             })
             .where(eq(connections.projectId, data.project.id));
         }
+        if (String(body.endpoint).endsWith("/userinfo"))
+          return Response.json({
+            status: 200,
+            data: {
+              id: "fixture-subject",
+              email: "fixture@example.com",
+              verified_email: true,
+              name: "Fixture",
+            },
+          });
         if (String(body.endpoint).includes("accountSummaries"))
           return Response.json({
             status: 200,
@@ -171,7 +181,7 @@ test("onboarding persists verified selection, rejects foreign access and stale O
       refreshProviderForOwner(ownerA, "github"),
     ).rejects.toMatchObject({ code: "connection_revoked" });
     expect((await getOnboardingData(ownerA)).connections[0]?.status).toBe(
-      "needs_attention",
+      "pending",
     );
     upstreamOwner = ownerA;
     expect(await refreshProviderForOwner(ownerA, "github")).toBe(
@@ -202,9 +212,7 @@ test("onboarding persists verified selection, rejects foreign access and stale O
     expect(connection?.status).toBe("ready");
     expect(connection?.resourceId).toBe("fixture/website");
     expect(connection?.verifiedAt).toBeInstanceOf(Date);
-    await expect(finishOnboardingForOwner(ownerA)).rejects.toMatchObject({
-      code: "connections_required",
-    });
+    await finishOnboardingForOwner(ownerA);
     const project = (await getOnboardingData(ownerA)).project;
     if (!project) throw new Error("Fixture project missing.");
     await db.insert(connections).values([

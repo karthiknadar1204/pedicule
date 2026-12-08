@@ -3,6 +3,13 @@ import { createHash } from "node:crypto";
 import { lstat, readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
+import {
+  CURRENT_SEO_POLICY_INSTRUCTIONS,
+  CURRENT_SEO_POLICY_VERSION,
+  CURRENT_SEO_RUNTIME_VERSION,
+  SEO_WORKFLOW_PROCEDURES,
+} from "./workflow-policy";
+export { CURRENT_SEO_POLICY_VERSION } from "./workflow-policy";
 
 const hashSchema = z.string().regex(/^[a-f0-9]{64}$/);
 const packagePath = z
@@ -216,28 +223,53 @@ export async function verifySeoRuntime({ files }: { files: SeoRuntimeFiles }) {
   return { manifest, manifestHash };
 }
 
+export const seoProcedureRequestSchema = z.object({
+  path: packagePath.refine((path) => path.endsWith(".md")),
+  cursor: z.number().int().min(0).max(2_000_000),
+  maxCharacters: z.number().int().min(500).max(8000),
+}).strict();
+
 export async function loadSeoRuntime({
   mode = "review",
-}: { mode?: SeoRuntimeMode } = {}) {
-  const { manifest, manifestHash, contents } =
-    await readVerifiedRuntime(runtimeFiles);
-  const sources = manifest.contexts[mode].map((path) => {
+  policyVersion,
+  files = runtimeFiles,
+}: { mode?: SeoRuntimeMode; policyVersion?: string; files?: SeoRuntimeFiles } = {}) {
+  const { manifest, manifestHash, contents } = await readVerifiedRuntime(files);
+  if (policyVersion && policyVersion !== "pedicule-seo.1" && policyVersion !== CURRENT_SEO_POLICY_VERSION)
+    throw new SeoRuntimeIntegrityError("This SEO policy version is unavailable.");
+  const current = policyVersion === CURRENT_SEO_POLICY_VERSION;
+  const procedures = manifest.files.filter((file) => file.path.endsWith(".md")).map((file) => ({
+    ...file,
+    topic: SEO_WORKFLOW_PROCEDURES.find((procedure) => procedure.path === file.path)?.topic ?? "reference",
+  }));
+  const sources = current ? [] : manifest.contexts[mode].map((path) => {
     const content = contents.get(path);
     if (content === undefined)
-      throw new SeoRuntimeIntegrityError(
-        "A selected SEO instruction source is missing.",
-      );
+      throw new SeoRuntimeIntegrityError("A selected SEO instruction source is missing.");
     return `## Pinned source: ${path}\n\n${content}`;
   });
-  const instructions = `# Pedicule runtime policy\n\n${manifest.policyInstructions}\n\n${manifest.archivePolicy}\n\n${sources.join("\n\n")}`;
+  const instructions = `# Pedicule runtime policy\n\n${manifest.policyInstructions}\n\n${manifest.archivePolicy}\n\n${current ? `${CURRENT_SEO_POLICY_INSTRUCTIONS}\n\nWorkflow stages: ${JSON.stringify(manifest.stages)}\n\nProcedure catalogue: ${JSON.stringify(procedures)}` : sources.join("\n\n")}`;
   if (instructions.length > manifest.limits.maxContextCharacters)
-    throw new SeoRuntimeIntegrityError(
-      "The selected SEO instructions exceed the runtime context limit.",
-    );
+    throw new SeoRuntimeIntegrityError("The selected SEO instructions exceed the runtime context limit.");
   return {
-    version: manifest.version,
+    version: current ? CURRENT_SEO_RUNTIME_VERSION : manifest.version,
+    policyVersion: current ? CURRENT_SEO_POLICY_VERSION : manifest.policyVersion,
     manifestHash,
     instructions,
     stages: manifest.stages,
+    procedures,
+    readProcedure: (value: unknown) => {
+      const { path, cursor, maxCharacters } = seoProcedureRequestSchema.parse(value);
+      const source = procedures.find((file) => file.path === path);
+      const content = contents.get(path);
+      if (!source || content === undefined)
+        throw new SeoRuntimeIntegrityError("Choose a manifest-listed Markdown procedure.");
+      if (cursor > content.length)
+        throw new SeoRuntimeIntegrityError("The procedure cursor is outside the observed source.");
+      const end = Math.min(content.length, cursor + maxCharacters);
+      return { path, sha256: source.sha256, manifestHash, sourceCommit: manifest.source.commit,
+        cursor, nextCursor: end < content.length ? end : null, totalCharacters: content.length,
+        excerpt: content.slice(cursor, end), limitation: "Pinned procedure only. This is not evidence that its checks ran." };
+    },
   };
 }

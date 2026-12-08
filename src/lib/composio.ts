@@ -1,4 +1,13 @@
 import "server-only";
+import { z } from "zod";
+import {
+  propertyCoversUrl,
+  searchAnalyticsRequestSchema,
+} from "./search-console/query";
+import type {
+  SearchConsoleFilterGroup,
+  SearchConsoleSearchType,
+} from "./search-console/query";
 import type { UserId } from "@/lib/domain/ids";
 
 export const providerRegistry = {
@@ -27,6 +36,12 @@ export const requiredProviders: Provider[] = [
   "github",
 ];
 export type Resource = { id: string; label: string };
+export type GoogleAuthMode = "reporting" | "management";
+export type GoogleIdentity = {
+  email: string;
+  name: string | null;
+  subject: string;
+};
 export class ConnectionError extends Error {
   constructor(public readonly code: string) {
     super(code);
@@ -47,9 +62,14 @@ export function isComposioConfigured(provider: Provider) {
     process.env[providerRegistry[provider].authConfigEnv],
   );
 }
-function config(provider: Provider) {
+function config(provider: Provider, mode: GoogleAuthMode = "reporting") {
   const apiKey = process.env.COMPOSIO_API_KEY;
-  const authConfigId = process.env[providerRegistry[provider].authConfigEnv];
+  const authConfigId =
+    process.env[
+      provider === "google_search_console" && mode === "management"
+        ? "COMPOSIO_SEARCH_CONSOLE_MANAGEMENT_AUTH_CONFIG_ID"
+        : providerRegistry[provider].authConfigEnv
+    ];
   if (!apiKey || !authConfigId) throw new ConnectionError("not_configured");
   return { apiKey, authConfigId };
 }
@@ -72,7 +92,8 @@ async function request(
   path: string,
   body?: unknown,
 ): Promise<unknown> {
-  const { apiKey } = config(provider);
+  const apiKey = process.env.COMPOSIO_API_KEY;
+  if (!apiKey) throw new ConnectionError("not_configured");
   const response = await fetch(`https://backend.composio.dev/api/v3.1${path}`, {
     method: body === undefined ? "GET" : "POST",
     headers: { "x-api-key": apiKey, "Content-Type": "application/json" },
@@ -84,7 +105,7 @@ async function request(
     throw new ConnectionError(
       response.status === 401 || response.status === 403
         ? "connection_revoked"
-        : "connection_failed",
+        : "temporary_failure",
     );
   return response.json();
 }
@@ -92,10 +113,11 @@ export async function createConnectLink(
   provider: Provider,
   ownerId: UserId,
   callbackUrl: string,
+  mode: GoogleAuthMode = "reporting",
 ) {
   const result = record(
     await request(provider, "/connected_accounts/link", {
-      auth_config_id: config(provider).authConfigId,
+      auth_config_id: config(provider, mode).authConfigId,
       user_id: ownerId,
       callback_url: callbackUrl,
     }),
@@ -116,6 +138,7 @@ export async function assertAccount(
   provider: Provider,
   accountId: string,
   ownerId: UserId,
+  mode: GoogleAuthMode = "reporting",
 ) {
   const account = record(
     await request(
@@ -126,7 +149,7 @@ export async function assertAccount(
   if (
     account.id !== accountId ||
     account.user_id !== ownerId ||
-    record(account.auth_config).id !== config(provider).authConfigId ||
+    record(account.auth_config).id !== config(provider, mode).authConfigId ||
     record(account.toolkit).slug !== providerRegistry[provider].toolkit ||
     account.is_disabled === true ||
     record(account.auth_config).is_disabled === true
@@ -147,13 +170,14 @@ async function proxy(
   ownerId: UserId,
   endpoint: string,
   body?: unknown,
+  method: "GET" | "POST" | "PUT" = body === undefined ? "GET" : "POST",
 ) {
   const response = record(
     await request(provider, "/tools/execute/proxy", {
       connected_account_id: accountId,
       user_id: ownerId,
       endpoint,
-      method: body === undefined ? "GET" : "POST",
+      method,
       ...(body === undefined ? {} : { body }),
     }),
   );
@@ -163,9 +187,13 @@ async function proxy(
     response.status >= 300
   ) {
     throw new ConnectionError(
-      response.status === 401 || response.status === 403
+      response.status === 401
         ? "connection_revoked"
-        : "resource_unavailable",
+        : response.status === 403
+          ? "insufficient_grant"
+          : response.status === 404
+            ? "resource_unavailable"
+            : "temporary_failure",
     );
   }
   return response.data;
@@ -174,8 +202,9 @@ export async function listResources(
   provider: Provider,
   accountId: string,
   ownerId: UserId,
+  mode: GoogleAuthMode = "reporting",
 ): Promise<Resource[]> {
-  await assertAccount(provider, accountId, ownerId);
+  await assertAccount(provider, accountId, ownerId, mode);
   if (provider === "github") {
     const resources: Resource[] = [];
     for (let page = 1; page <= 5; page++) {
@@ -254,10 +283,15 @@ export async function verifyResource(
   accountId: string,
   ownerId: UserId,
   resourceId: string,
+  mode: GoogleAuthMode = "reporting",
 ) {
-  const resources = await listResources(provider, accountId, ownerId);
+  const resources = await listResources(provider, accountId, ownerId, mode);
   if (!resources.some((resource) => resource.id === resourceId))
-    throw new ConnectionError("resource_unavailable");
+    throw new ConnectionError(
+      provider === "google_search_console"
+        ? "missing_property"
+        : "resource_unavailable",
+    );
   if (provider === "github") {
     const path = resourceId.split("/").map(encodeURIComponent).join("/");
     await proxy(
@@ -276,13 +310,31 @@ export async function verifyResource(
     const endDate = new Date(Date.now() - 3 * 86400000)
       .toISOString()
       .slice(0, 10);
-    await proxy(
+    const result = await proxy(
       provider,
       accountId,
       ownerId,
       `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(resourceId)}/searchAnalytics/query`,
       { startDate: endDate, endDate, rowLimit: 1 },
     );
+    if (
+      !z
+        .object({
+          rows: z
+            .array(
+              z.object({
+                clicks: z.number().finite().nonnegative(),
+                impressions: z.number().finite().nonnegative(),
+                ctr: z.number().finite().min(0).max(1),
+                position: z.number().finite().nonnegative(),
+              }),
+            )
+            .max(1)
+            .optional(),
+        })
+        .safeParse(result).success
+    )
+      throw new ConnectionError("temporary_failure");
   } else {
     if (!/^properties\/\d+$/.test(resourceId))
       throw new ConnectionError("resource_unavailable");
@@ -303,12 +355,13 @@ export async function verifyResource(
 export type SearchAnalyticsRequest = {
   startDate: string;
   endDate: string;
-  type: "web";
+  type: SearchConsoleSearchType;
   dataState: "final";
   dimensions: ("date" | "query" | "page" | "country" | "device")[];
   aggregationType: "byProperty" | "byPage";
   rowLimit: number;
   startRow: number;
+  dimensionFilterGroups?: SearchConsoleFilterGroup[];
 };
 export async function querySearchConsole({
   accountId,
@@ -326,7 +379,7 @@ export async function querySearchConsole({
     accountId,
     ownerId,
     `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/searchAnalytics/query`,
-    query,
+    searchAnalyticsRequestSchema.parse(query),
   );
 }
 
@@ -484,4 +537,195 @@ export async function executeGitHubOperation({
     data: response.data,
     binaryData: response.binary_data ?? null,
   };
+}
+
+export async function readGoogleIdentity(
+  provider: Exclude<Provider, "github">,
+  accountId: string,
+  ownerId: UserId,
+  mode: GoogleAuthMode = "reporting",
+): Promise<GoogleIdentity> {
+  await assertAccount(provider, accountId, ownerId, mode);
+  const identity = z
+    .object({
+      id: z.string().min(1),
+      email: z.email(),
+      verified_email: z.literal(true),
+      name: z.string().optional(),
+    })
+    .safeParse(
+      await proxy(
+        provider,
+        accountId,
+        ownerId,
+        "https://www.googleapis.com/oauth2/v2/userinfo",
+      ),
+    );
+  if (!identity.success) throw new ConnectionError("identity_unavailable");
+  return {
+    subject: identity.data.id,
+    email: identity.data.email,
+    name: identity.data.name ?? null,
+  };
+}
+export async function listConnectedGoogleAccounts(
+  provider: Exclude<Provider, "github">,
+  ownerId: UserId,
+  mode: GoogleAuthMode = "reporting",
+) {
+  const accounts: { id: string; identity: GoogleIdentity }[] = [];
+  let cursor = "";
+  for (let page = 0; page < 5; page++) {
+    const params = new URLSearchParams({
+      user_ids: ownerId,
+      auth_config_ids: config(provider, mode).authConfigId,
+      toolkit_slugs: providerRegistry[provider].toolkit,
+      statuses: "ACTIVE",
+      limit: "20",
+    });
+    if (cursor) params.set("cursor", cursor);
+    const data = record(
+      await request(provider, `/connected_accounts?${params}`),
+    );
+    for (const item of array(data.items)) {
+      const account = record(item);
+      if (
+        account.user_id !== ownerId ||
+        record(account.auth_config).id !==
+          config(provider, mode).authConfigId ||
+        record(account.toolkit).slug !== providerRegistry[provider].toolkit ||
+        account.status !== "ACTIVE" ||
+        account.is_disabled === true
+      )
+        continue;
+      const id = string(account.id);
+      try {
+        accounts.push({
+          id,
+          identity: await readGoogleIdentity(provider, id, ownerId, mode),
+        });
+      } catch (error) {
+        if (
+          !(error instanceof ConnectionError) ||
+          ![
+            "connection_revoked",
+            "insufficient_grant",
+            "identity_unavailable",
+          ].includes(error.code)
+        )
+          throw error;
+      }
+    }
+    if (!data.next_cursor) return accounts;
+    cursor = string(data.next_cursor);
+  }
+  throw new ConnectionError("resource_limit");
+}
+export async function searchConsolePermission(
+  accountId: string,
+  ownerId: UserId,
+  siteUrl: string,
+  mode: GoogleAuthMode = "reporting",
+) {
+  await assertAccount("google_search_console", accountId, ownerId, mode);
+  const result = z
+    .object({
+      siteEntry: z
+        .array(
+          z.object({
+            siteUrl: z.string(),
+            permissionLevel: z.enum([
+              "siteOwner",
+              "siteFullUser",
+              "siteRestrictedUser",
+              "siteUnverifiedUser",
+            ]),
+          }),
+        )
+        .optional(),
+    })
+    .parse(
+      await proxy(
+        "google_search_console",
+        accountId,
+        ownerId,
+        "https://www.googleapis.com/webmasters/v3/sites",
+      ),
+    );
+  const property = result.siteEntry?.find(
+    (site) =>
+      site.siteUrl === siteUrl && site.permissionLevel !== "siteUnverifiedUser",
+  );
+  if (!property) throw new ConnectionError("missing_property");
+  return property.permissionLevel;
+}
+export async function inspectSearchConsoleUrl({
+  accountId,
+  ownerId,
+  siteUrl,
+  inspectionUrl,
+}: {
+  accountId: string;
+  ownerId: UserId;
+  siteUrl: string;
+  inspectionUrl: string;
+}) {
+  return proxy(
+    "google_search_console",
+    accountId,
+    ownerId,
+    "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+    { siteUrl, inspectionUrl, languageCode: "en-US" },
+  );
+}
+export async function readSearchConsoleSitemaps({
+  accountId,
+  ownerId,
+  siteUrl,
+  sitemapUrl,
+}: {
+  accountId: string;
+  ownerId: UserId;
+  siteUrl: string;
+  sitemapUrl?: string;
+}) {
+  return proxy(
+    "google_search_console",
+    accountId,
+    ownerId,
+    `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/sitemaps${sitemapUrl ? `/${encodeURIComponent(sitemapUrl)}` : ""}`,
+  );
+}
+export async function submitSearchConsoleSitemap({
+  accountId,
+  ownerId,
+  siteUrl,
+  sitemapUrl,
+}: {
+  accountId: string;
+  ownerId: UserId;
+  siteUrl: string;
+  sitemapUrl: string;
+}) {
+  const permission = await searchConsolePermission(
+    accountId,
+    ownerId,
+    siteUrl,
+    "management",
+  );
+  if (permission !== "siteOwner" && permission !== "siteFullUser")
+    throw new ConnectionError("insufficient_grant");
+  if (!propertyCoversUrl(siteUrl, sitemapUrl))
+    throw new ConnectionError("property_mismatch");
+  const url = new URL(sitemapUrl);
+  if (url.href !== sitemapUrl || url.search || url.hash)
+    throw new ConnectionError("property_mismatch");
+  await proxy(
+    "google_search_console",
+    accountId,
+    ownerId,
+    `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/sitemaps/${encodeURIComponent(sitemapUrl)}`,
+    undefined,
+    "PUT",
+  );
 }

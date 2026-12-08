@@ -17,10 +17,20 @@ import {
   verifySeoPublication,
 } from "@/lib/seo/service";
 import type { UserId } from "@/lib/domain/ids";
+import {
+  startSeoIntake,
+  continueSeoIntake,
+  acceptPartialSeoIntake,
+} from "@/lib/seo/intake-service";
 
 function reviewPath(value: unknown) {
   const id = z.uuid().safeParse(value);
   return id.success ? `/dashboard/seo/${id.data}` : "/dashboard/seo";
+}
+
+function intakePath(value: unknown) {
+  const id = z.uuid().safeParse(value);
+  return id.success ? `/dashboard/seo/intakes/${id.data}` : "/dashboard/seo";
 }
 
 function revisionPath(value: unknown) {
@@ -54,6 +64,31 @@ async function performSeoAction(
   revalidatePath("/dashboard/seo", "layout");
   revalidatePath("/dashboard/approvals");
   redirect(destination);
+}
+
+export async function beginSeoInspection(form: FormData) {
+  await performSeoAction("/dashboard/seo", async (ownerId) => {
+    const id = await startSeoIntake(ownerId, form.get("requestId"));
+    return `${intakePath(id)}?notice=inspection_started`;
+  });
+}
+
+export async function resumeSeoInspection(form: FormData) {
+  await performSeoAction(intakePath(form.get("intakeId")), async (ownerId) => {
+    const id = await continueSeoIntake(
+      ownerId,
+      form.get("intakeId"),
+      form.get("requestId"),
+    );
+    return `${intakePath(id)}?notice=inspection_resumed`;
+  });
+}
+
+export async function usePartialSeoInspection(form: FormData) {
+  await performSeoAction(intakePath(form.get("intakeId")), async (ownerId) => {
+    const id = await acceptPartialSeoIntake(ownerId, form.get("intakeId"));
+    return `${intakePath(id)}?notice=inspection_partial_saved`;
+  });
 }
 
 export async function beginSeoReview(form: FormData) {

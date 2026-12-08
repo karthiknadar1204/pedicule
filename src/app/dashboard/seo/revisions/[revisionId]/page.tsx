@@ -8,6 +8,7 @@ import { requireUser } from "@/auth/session";
 import { getSeoRevision } from "@/lib/seo/service";
 import { DashboardLoading } from "@/components/dashboard/loading";
 import { SubmitButton } from "@/components/onboarding/submit-button";
+import { SeoSitemapPanel } from "@/components/seo/sitemap";
 import { SeoActivity } from "@/components/seo/activity";
 import { SeoProgress } from "@/components/seo/progress";
 import {
@@ -393,6 +394,14 @@ async function Revision({ params, searchParams }: Props) {
           sourceCurrent={data.sourceCurrent}
         />
       ))}
+      {latestDelivery?.status === "live_verified" && revision.digest && (
+        <SeoSitemapPanel
+          ownerId={user.id}
+          deliveryId={latestDelivery.id}
+          revisionId={revision.id}
+          digest={revision.digest}
+        />
+      )}
     </div>
   );
 }

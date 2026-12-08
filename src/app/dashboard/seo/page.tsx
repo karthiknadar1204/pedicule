@@ -4,6 +4,8 @@ import Link from "next/link";
 import { IconSparkles, IconArrowRight } from "@tabler/icons-react";
 import { requireUser } from "@/auth/session";
 import { getSeoWorkspace } from "@/lib/seo/service";
+import { getSeoIntakes } from "@/lib/seo/intake-service";
+import { SeoIntakeList } from "@/components/seo/intake";
 import { DashboardLoading } from "@/components/dashboard/loading";
 import { SubmitButton } from "@/components/onboarding/submit-button";
 import {
@@ -12,21 +14,35 @@ import {
   type SeoSearchParams,
 } from "@/components/seo/results";
 import { SeoProgress } from "@/components/seo/progress";
-import { beginSeoReview } from "./actions";
+import { beginSeoReview, beginSeoInspection } from "./actions";
 
 export const metadata: Metadata = { title: "SEO agent" };
 
 async function SeoHome({ searchParams }: { searchParams: SeoSearchParams }) {
   const user = await requireUser();
-  const [data, params] = await Promise.all([
+  const [data, intakes, params] = await Promise.all([
     getSeoWorkspace(user.id),
+    getSeoIntakes(user.id),
     searchParams,
   ]);
+  const activeIntake = intakes.find(
+    (intake) => intake.status === "queued" || intake.status === "running",
+  );
+  const readyIntake = intakes.find(
+    (intake) =>
+      intake.status === "ready" &&
+      intake.sourceCurrent &&
+      intake.repository &&
+      intake.websiteUrl === data.project?.websiteUrl,
+  );
   const canStart =
     data.project &&
     data.githubReady &&
+    readyIntake &&
+    !activeIntake &&
     !data.activeWork &&
-    data.reviewsUsedToday < data.reviewLimit;
+    data.reviewsUsedToday < data.reviewLimit &&
+    data.analysisLimit - data.analysisUsedToday >= 2;
   const pending = data.revisions.filter(
     (revision) =>
       revision.status === "ready" &&
@@ -70,6 +86,18 @@ async function SeoHome({ searchParams }: { searchParams: SeoSearchParams }) {
         </form>
       </header>
       <SeoNotice {...params} />
+      {(data.reviewsUsedToday >= data.reviewLimit ||
+        data.analysisLimit - data.analysisUsedToday < 2) && (
+        <div className="seo-notice" role="status">
+          <strong>Today&apos;s review allowance is used</strong>
+          <p>
+            {data.reviewsUsedToday} of {data.reviewLimit} reviews and{" "}
+            {data.analysisUsedToday} of {data.analysisLimit} analysis calls
+            used. Allowances renew at midnight UTC. Website inspections can
+            continue without analysis calls.
+          </p>
+        </div>
+      )}
       {(!data.project || !data.githubReady) && (
         <div className="seo-notice">
           <strong>
@@ -78,8 +106,9 @@ async function SeoHome({ searchParams }: { searchParams: SeoSearchParams }) {
               : "Connect your website repository"}
           </strong>
           <p>
-            The agent needs your public website and a verified GitHub repository
-            to inspect the existing content.
+            {!data.project
+              ? "Save your website, then collect its public pages."
+              : "You can inspect public pages now. Connect GitHub and run a new inspection to include code before an agent review."}
           </p>
           <Link href="/dashboard/connections">Open Connections</Link>
         </div>
@@ -96,6 +125,8 @@ async function SeoHome({ searchParams }: { searchParams: SeoSearchParams }) {
         </>
       )}
       <div className="seo-workflow-strip" aria-label="SEO workflow">
+        <span>Collect sources</span>
+        <IconArrowRight size={15} aria-hidden="true" />
         <span>Review evidence</span>
         <IconArrowRight size={15} aria-hidden="true" />
         <span>Confirm facts</span>
@@ -106,6 +137,48 @@ async function SeoHome({ searchParams }: { searchParams: SeoSearchParams }) {
         <IconArrowRight size={15} aria-hidden="true" />
         <span>Verify live</span>
       </div>
+      <section className="seo-panel">
+        <div className="seo-section-heading">
+          <div>
+            <h2>Website evidence</h2>
+            <p>
+              Inspect public pages, Markdown, sitemaps and connected code.
+              Sources are saved before analysis.
+            </p>
+          </div>
+          <form action={beginSeoInspection}>
+            <input type="hidden" name="requestId" value={crypto.randomUUID()} />
+            <SubmitButton
+              variant="outline"
+              pendingLabel="Starting inspection..."
+              disabled={!data.project || Boolean(activeIntake)}
+            >
+              Inspect website
+            </SubmitButton>
+          </form>
+        </div>
+        {activeIntake && (
+          <SeoProgress
+            kind="intake"
+            id={activeIntake.id}
+            delayed={Boolean(activeIntake.dispatchError)}
+          />
+        )}
+        {intakes.length > 0 ? (
+          <SeoIntakeList intakes={intakes} />
+        ) : (
+          <p className="seo-help">
+            Start an inspection to see which sources the agent can use and where
+            evidence is missing. Google data can be added independently.
+          </p>
+        )}
+        <p className="seo-footnote">
+          {readyIntake
+            ? "Saved repository evidence is available. Start a review above to analyze it; the server checks that its source is still current."
+            : "A saved inspection with the current website repository is required before an agent review. If your connection or repository changes, inspect again."}{" "}
+          An inspection uses no analysis model calls.
+        </p>
+      </section>
       {pending.length > 0 && (
         <Link href="/dashboard/approvals" className="seo-approval-banner">
           <span>

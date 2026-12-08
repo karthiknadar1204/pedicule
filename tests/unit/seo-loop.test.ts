@@ -1,4 +1,5 @@
-import { expect, mock, test } from "bun:test";
+import { createHash } from "node:crypto";
+import { expect, mock, spyOn, test } from "bun:test";
 import { z } from "zod";
 import { parseUserId, type ConnectionId } from "../../src/lib/domain/ids";
 import type {
@@ -12,8 +13,9 @@ import type {
 mock.module("server-only", () => ({}));
 const { defineSeoTool, runSeoToolLoop, toolExplanation, boundedObservation } =
   await import("../../src/lib/seo/loop");
-const { createSeoModelClient } = await import("../../src/lib/seo/model");
-const { createSeoRevisionTools, createSeoReviewTools } =
+const modelModule = await import("../../src/lib/seo/model");
+const { createSeoModelClient, SeoBudgetError } = modelModule;
+const { createSeoRevisionTools, createSeoReviewTools, runSeoReview } =
   await import("../../src/lib/seo/agent");
 const ownerId = parseUserId("loop-test-owner");
 function journal() {
@@ -412,7 +414,12 @@ function fixture(): SeoRevisionInput {
           files: [
             {
               path: "lib/research/faq.ts",
-              sha: "c".repeat(40),
+              sha: createHash("sha1")
+                .update(
+                  `blob ${Buffer.byteLength("export const faq = 'old';")}\0`,
+                )
+                .update("export const faq = 'old';")
+                .digest("hex"),
               mode: "100644",
               size: 25,
               content: "export const faq = 'old';",
@@ -650,40 +657,33 @@ test("provider tool schemas use supported nested unions while server validation 
   });
 });
 
-test("review tools advertise only loaded content paths and omit unavailable repository reads", async () => {
+test("repository readers keep safe discovery separate from write permission and reject paths outside the frozen tree", async () => {
   const input = fixture().review;
-  input.source.repository.files.push({
-    path: "lib/research/unloaded.ts",
-    sha: "d".repeat(40),
-    mode: "100644",
-    size: 50,
-    content: null,
+  const tools = createSeoReviewTools({
+    ownerId,
+    input,
+    stages: [],
+    research: async () => {
+      throw Error("No live call");
+    },
   });
-  const makeTools = () =>
-    createSeoReviewTools({
-      ownerId,
-      input,
-      stages: [],
-      research: async () => {
-        throw Error("No live call");
-      },
-    });
-  const read = makeTools().find((tool) => tool.name === "read_repository_file");
+  const read = tools.find((tool) => tool.name === "read_repository_file");
   if (!read) throw Error("Missing repository reader");
-  expect(read.parameters()).toMatchObject({
-    properties: { path: { enum: ["lib/research/faq.ts"] } },
-  });
-  expect(() =>
-    read.execute(args({ path: "README.md" }), {
-      journal: journal(),
-      round: 1,
-      deadline: Date.now() + 1000,
-    }),
-  ).toThrow(z.ZodError);
-  input.source.repository.files = [];
-  expect(makeTools().some((tool) => tool.name === "read_repository_file")).toBe(
-    false,
+  const context = { journal: journal(), round: 1, deadline: Date.now() + 1000 };
+  await expect(
+    read.execute(args({ path: "README.md" }), context),
+  ).rejects.toThrow();
+  await expect(
+    read.execute(args({ path: "../private.env" }), context),
+  ).rejects.toThrow();
+  const snapshot = JSON.stringify(input);
+  const observed = await read.execute(
+    args({ path: "lib/research/faq.ts" }),
+    context,
   );
+  expect(observed.kind).toBe("observation");
+  expect(observed.evidenceIds).toHaveLength(1);
+  expect(JSON.stringify(input)).toBe(snapshot);
 });
 
 test("a review repairs product citations using observed source IDs and returns a consistent no-change decision", async () => {
@@ -702,7 +702,6 @@ test("a review repairs product citations using observed source IDs and returns a
   const review = (citation: string) => ({
     facts: [
       {
-        id: "public_faq",
         text: "The public FAQ explains a supported feature.",
         evidenceIds: [citation],
       },
@@ -873,5 +872,521 @@ test("hidden paid tools cannot execute and allowance changes during a model roun
     });
     expect(executed).toBe(0);
     expect(result).toContain("unavailable");
+  }
+});
+
+test("intake evidence becomes citable only when actually supplied or returned by a stored-observation read", async () => {
+  const { seoInitialIntakeContext } = await import("../../src/lib/seo/agent");
+  const input = fixture().review;
+  const evidence = Array.from({ length: 8 }, (_, index) => ({
+    id: `intake_${index}`,
+    kind: "website" as const,
+    title: `Captured page ${index}`,
+    url: `https://example.com/page-${index}`,
+    observedAt: "2026-12-08T00:00:00Z",
+    summary: JSON.stringify({
+      status: 200,
+      text: "A supported public product answer.",
+    }),
+  }));
+  input.intake = {
+    version: 1,
+    sourceKey: "source",
+    startedAt: "2026-12-08T00:00:00Z",
+    updatedAt: "2026-12-08T00:00:00Z",
+    canonicalOrigin: "https://example.com",
+    publicInventory: [],
+    capturedRepositoryFiles: [],
+    evidence,
+    coverage: {
+      status: "limited",
+      complete: false,
+      publicRequests: 8,
+      publicBytes: 1000,
+      repositoryReads: 0,
+      repositoryBytes: 0,
+      pendingPublic: 1,
+      pendingRepository: 0,
+      formats: {
+        html: 8,
+        markdown: 0,
+        robots: 0,
+        sitemap: 0,
+        llms: 0,
+        unknown: 0,
+      },
+      repositoryRoutes: [],
+      gaps: [],
+      limitations: ["Remaining crawl evidence is pending."],
+    },
+  };
+  const initial = seoInitialIntakeContext(input);
+  expect(initial.evidence.map((item) => item.id)).toEqual(
+    evidence.slice(0, 6).map((item) => item.id),
+  );
+  expect(JSON.stringify(initial).length).toBeLessThan(15_000);
+  const tools = createSeoReviewTools({
+    ownerId,
+    input,
+    stages: [],
+    research: async () => {
+      throw Error("No live call");
+    },
+  });
+  const selected = (name: string) => {
+    const tool = tools.find((entry) => entry.name === name);
+    if (!tool) throw Error("fixture");
+    return tool;
+  };
+  const context = { journal: journal(), round: 1, deadline: Date.now() + 1000 };
+  const result = {
+    facts: [
+      {
+        text: "The public site provides a supported answer.",
+        evidenceIds: ["intake_6"],
+      },
+    ],
+    recommendation: {
+      kind: "no_change",
+      title: "Keep the answer",
+      summary: "The existing answer is supported.",
+      reason: "The existing public answer is supported.",
+      evidenceIds: ["intake_6"],
+      limitations: [],
+    },
+    stages: Array.from({ length: 22 }, (_, index) => ({
+      stage: index + 1,
+      status: "pending",
+      detail: "No completion observation.",
+      evidenceIds: [],
+    })),
+  };
+  expect(() =>
+    selected("finish_review").execute(args({ result }), context),
+  ).toThrow();
+  const before = JSON.stringify(input);
+  const read = await selected("read_stored_observations").execute(
+    args({ cursor: 6, limit: 1 }),
+    context,
+  );
+  expect(read.evidenceIds).toEqual(["intake_6"]);
+  const finished = await selected("finish_review").execute(
+    args({ result }),
+    context,
+  );
+  expect(finished.kind).toBe("finish");
+  expect(JSON.stringify(input)).toBe(before);
+});
+
+test("read-only Google tools preserve exact cohort parameters, frozen source and returned provenance", async () => {
+  const input = fixture().review;
+  input.baseline.searchConsole = {
+    syncId: "sync",
+    capturedAt: "2026-12-08T00:00:00Z",
+    siteUrl: "sc-domain:example.com",
+    startDate: "2026-11-01",
+    endDate: "2026-11-28",
+    totals: null,
+    queries: [],
+    pages: [],
+    source: {
+      websiteUrl: input.source.websiteUrl,
+      connectionId: input.source.github.connectionId,
+      externalAccountId: "google-account",
+      connectionRevision: "2026-12-08T00:00:00Z",
+      siteUrl: "sc-domain:example.com",
+      authMode: "reporting",
+    },
+  };
+  const context = { journal: journal(), round: 1, deadline: Date.now() + 1000 };
+  let queries = 0,
+    inspections = 0,
+    sitemaps = 0;
+  const tools = createSeoReviewTools({
+    ownerId,
+    input,
+    stages: [],
+    research: async () => {
+      throw Error("No live call");
+    },
+    google: {
+      querySearchConsoleForOwner: async (owner, query, expected) => {
+        queries++;
+        expect(owner).toBe(ownerId);
+        expect(expected).toEqual(input.baseline.searchConsole?.source);
+        expect(query).toMatchObject({
+          dimensions: ["query", "page"],
+          type: "image",
+          aggregationType: "byPage",
+          rowLimit: 100,
+          startRow: 0,
+          dimensionFilterGroups: [
+            {
+              filters: [
+                { operator: "excludingRegex", expression: "brand|brand name" },
+              ],
+            },
+          ],
+        });
+        return {
+          rows: [
+            {
+              keys: ["actual buyer question", "https://example.com/faq"],
+              clicks: 1,
+              impressions: 4,
+              ctr: 0.25,
+              position: 3,
+            },
+          ],
+        };
+      },
+      inspectSearchConsoleUrlForOwner: async (_owner, url, expected) => {
+        inspections++;
+        expect(url).toBe("https://example.com/faq");
+        expect(expected?.connectionRevision).toBe("2026-12-08T00:00:00Z");
+        return {
+          indexStatusResult: {
+            verdict: "PASS",
+            coverageState: "Submitted and indexed",
+          },
+        };
+      },
+      listSearchConsoleSitemapsForOwner: async (_owner, expected) => {
+        sitemaps++;
+        expect(expected?.authMode).toBe("reporting");
+        return [{ path: "https://example.com/sitemap.xml", isPending: false }];
+      },
+    },
+  });
+  const selected = (name: string) => {
+    const tool = tools.find((entry) => entry.name === name);
+    if (!tool) throw Error("fixture");
+    return tool;
+  };
+  const query = await selected("read_search_cohort").execute(
+    args({
+      startDate: "2026-11-01",
+      endDate: "2026-11-28",
+      searchType: "image",
+      dimensions: ["query", "page"],
+      aggregation: "byPage",
+      filterGroups: [
+        {
+          groupType: "and",
+          filters: [
+            {
+              dimension: "query",
+              operator: "excludingRegex",
+              expression: "brand|brand name",
+            },
+          ],
+        },
+      ],
+    }),
+    context,
+  );
+  expect(query.evidenceIds).toHaveLength(1);
+  expect(JSON.stringify(query)).toContain("actual buyer question");
+  expect(JSON.stringify(query)).toContain('\\"search_analytics\\"');
+  expect(JSON.stringify(query)).not.toContain("google-account");
+  const inspection = await selected("inspect_search_url").execute(
+    args({ path: "/faq" }),
+    context,
+  );
+  expect(JSON.stringify(inspection)).toContain("Submitted and indexed");
+  await selected("read_search_sitemaps").execute(args(), context);
+  await expect(
+    selected("inspect_search_url").execute(
+      args({ path: "/api/private" }),
+      context,
+    ),
+  ).rejects.toThrow("public path");
+  expect([queries, inspections, sitemaps]).toEqual([1, 1, 1]);
+  expect(
+    tools.some((tool) => /submit|request_index|publish/.test(tool.name)),
+  ).toBe(false);
+});
+
+test("Google tools reject a missing frozen baseline identity before selecting any provider", async () => {
+  const input = fixture().review;
+  let reads = 0;
+  const tools = createSeoReviewTools({
+    ownerId,
+    input,
+    stages: [],
+    research: async () => {
+      throw Error("No live call");
+    },
+    google: {
+      querySearchConsoleForOwner: async () => {
+        reads++;
+        return {};
+      },
+      inspectSearchConsoleUrlForOwner: async () => {
+        reads++;
+        return {};
+      },
+      listSearchConsoleSitemapsForOwner: async () => {
+        reads++;
+        return [];
+      },
+    },
+  });
+  const context = { journal: journal(), round: 1, deadline: Date.now() + 1000 };
+  const selected = tools.find((tool) => tool.name === "read_search_sitemaps");
+  if (!selected) throw Error("fixture");
+  await expect(selected.execute(args(), context)).rejects.toThrow(
+    "frozen Search Console",
+  );
+  expect(reads).toBe(0);
+});
+
+async function capturedReviewInput(current = true) {
+  const { loadSeoRuntime, CURRENT_SEO_POLICY_VERSION } =
+    await import("../../src/lib/seo/runtime");
+  const runtime = await loadSeoRuntime({
+    mode: "review",
+    policyVersion: current ? CURRENT_SEO_POLICY_VERSION : undefined,
+  });
+  const input = fixture().review;
+  input.skill = {
+    version: runtime.version,
+    manifestHash: runtime.manifestHash,
+    ...(current ? { policyVersion: CURRENT_SEO_POLICY_VERSION } : {}),
+  };
+  input.intake = {
+    version: 1,
+    sourceKey: "fixture-source",
+    startedAt: "2026-12-08T00:00:00Z",
+    updatedAt: "2026-12-08T00:00:00Z",
+    canonicalOrigin: "https://example.com",
+    publicInventory: [],
+    capturedRepositoryFiles: [],
+    evidence: Array.from({ length: 8 }, (_, index) => ({
+      id: `initial_${index}`,
+      kind: "website",
+      title: `Observed public page ${index}`,
+      url: `https://example.com/page-${index}`,
+      observedAt: "2026-12-08T00:00:00Z",
+      summary: JSON.stringify({
+        status: 200,
+        text: "A supported public product answer.",
+      }),
+    })),
+    coverage: {
+      status: "limited",
+      complete: false,
+      publicRequests: 8,
+      publicBytes: 5000,
+      repositoryReads: 0,
+      repositoryBytes: 0,
+      pendingPublic: 2,
+      pendingRepository: 0,
+      formats: {
+        html: 8,
+        markdown: 0,
+        robots: 0,
+        sitemap: 0,
+        llms: 0,
+        unknown: 0,
+      },
+      repositoryRoutes: [],
+      gaps: [],
+      limitations: ["The crawl reached its collection allowance."],
+    },
+  };
+  return input;
+}
+function controlledReviewModel({
+  ambiguous = false,
+  reserve = async () => {},
+}: { ambiguous?: boolean; reserve?: () => Promise<void> } = {}) {
+  let requests = 0;
+  const client = createSeoModelClient({
+    maxRequests: 2,
+    reserve,
+    request: async () => {
+      requests++;
+      if (ambiguous && requests === 2)
+        throw Error("Unknown paid transport outcome");
+      const call = response(
+        requests === 1 ? "read_project_context" : "finish_review",
+        requests === 1 ? {} : { result: null },
+      );
+      return Response.json({
+        status: "completed",
+        model: call.model,
+        output: call.output,
+        usage: { input_tokens: 10, output_tokens: 5 },
+      });
+    },
+  });
+  return { client, requests: () => requests };
+}
+async function withControlledReview<T>(
+  client: ReturnType<typeof createSeoModelClient>,
+  work: () => Promise<T>,
+) {
+  const previous = process.env.OPENAI_API_KEY;
+  process.env.OPENAI_API_KEY = "unit-placeholder";
+  const modelSpy = spyOn(
+    modelModule,
+    "createFundedSeoModelClient",
+  ).mockImplementation(async () => client);
+  try {
+    return await work();
+  } finally {
+    modelSpy.mockRestore();
+    if (previous === undefined) delete process.env.OPENAI_API_KEY;
+    else process.env.OPENAI_API_KEY = previous;
+  }
+}
+
+test("an exhausted current-policy review retains an explicitly partial evidence report without proposing a change", async () => {
+  const input = await capturedReviewInput(),
+    log = journal(),
+    model = controlledReviewModel();
+  const result = await withControlledReview(model.client, () =>
+    runSeoReview({ ownerId, input, journal: log }),
+  );
+  expect(result.completion).toMatchObject({
+    kind: "bounded_partial",
+    detail: expect.stringContaining("No qualified change"),
+  });
+  expect(result.facts).toEqual([]);
+  expect(result.recommendation).toMatchObject({
+    kind: "gather",
+    title: "Evidence saved; analysis needs follow-up",
+  });
+  expect(result.evidence.map((item) => item.id)).toEqual(
+    input.intake?.evidence.slice(0, 6).map((item) => item.id) ?? [],
+  );
+  expect(result.evidence.map((item) => item.id)).not.toContain("initial_6");
+  expect(result.stages).toHaveLength(22);
+  expect(result.stages.every((stage) => stage.status === "pending")).toBe(true);
+  expect(
+    log.events.some(
+      (event) =>
+        event.kind === "tool_completed" &&
+        event.tool === "read_project_context",
+    ),
+  ).toBe(true);
+  expect(
+    log.events.some(
+      (event) => event.kind === "tool_failed" && event.tool === "finish_review",
+    ),
+  ).toBe(true);
+  expect(
+    log.events.some(
+      (event) => event.kind === "agent_stopped" && event.reason === "budget",
+    ),
+  ).toBe(true);
+  expect(log.events.at(-1)).toMatchObject({
+    kind: "agent_finished",
+    summary: expect.stringContaining("partial"),
+  });
+  expect(model.requests()).toBe(2);
+});
+
+test("startup quota refusal and an uncompleted model request cannot become a partial review", async () => {
+  const input = await capturedReviewInput(),
+    log = journal();
+  const refused = spyOn(
+    modelModule,
+    "createFundedSeoModelClient",
+  ).mockRejectedValueOnce(new SeoBudgetError("Startup allowance exhausted"));
+  try {
+    await expect(
+      runSeoReview({ ownerId, input, journal: log }),
+    ).rejects.toThrow("Startup allowance");
+    expect(log.events).toEqual([]);
+  } finally {
+    refused.mockRestore();
+  }
+  const model = controlledReviewModel({
+    reserve: async () => {
+      throw new SeoBudgetError("No completed request");
+    },
+  });
+  await withControlledReview(model.client, async () => {
+    await expect(
+      runSeoReview({ ownerId, input, journal: log }),
+    ).rejects.toThrow("No completed request");
+    expect(log.events.some((event) => event.kind === "model_completed")).toBe(
+      false,
+    );
+    expect(model.requests()).toBe(0);
+  });
+});
+
+test("ambiguous paid outcomes remain failures after an earlier completed observation", async () => {
+  const input = await capturedReviewInput(),
+    log = journal(),
+    model = controlledReviewModel({ ambiguous: true });
+  await withControlledReview(model.client, async () => {
+    await expect(
+      runSeoReview({ ownerId, input, journal: log }),
+    ).rejects.toThrow("may have been billed");
+    expect(log.events.some((event) => event.kind === "tool_completed")).toBe(
+      true,
+    );
+    expect(
+      log.events.some(
+        (event) => event.kind === "model_failed" && event.outcome === "unknown",
+      ),
+    ).toBe(true);
+    expect(log.events.some((event) => event.kind === "agent_finished")).toBe(
+      false,
+    );
+    expect(model.requests()).toBe(2);
+  });
+});
+
+test("stale sources and failed journals cannot publish partial evidence reports", async () => {
+  const input = await capturedReviewInput();
+  for (const failure of ["source", "journal"]) {
+    const log = journal(),
+      model = controlledReviewModel();
+    const guarded: SeoAgentJournal = {
+      assertCurrent: async () => {
+        if (
+          failure === "source" &&
+          log.events.some((event) => event.kind === "tool_completed")
+        )
+          throw Error("Source changed");
+      },
+      append: async (event) => {
+        if (failure === "journal" && event.kind === "agent_stopped")
+          throw Error("Journal stopped");
+        await log.append(event);
+      },
+    };
+    await withControlledReview(model.client, async () => {
+      await expect(
+        runSeoReview({ ownerId, input, journal: guarded }),
+      ).rejects.toThrow();
+      expect(log.events.some((event) => event.kind === "agent_finished")).toBe(
+        false,
+      );
+    });
+  }
+});
+
+test("legacy reviews and reviews without captured intake evidence retain their exhaustion failure", async () => {
+  for (const scenario of ["legacy", "no_intake", "empty_intake"]) {
+    const input = await capturedReviewInput(scenario !== "legacy");
+    if (scenario === "no_intake") delete input.intake;
+    else if (scenario === "empty_intake" && input.intake)
+      input.intake.evidence = [];
+    const log = journal(),
+      model = controlledReviewModel();
+    await withControlledReview(model.client, async () => {
+      await expect(
+        runSeoReview({ ownerId, input, journal: log }),
+      ).rejects.toThrow("allowance");
+      expect(log.events.some((event) => event.kind === "agent_finished")).toBe(
+        false,
+      );
+    });
   }
 });

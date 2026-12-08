@@ -34,6 +34,11 @@ export function SeoNotice({
   notice?: string | string[];
 }) {
   const messages = {
+    inspection_started:
+      "Website inspection requested. Captured pages and coverage are saved here.",
+    inspection_resumed: "Inspection resumed from its saved sources.",
+    inspection_partial_saved:
+      "Partial evidence saved for analysis. Uninspected sources remain listed as gaps.",
     review_restarted:
       "Review retry requested. Earlier activity remains available below.",
     review_started:

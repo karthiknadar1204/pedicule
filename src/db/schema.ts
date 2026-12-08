@@ -27,6 +27,12 @@ import type {
 } from "@/lib/search-console/types";
 import type { SeoAgentEvent } from "@/lib/seo/activity-types";
 import type {
+  SeoIntakeSource,
+  SeoIntakeCheckpoint,
+  SeoIntakeSnapshot,
+} from "@/lib/seo/intake-types";
+import type {
+  SeoBaseline,
   SeoReviewInput,
   SeoReviewResult,
   SeoFact,
@@ -80,6 +86,7 @@ export const connectionStatus = pgEnum("connection_status", [
   "disconnected",
 ]);
 export const jobKind = pgEnum("job_kind", [
+  "seo_intake",
   "monitoring",
   "google_sync",
   "seo_review",
@@ -233,6 +240,32 @@ export const connections = pgTable(
     provider: connectionProvider("provider").notNull(),
     status: connectionStatus("status").default("pending").notNull(),
     externalAccountId: text("external_account_id"),
+    accountIdentity: jsonb("account_identity").$type<{
+      email: string;
+      name: string | null;
+      subject: string;
+    }>(),
+    pendingAccountId: text("pending_account_id"),
+    pendingIdentity: jsonb("pending_identity").$type<{
+      email: string;
+      name: string | null;
+      subject: string;
+    }>(),
+    authorizationStateHash: text("authorization_state_hash"),
+    authorizationExpiresAt: timestamp("authorization_expires_at", {
+      withTimezone: true,
+    }),
+    authorizationReturnPath: text("authorization_return_path"),
+    authorizationConsumedAt: timestamp("authorization_consumed_at", {
+      withTimezone: true,
+    }),
+    authMode: text("auth_mode")
+      .$type<"reporting" | "management">()
+      .default("reporting")
+      .notNull(),
+    pendingAuthMode: text("pending_auth_mode").$type<
+      "reporting" | "management"
+    >(),
     resourceId: text("resource_id"),
     verifiedAt: timestamp("verified_at", { withTimezone: true }),
     createdAt: createdAt(),
@@ -254,6 +287,9 @@ export const connections = pgTable(
       table.provider,
     ),
     index("connections_workspace_idx").on(table.workspaceId),
+    uniqueIndex("connections_authorization_state_unique").on(
+      table.authorizationStateHash,
+    ),
     check(
       "connections_account_required",
       sql`${table.status} not in ('needs_selection', 'ready') or nullif(trim(${table.externalAccountId}), '') is not null`,
@@ -749,6 +785,10 @@ export const seoReviews = pgTable(
     connectionId: uuid("connection_id").$type<ConnectionId>().notNull(),
     jobId: uuid("job_id").$type<JobId>().notNull(),
     requestId: uuid("request_id").notNull(),
+    startRequests: jsonb("start_requests")
+      .$type<string[]>()
+      .default([])
+      .notNull(),
     status: text("status")
       .$type<"queued" | "running" | "ready" | "failed">()
       .default("queued")
@@ -1018,6 +1058,11 @@ export const seoDeliveries = pgTable(
       ],
     }).onDelete("cascade"),
     unique("seo_deliveries_revision_unique").on(t.revisionId),
+    unique("seo_deliveries_id_project_workspace_unique").on(
+      t.id,
+      t.projectId,
+      t.workspaceId,
+    ),
     unique("seo_deliveries_request_unique").on(t.projectId, t.requestId),
     unique("seo_deliveries_verification_request_unique").on(
       t.projectId,
@@ -1037,6 +1082,126 @@ export const seoDeliveries = pgTable(
     check(
       "seo_deliveries_terminal_finished",
       sql`(${t.status} not in ('queued','running')) = (${t.finishedAt} is not null)`,
+    ),
+  ],
+);
+
+export const seoIntakes = pgTable(
+  "seo_intakes",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    projectId: uuid("project_id").$type<ProjectId>().notNull(),
+    workspaceId: uuid("workspace_id").$type<WorkspaceId>().notNull(),
+    jobId: uuid("job_id").$type<JobId>().notNull(),
+    requestId: uuid("request_id").notNull(),
+    startRequests: jsonb("start_requests")
+      .$type<string[]>()
+      .default([])
+      .notNull(),
+    source: jsonb("source").$type<SeoIntakeSource>().notNull(),
+    checkpoint: jsonb("checkpoint").$type<SeoIntakeCheckpoint>(),
+    snapshot: jsonb("snapshot").$type<SeoIntakeSnapshot>(),
+    digest: text("digest"),
+    status: text("status")
+      .$type<"queued" | "running" | "paused" | "ready" | "failed">()
+      .default("queued")
+      .notNull(),
+    generation: integer("generation").default(0).notNull(),
+    revision: integer("revision").default(0).notNull(),
+    resumeRequests: jsonb("resume_requests")
+      .$type<string[]>()
+      .default([])
+      .notNull(),
+    error: text("error"),
+    dispatchError: text("dispatch_error"),
+    startedAt: timestamp("started_at", { withTimezone: true }),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+    heartbeatAt: timestamp("heartbeat_at", { withTimezone: true }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    foreignKey({
+      name: "seo_intakes_project_scope_fk",
+      columns: [t.projectId, t.workspaceId],
+      foreignColumns: [projects.id, projects.workspaceId],
+    }).onDelete("cascade"),
+    foreignKey({
+      name: "seo_intakes_job_scope_fk",
+      columns: [t.jobId, t.projectId, t.workspaceId],
+      foreignColumns: [
+        backgroundJobs.id,
+        backgroundJobs.projectId,
+        backgroundJobs.workspaceId,
+      ],
+    }).onDelete("cascade"),
+    unique("seo_intakes_request_unique").on(t.projectId, t.requestId),
+    unique("seo_intakes_scope_unique").on(t.id, t.projectId, t.workspaceId),
+    uniqueIndex("seo_intakes_one_active")
+      .on(t.projectId)
+      .where(sql`${t.status} in ('queued','running')`),
+    index("seo_intakes_project_created_idx").on(t.projectId, t.createdAt),
+    check(
+      "seo_intakes_status",
+      sql`${t.status} in ('queued','running','paused','ready','failed')`,
+    ),
+    check(
+      "seo_intakes_snapshot_ready",
+      sql`(${t.status}='ready') = (${t.snapshot} is not null and ${t.digest} is not null)`,
+    ),
+    check("seo_intakes_versions", sql`${t.generation}>=0 and ${t.revision}>=0`),
+  ],
+);
+
+export const seoSitemapSubmissions = pgTable(
+  "seo_sitemap_submissions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    deliveryId: uuid("delivery_id").notNull(),
+    projectId: uuid("project_id").$type<ProjectId>().notNull(),
+    workspaceId: uuid("workspace_id").$type<WorkspaceId>().notNull(),
+    requestId: uuid("request_id").notNull(),
+    source: jsonb("source")
+      .$type<NonNullable<NonNullable<SeoBaseline["searchConsole"]>["source"]>>()
+      .notNull(),
+    digest: text("digest").notNull(),
+    sitemapUrl: text("sitemap_url").notNull(),
+    status: text("status")
+      .$type<"intent" | "submitted" | "unknown" | "failed" | "closed_unknown">()
+      .default("intent")
+      .notNull(),
+    requestedAt: timestamp("requested_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    completedAt: timestamp("completed_at", { withTimezone: true }),
+    error: text("error"),
+    receipt: jsonb("receipt").$type<{ path: string; lastSubmitted?: string }>(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    foreignKey({
+      name: "seo_sitemap_submission_delivery_scope_fk",
+      columns: [t.deliveryId, t.projectId, t.workspaceId],
+      foreignColumns: [
+        seoDeliveries.id,
+        seoDeliveries.projectId,
+        seoDeliveries.workspaceId,
+      ],
+    }).onDelete("cascade"),
+    unique("seo_sitemap_submission_delivery_unique").on(t.deliveryId),
+    unique("seo_sitemap_submission_request_unique").on(
+      t.projectId,
+      t.requestId,
+    ),
+    check(
+      "seo_sitemap_submission_status",
+      sql`${t.status} in ('intent','submitted','unknown','failed','closed_unknown')`,
+    ),
+    check("seo_sitemap_submission_digest", sql`${t.digest} ~ '^[a-f0-9]{64}$'`),
+    check(
+      "seo_sitemap_submission_completed",
+      sql`(${t.status} in ('submitted','failed','closed_unknown')) = (${t.completedAt} is not null)`,
     ),
   ],
 );

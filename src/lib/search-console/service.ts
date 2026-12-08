@@ -9,6 +9,7 @@ import {
   enqueueSearchConsoleSync,
   requireSearchConsoleQueue,
 } from "@/queue/search-console";
+import { reportOptionsSchema, reportSelectionKey } from "./query";
 import { parseSearchConsoleDays, searchConsoleRanges } from "./metrics";
 import type {
   SearchConsoleDashboard,
@@ -45,7 +46,9 @@ export function summarizeSearchConsoleSync(
 export async function getSearchConsoleDashboard(
   ownerId: UserId,
   rawDays: unknown = 28,
+  rawOptions: unknown = undefined,
 ): Promise<SearchConsoleDashboard> {
+  const options = reportOptionsSchema.parse(rawOptions);
   let days: SearchConsoleDays;
   try {
     days = parseSearchConsoleDays(rawDays);
@@ -61,6 +64,7 @@ export async function getSearchConsoleDashboard(
       ? { name: project.name, websiteUrl: project.websiteUrl }
       : null,
     days,
+    options,
     connection: {
       state:
         !connection?.externalAccountId || !connection.resourceId
@@ -70,7 +74,10 @@ export async function getSearchConsoleDashboard(
             : "needs_attention",
       siteUrl: connection?.resourceId ?? null,
     },
-  } satisfies Pick<SearchConsoleDashboard, "project" | "days" | "connection">;
+  } satisfies Pick<
+    SearchConsoleDashboard,
+    "project" | "days" | "options" | "connection"
+  >;
   if (!project || !connection)
     return {
       ...base,
@@ -79,6 +86,8 @@ export async function getSearchConsoleDashboard(
       report: null,
       history: [],
     };
+  const selectionKey = reportSelectionKey(days, options);
+  const selection = sql`(${searchConsoleSyncs.input}->>'selectionKey' = ${selectionKey} or (${searchConsoleSyncs.input}->>'selectionKey' is null and ${searchConsoleSyncs.input}->>'days' = ${String(days)} and ${reportSelectionKey(days, { searchType: "web", filterGroups: [] })} = ${selectionKey}))`;
   const source = and(
     eq(searchConsoleSyncs.projectId, project.id),
     eq(searchConsoleSyncs.workspaceId, project.workspaceId),
@@ -91,24 +100,13 @@ export async function getSearchConsoleDashboard(
     db
       .select(summaryFields)
       .from(searchConsoleSyncs)
-      .where(
-        and(
-          source,
-          sql`${searchConsoleSyncs.input}->>'days' = ${String(days)}`,
-        ),
-      )
+      .where(and(source, selection))
       .orderBy(desc(searchConsoleSyncs.createdAt))
       .limit(10),
     db
       .select()
       .from(searchConsoleSyncs)
-      .where(
-        and(
-          source,
-          sql`${searchConsoleSyncs.input}->>'days' = ${String(days)}`,
-          eq(searchConsoleSyncs.status, "completed"),
-        ),
-      )
+      .where(and(source, selection, eq(searchConsoleSyncs.status, "completed")))
       .orderBy(desc(searchConsoleSyncs.createdAt))
       .limit(1),
     db
@@ -166,7 +164,9 @@ export async function startSearchConsoleSync(
   ownerId: UserId,
   rawRequestId: unknown,
   rawDays: unknown,
+  rawOptions: unknown = undefined,
 ) {
+  const options = reportOptionsSchema.parse(rawOptions);
   let days, requestId;
   try {
     days = parseSearchConsoleDays(rawDays);
@@ -214,17 +214,47 @@ export async function startSearchConsoleSync(
     )
     .limit(1);
   if (active[0]) return active[0].id;
+  const ranges = options.current
+    ? (() => {
+        const duration =
+          Date.parse(options.current.endDate) -
+          Date.parse(options.current.startDate) +
+          86400000;
+        return {
+          current: options.current,
+          previous: {
+            startDate: new Date(
+              Date.parse(options.current.startDate) - duration,
+            )
+              .toISOString()
+              .slice(0, 10),
+            endDate: new Date(Date.parse(options.current.startDate) - 86400000)
+              .toISOString()
+              .slice(0, 10),
+          },
+        };
+      })()
+    : searchConsoleRanges(days);
   const input: SearchConsoleInput = {
-    days,
+    days: options.current
+      ? (Date.parse(options.current.endDate) -
+          Date.parse(options.current.startDate)) /
+          86400000 +
+        1
+      : days,
     websiteUrl: project.websiteUrl,
     connectionId: connection.id,
     externalAccountId: connection.externalAccountId,
     connectionRevision: connection.updatedAt.toISOString(),
     siteUrl: connection.resourceId,
-    searchType: "web",
+    searchType: options.searchType,
+    authMode: connection.authMode,
+    filterGroups: options.filterGroups,
+    cohortName: options.cohortName,
+    selectionKey: reportSelectionKey(days, options),
     dataState: "final",
     timezone: "America/Los_Angeles",
-    ...searchConsoleRanges(days),
+    ...ranges,
   };
   const syncId = crypto.randomUUID(),
     jobId = crypto.randomUUID();

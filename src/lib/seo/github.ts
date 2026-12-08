@@ -7,6 +7,7 @@ import {
   type GitHubOperation,
 } from "@/lib/composio";
 import type { UserId } from "@/lib/domain/ids";
+import { initialSeoRepositoryPaths, verifySeoRepositoryFile } from "./inventory";
 import type {
   SeoCheck,
   SeoDeliveryRemote,
@@ -264,37 +265,21 @@ export async function inspectSeoRepository(
       size: entry.size ?? 0,
       content: null,
     }));
-  const priorities = [
-    "package.json",
-    "AGENTS.md",
-    "README.md",
-    "lib/public-content.ts",
-    "lib/site-config.ts",
-    "lib/public-metadata.ts",
-    "lib/markdown/registry.ts",
-    "lib/markdown/renderers.ts",
-    "lib/markdown/site-files.ts",
-    "lib/research/faq.ts",
-    "lib/research/editing-options.ts",
-    "app/page.tsx",
-    "app/faq/page.tsx",
-    "app/research/page.tsx",
-    "app/sitemap.ts",
-    "src/app/page.tsx",
-    "public/llms.txt",
-  ];
-  let bytesRead = 0;
+  const priorities = initialSeoRepositoryPaths(files);
+  let bytesRead = 0, filesRead = 0;
   for (const path of priorities) {
+    if (filesRead >= 20) break;
     const file = files.find((entry) => entry.path === path);
     if (!file || file.size > 45_000 || bytesRead + file.size > 220_000)
       continue;
     const bytes = await readSeoRepositoryBlob(ownerId, identity, file.sha);
+    bytesRead += bytes.length;
+    filesRead++;
     try {
-      file.content = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+      file.content = verifySeoRepositoryFile(file, bytes).content;
     } catch {
       continue;
     }
-    bytesRead += bytes.length;
   }
   return {
     repository: metadata.full_name,

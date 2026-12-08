@@ -6,7 +6,7 @@ import type { SeoWorkKind } from "@/lib/seo/types";
 export const SEO_QUEUE = "pedicule-seo";
 export const seoPayload = z
   .object({
-    kind: z.enum(["review", "revision", "delivery", "verification"]),
+    kind: z.enum(["intake", "review", "revision", "delivery", "verification"]),
     id: z.uuid(),
   })
   .strict();
@@ -44,7 +44,7 @@ function getQueue() {
   }
   return queue;
 }
-export async function enqueueSeoWork(kind: SeoWorkKind, id: string) {
+export async function enqueueSeoWork(kind: SeoWorkKind | "intake", id: string) {
   const payload = seoPayload.parse({ kind, id });
   const queue = getQueue();
   const jobId = `${kind}-${id}`;

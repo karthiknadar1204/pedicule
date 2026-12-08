@@ -9,6 +9,9 @@ import { SubmitButton } from "@/components/onboarding/submit-button";
 import { SeoActivity } from "@/components/seo/activity";
 import { SeoFactsForm } from "@/components/seo/facts-form";
 import { SeoProgress } from "@/components/seo/progress";
+import { SeoResearch } from "@/components/seo/research";
+import { SeoIntakeCoverageSummary } from "@/components/seo/intake";
+import workflow from "@/seo-runtime/manifest.json";
 import {
   SeoEvidenceList,
   SeoNotice,
@@ -64,6 +67,16 @@ async function Review({ params, searchParams }: Props) {
         <SeoState status={review.status} />
       </header>
       <SeoNotice {...query} />
+      {result?.completion?.kind === "bounded_partial" && (
+        <div className="seo-notice" role="status">
+          <strong>Partial evidence report</strong>
+          <p>{result.completion.detail}</p>
+          <p>
+            No content change qualified. This report cannot create a draft or
+            request publication.
+          </p>
+        </div>
+      )}
       {!data.sourceCurrent && (
         <div className="seo-notice seo-notice-error" role="status">
           <strong>This review uses older website or repository settings</strong>
@@ -127,6 +140,12 @@ async function Review({ params, searchParams }: Props) {
             <dd>{input.skill.version}</dd>
           </div>
           <div>
+            <dt>Application policy</dt>
+            <dd>
+              {input.skill.policyVersion ?? "Original scoped review policy"}
+            </dd>
+          </div>
+          <div>
             <dt>Search baseline</dt>
             <dd>
               {input.baseline.searchConsole
@@ -144,7 +163,34 @@ async function Review({ params, searchParams }: Props) {
           </div>
         </dl>
       </details>
+      {input.intake && (
+        <section className="seo-panel">
+          <div className="seo-section-heading">
+            <div>
+              <h2>Captured website coverage</h2>
+              <p>
+                Frozen evidence captured {seoTime(input.intake.updatedAt)}. This
+                review preserves the inventory and its limitations.
+              </p>
+            </div>
+          </div>
+          <SeoIntakeCoverageSummary coverage={input.intake.coverage} />
+          {input.intake.coverage.limitations.length > 0 && (
+            <details className="seo-subsection">
+              <summary>Collection limits</summary>
+              <ul className="seo-bullets">
+                {input.intake.coverage.limitations.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </section>
+      )}
       <SeoActivity entries={data.activity} active={active} />
+      {result?.research && (
+        <SeoResearch research={result.research} evidence={result.evidence} />
+      )}
       {recommendation && (
         <section className="seo-panel seo-proposal">
           <div className="seo-section-heading">
@@ -346,12 +392,22 @@ async function Review({ params, searchParams }: Props) {
             <SeoEvidenceList evidence={result.evidence} />
           </section>
           <details className="seo-panel seo-stages">
-            <summary>Workflow checklist</summary>
+            <summary>Workflow assessment</summary>
+            <p className="seo-help">
+              These statuses describe the evidence and supported capabilities
+              for this review. Pending steps have not been established.
+              Publication, specialist work, schedules and alerts are not
+              completed by this checklist.
+            </p>
             <ol>
               {result.stages.map((stage) => (
                 <li key={stage.stage}>
                   <div>
-                    <strong>Step {stage.stage}</strong>
+                    <strong>
+                      {stage.stage}.{" "}
+                      {workflow.stages.find((item) => item.id === stage.stage)
+                        ?.name ?? "Workflow step"}
+                    </strong>
                     <span className={`seo-stage-${stage.status}`}>
                       {stage.status.replaceAll("_", " ")}
                     </span>

@@ -3,8 +3,26 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import type { UserId } from "@/lib/domain/ids";
 import type { SeoAgentJournal } from "./activity-types";
+import {
+  filterGroupsSchema,
+  searchTypeSchema,
+  searchAnalyticsRequestSchema,
+} from "@/lib/search-console/query";
+import type * as SearchConsoleOperations from "@/lib/search-console/operations";
 import { checkSeoRevision, isSeoWritePath } from "./checks";
-import { loadSeoRuntime } from "./runtime";
+import { loadSeoRuntime, seoProcedureRequestSchema } from "./runtime";
+import { CURRENT_SEO_POLICY_VERSION } from "./workflow-policy";
+import {
+  readableSeoRepositoryPath,
+  verifySeoRepositoryFile,
+} from "./inventory";
+import { readSeoRepositoryBlob } from "./github";
+import {
+  createSeoResearchStore,
+  seoKeywordInputSchema,
+  seoCustomerQuestionInputSchema,
+  seoOpportunityInputSchema,
+} from "./research";
 import { publicUrl, safePublicFetch } from "./network";
 import {
   collectBaselineEvidence,
@@ -20,9 +38,12 @@ import {
   safePublicPath,
   sameWebsiteUrl,
   seoDraftOutputSchema,
-  seoReviewOutputSchema,
+  seoModelReviewOutputSchema,
+  modelSeoReviewToStored,
   productEvidence,
+  observedProductQuotes,
   validateSeoDraftOutput,
+  SeoValidationError,
   validateSeoReviewOutput,
 } from "./prompt";
 import {
@@ -36,6 +57,7 @@ import {
   createSeoModelClient,
   createFundedSeoModelClient,
   SeoModelError,
+  SeoBudgetError,
   SeoProviderRejection,
 } from "./model";
 import type {
@@ -55,6 +77,17 @@ export {
 } from "./model";
 
 const json = (value: unknown) => z.json().parse(value);
+function boundedGoogleItems<T>(items: T[], maximum = 20) {
+  let characters = 0;
+  const selected: T[] = [];
+  for (const item of items.slice(0, maximum)) {
+    const size = JSON.stringify(item).length;
+    if (characters + size > 12_000) break;
+    selected.push(item);
+    characters += size;
+  }
+  return selected;
+}
 function publicEvidenceContext(evidence: SeoEvidence[]) {
   let remaining = 25_000;
   return evidence
@@ -120,24 +153,151 @@ async function inspectPage(url: URL) {
   };
 }
 
+export function boundedStoredSeoEvidence(item: SeoEvidence): SeoEvidence {
+  if (item.summary.length <= 3500) return item;
+  let summary = `${item.summary.slice(0, 3300)}\n[Observed source excerpt truncated.]`;
+  if (item.kind === "website" || item.kind === "research") {
+    try {
+      const parsed = z
+        .object({
+          status: z.number(),
+          text: z.string(),
+          title: z.string().nullable().optional(),
+          url: z.string().optional(),
+        })
+        .parse(JSON.parse(item.summary));
+      summary = JSON.stringify({
+        ...parsed,
+        text: parsed.text.slice(0, 2500),
+        truncated: true,
+      });
+    } catch {}
+  }
+  return { ...item, summary };
+}
+export function seoInitialIntakeContext(input: SeoReviewInput) {
+  let characters = 0;
+  const evidence: SeoEvidence[] = [];
+  for (const item of input.intake?.evidence ?? []) {
+    const bounded = boundedStoredSeoEvidence(item);
+    const size = JSON.stringify(bounded).length;
+    if (characters + size > 12_000 || evidence.length >= 6) break;
+    evidence.push(bounded);
+    characters += size;
+  }
+  return {
+    evidence,
+    totalEvidence: input.intake?.evidence.length ?? 0,
+    remainingEvidence: (input.intake?.evidence.length ?? 0) - evidence.length,
+    coverage: input.intake
+      ? {
+          ...input.intake.coverage,
+          gaps: input.intake.coverage.gaps.slice(0, 10),
+          repositoryRoutes: input.intake.coverage.repositoryRoutes.slice(0, 15),
+          limitations: input.intake.coverage.limitations.slice(0, 10),
+        }
+      : null,
+  };
+}
+
 export function createSeoReviewTools({
   ownerId,
   input,
   stages,
   research,
+  runtime,
+  google,
 }: {
   ownerId: UserId;
   input: SeoReviewInput;
   stages: Awaited<ReturnType<typeof loadSeoRuntime>>["stages"];
   research: ReturnType<typeof createSeoModelClient>["research"];
+  runtime?: Awaited<ReturnType<typeof loadSeoRuntime>>;
+  google?: Pick<
+    typeof SearchConsoleOperations,
+    | "querySearchConsoleForOwner"
+    | "inspectSearchConsoleUrlForOwner"
+    | "listSearchConsoleSitemapsForOwner"
+  >;
 }) {
-  const collected = new Map<string, SeoEvidence>();
-  const loadedPaths = input.source.repository.files
-    .filter((file) => isSeoWritePath(file.path) && file.content !== null)
-    .map((file) => file.path);
+  const collected = new Map(
+    seoInitialIntakeContext(input).evidence.map((item) => [item.id, item]),
+  );
+  const stored = input.intake?.evidence ?? [];
+  const files = new Map(
+    input.source.repository.files.map((file) => [file.path, file]),
+  );
+  for (const file of input.intake?.capturedRepositoryFiles ?? []) {
+    const frozen = files.get(file.path);
+    if (frozen?.sha === file.sha && file.content !== null)
+      files.set(
+        file.path,
+        verifySeoRepositoryFile(frozen, Buffer.from(file.content)),
+      );
+  }
+  let repositoryReads = 0,
+    procedureReads = 0;
+  const researchStore = createSeoResearchStore({
+    ...input.source,
+    evidence: () => [...collected.values()],
+  });
   const researchSources = new Set<string>();
   let publicReads = 0,
-    searches = 0;
+    searches = 0,
+    googleReads = 0;
+  const googleSource = () => {
+    const source = input.baseline.searchConsole?.source;
+    if (
+      !source ||
+      source.websiteUrl !== input.source.websiteUrl ||
+      source.siteUrl !== input.baseline.searchConsole?.siteUrl
+    )
+      throw new SeoValidationError(
+        "Fresh Google reads need the frozen Search Console connection identity, revision, authorization mode and property. Start a new review with a current baseline, or retain this evidence gap.",
+      );
+    if (++googleReads > 4)
+      throw new SeoValidationError(
+        "The bounded read-only Google request limit was reached.",
+      );
+    return source;
+  };
+  const rememberGoogle = (
+    operation: string,
+    parameters: unknown,
+    response: unknown,
+    source: ReturnType<typeof googleSource>,
+  ) => {
+    const item: SeoEvidence = {
+      id: evidenceId("gsc", JSON.stringify({ operation, parameters, source })),
+      kind: "search_console",
+      title:
+        operation === "search_analytics"
+          ? "Fresh Search Console cohort query and landing-page rows"
+          : operation === "url_inspection"
+            ? "Existing Google URL inspection state"
+            : "Existing Google sitemap status",
+      url:
+        operation === "url_inspection" && typeof parameters === "string"
+          ? parameters
+          : null,
+      observedAt: new Date().toISOString(),
+      summary: JSON.stringify({
+        operation,
+        source: {
+          syncId: input.baseline.searchConsole?.syncId,
+          siteUrl: source.siteUrl,
+          connectionRevision: source.connectionRevision,
+          authMode: source.authMode,
+        },
+        parameters,
+        response,
+        limitations:
+          "Read-only provider observation at the recorded time. Google top-row, anonymization and reporting limits apply. This does not request indexing, submit a sitemap, prove release of a proposed revision, or authorize public use of private metrics.",
+      }),
+    };
+    remember([item]);
+    return observation<SeoReviewResult>({ evidence: item }, [item]);
+  };
   const remember = (items: SeoEvidence[]) => {
     for (const item of items) collected.set(item.id, item);
     return items;
@@ -146,6 +306,244 @@ export function createSeoReviewTools({
     config: Parameters<typeof defineSeoTool<A, SeoReviewResult>>[0],
   ) => defineSeoTool<A, SeoReviewResult>(config);
   const tools: SeoTool<SeoReviewResult>[] = [
+    tool({
+      name: "read_workflow_procedure",
+      description:
+        "Read a manifest-listed pinned Markdown procedure by exact catalogue path with bounded pagination. Source hashes prove the procedure version, not execution of its steps.",
+      schema: seoProcedureRequestSchema.extend(toolExplanation),
+      execute: async ({ path, cursor, maxCharacters }) => {
+        if (++procedureReads > 8)
+          throw new Error("The procedure read limit was reached.");
+        const selected =
+          runtime ??
+          (await loadSeoRuntime({ policyVersion: input.skill.policyVersion }));
+        return observation(
+          selected.readProcedure({ path, cursor, maxCharacters }),
+        );
+      },
+    }),
+    tool({
+      name: "read_stored_observations",
+      description:
+        "Read actual frozen intake evidence with bounded pagination. Only records returned by this tool or supplied initially are available as citations.",
+      schema: z
+        .object({
+          ...toolExplanation,
+          cursor: z.number().int().min(0).max(5000),
+          limit: z.number().int().min(1).max(6),
+        })
+        .strict(),
+      execute: async ({ cursor, limit }) => {
+        if (cursor > stored.length)
+          throw new Error(
+            "Choose a stored observation cursor within the snapshot.",
+          );
+        const items = remember(
+          stored.slice(cursor, cursor + limit).map(boundedStoredSeoEvidence),
+        );
+        return observation(
+          {
+            evidence: items,
+            nextCursor:
+              cursor + items.length < stored.length
+                ? cursor + items.length
+                : null,
+            total: stored.length,
+          },
+          items,
+        );
+      },
+    }),
+    tool({
+      name: "read_intake_inventory",
+      description:
+        "Read captured public URL inventory and explicit format/crawl gaps. Captured HTML does not prove rendering or indexing. Pagination returns actual saved observations only.",
+      schema: z
+        .object({
+          ...toolExplanation,
+          cursor: z.number().int().min(0).max(5000),
+          limit: z.number().int().min(1).max(20),
+        })
+        .strict(),
+      execute: async ({ cursor, limit }) => {
+        const inventory = input.intake?.publicInventory ?? [];
+        if (cursor > inventory.length)
+          throw new Error("Choose an inventory cursor within the snapshot.");
+        return observation({
+          available: Boolean(input.intake),
+          coverage: seoInitialIntakeContext(input).coverage,
+          entries: inventory
+            .slice(cursor, cursor + limit)
+            .map(({ text, links, ...entry }) => ({
+              ...entry,
+              text: text.slice(0, 700),
+              links: links.slice(0, 15),
+            })),
+          nextCursor: cursor + limit < inventory.length ? cursor + limit : null,
+          total: inventory.length,
+        });
+      },
+    }),
+    tool({
+      name: "save_research_records",
+      description:
+        "Save sourced keyword and customer-question candidates with buyer intent and owned-page mapping. Only observed source IDs are eligible. Owned site copy supplies candidates, not observed customer demand. No market-volume provider is available, so marketVolume must be null. Server assigns IDs and observed dates.",
+      schema: z
+        .object({
+          ...toolExplanation,
+          keywords: z.array(seoKeywordInputSchema).max(12),
+          customerQuestions: z.array(seoCustomerQuestionInputSchema).max(12),
+        })
+        .strict(),
+      execute: async ({ keywords, customerQuestions }) =>
+        observation(
+          researchStore.saveResearch({ keywords, customerQuestions }),
+        ),
+    }),
+    tool({
+      name: "save_opportunities",
+      description:
+        "Save evidence-backed opportunities linked to saved keyword/question IDs. Competitor URLs must each have been independently inspected at the exact URL. Contribution must explain a specific reader task and match the final page brief. Link a saved question or keyword mapped to the exact target URL. A generic visibility/traffic improvement is insufficient. Estimate must remain null.",
+      schema: z
+        .object({
+          ...toolExplanation,
+          opportunities: z.array(seoOpportunityInputSchema).max(8),
+        })
+        .strict(),
+      execute: async ({ opportunities }) =>
+        observation({
+          opportunities: researchStore.saveOpportunities(opportunities),
+        }),
+    }),
+    tool({
+      name: "read_search_cohort",
+      description:
+        "Read one actual finalized Search Console query with explicit dates, search type, dimensions and AND filters, including regex/brand exclusions. Maximum100 returned rows, first20 retained. Uses the frozen selected connection/property; no credentials or mutation arguments.",
+      schema: z
+        .object({
+          ...toolExplanation,
+          startDate: z.iso.date(),
+          endDate: z.iso.date(),
+          searchType: searchTypeSchema,
+          dimensions: z
+            .array(z.enum(["date", "query", "page", "country", "device"]))
+            .max(5),
+          aggregation: z.enum(["byProperty", "byPage"]),
+          filterGroups: filterGroupsSchema,
+        })
+        .strict(),
+      execute: async ({
+        startDate,
+        endDate,
+        searchType,
+        dimensions,
+        aggregation,
+        filterGroups,
+      }) => {
+        const query = searchAnalyticsRequestSchema.parse({
+          startDate,
+          endDate,
+          type: searchType,
+          dataState: "final",
+          dimensions,
+          aggregationType: aggregation,
+          dimensionFilterGroups: filterGroups,
+          rowLimit: 100,
+          startRow: 0,
+        });
+        const source = googleSource();
+        const operations =
+          google ?? (await import("@/lib/search-console/operations"));
+        const result = z
+          .object({
+            rows: z
+              .array(
+                z.object({
+                  keys: z.array(z.string().max(2000)).max(5).optional(),
+                  clicks: z.number().nonnegative(),
+                  impressions: z.number().nonnegative(),
+                  ctr: z.number().nonnegative(),
+                  position: z.number().nonnegative(),
+                }),
+              )
+              .max(100)
+              .optional(),
+            responseAggregationType: z.string().optional(),
+          })
+          .parse(
+            await operations.querySearchConsoleForOwner(ownerId, query, source),
+          );
+        const rows = boundedGoogleItems(result.rows ?? []);
+        return rememberGoogle(
+          "search_analytics",
+          query,
+          {
+            ...result,
+            rows,
+            returnedRows: result.rows?.length ?? 0,
+            contextRows: rows.length,
+            limited:
+              (result.rows?.length ?? 0) >= 100 ||
+              (result.rows?.length ?? 0) > rows.length,
+          },
+          source,
+        );
+      },
+    }),
+    tool({
+      name: "inspect_search_url",
+      description:
+        "Read Google's existing URL Inspection status for one safe canonical public path. This requests no indexing and proves no proposed revision was deployed. The selected property/account/revision is fenced to the frozen baseline.",
+      schema: z
+        .object({ ...toolExplanation, path: z.string().min(1).max(500) })
+        .strict(),
+      execute: async ({ path }) => {
+        if (!safePublicPath(path))
+          throw new SeoValidationError(
+            "Choose a safe public path on the selected website.",
+          );
+        const source = googleSource();
+        const url = new URL(path, input.source.websiteUrl).href;
+        const operations =
+          google ?? (await import("@/lib/search-console/operations"));
+        return rememberGoogle(
+          "url_inspection",
+          url,
+          await operations.inspectSearchConsoleUrlForOwner(
+            ownerId,
+            url,
+            source,
+          ),
+          source,
+        );
+      },
+    }),
+    tool({
+      name: "read_search_sitemaps",
+      description:
+        "Read existing sitemap status from the frozen selected Search Console property. Records at most30 entries and truncation. This never submits a sitemap or requests indexing.",
+      schema: explain,
+      execute: async () => {
+        const source = googleSource();
+        const operations =
+          google ?? (await import("@/lib/search-console/operations"));
+        const entries = await operations.listSearchConsoleSitemapsForOwner(
+          ownerId,
+          source,
+        );
+        const selected = boundedGoogleItems(entries, 30);
+        return rememberGoogle(
+          "sitemap_status",
+          {},
+          {
+            entries: selected,
+            returnedEntries: entries.length,
+            limited: entries.length > selected.length,
+          },
+          source,
+        );
+      },
+    }),
     tool({
       name: "read_project_context",
       description:
@@ -227,51 +625,85 @@ export function createSeoReviewTools({
     tool({
       name: "list_repository_files",
       description:
-        "List supported public content paths in the frozen repository. Loaded source bytes can be read with read_repository_file.",
+        "List safe readable source paths in the frozen tree, separate from approved write scope. Use read_repository_file to inspect any returned path without modifying the input snapshot.",
       schema: z
-        .object({ ...toolExplanation, prefix: z.string().max(200) })
+        .object({
+          ...toolExplanation,
+          prefix: z.string().max(200),
+          cursor: z.number().int().min(0).max(2000),
+        })
         .strict(),
-      execute: async ({ prefix }) => {
-        const files = input.source.repository.files.filter(
-          (file) => isSeoWritePath(file.path) && file.path.startsWith(prefix),
+      execute: async ({ prefix, cursor }) => {
+        const entries = [...files.values()].filter(
+          (file) =>
+            readableSeoRepositoryPath(file.path) &&
+            file.mode === "100644" &&
+            file.path.startsWith(prefix),
         );
         return observation({
           baseSha: input.source.repository.baseSha,
-          files: files.slice(0, 180).map((file) => ({
+          files: entries.slice(cursor, cursor + 120).map((file) => ({
             path: file.path,
             sha: file.sha,
             size: file.size,
             loaded: file.content !== null,
+            writable: isSeoWritePath(file.path),
           })),
-          truncated: files.length > 180,
+          nextCursor: cursor + 120 < entries.length ? cursor + 120 : null,
+          treeTruncated: input.source.repository.truncated,
         });
       },
     }),
     tool({
       name: "read_repository_file",
       description:
-        "Read one loaded, approved public-content source file at the pinned commit. Requests cannot select another repository or account.",
+        "Read a safe readable file from the original frozen tree. Loads the pinned blob adaptively and verifies full SHA, size and UTF-8. Reading does not expand approved write scope.",
       schema: z
-        .object({ ...toolExplanation, path: z.enum(loadedPaths) })
+        .object({ ...toolExplanation, path: z.string().min(1).max(500) })
         .strict(),
       execute: async ({ path }) => {
-        if (!isSeoWritePath(path))
-          throw new Error("This path is outside public-content scope.");
-        const source = input.source.repository.files.find(
-          (file) => file.path === path,
-        );
-        if (!source || source.content === null)
-          throw new Error("The pinned source bytes are not available.");
-        const item = collectRepositoryEvidence({
+        const frozen = files.get(path);
+        if (
+          !frozen ||
+          !readableSeoRepositoryPath(path) ||
+          frozen.mode !== "100644" ||
+          frozen.size > 80_000
+        )
+          throw new Error(
+            "Choose a supported readable regular file from the frozen tree.",
+          );
+        if (++repositoryReads > 12)
+          throw new Error("The bounded repository read limit was reached.");
+        const bytes =
+          frozen.content === null
+            ? await readSeoRepositoryBlob(
+                ownerId,
+                input.source.github,
+                frozen.sha,
+              )
+            : Buffer.from(frozen.content);
+        const source = verifySeoRepositoryFile(frozen, bytes);
+        files.set(path, source);
+        const item: SeoEvidence = collectRepositoryEvidence({
           ...input,
           source: {
             ...input.source,
             repository: { ...input.source.repository, files: [source] },
           },
-        })[0];
-        if (!item) throw new Error("No public source evidence was available.");
-        remember([item]);
-        return observation(item, [item]);
+        })[0] ?? {
+          id: evidenceId(
+            "repo",
+            `${input.source.repository.baseSha}:${source.path}`,
+          ),
+          kind: "repository",
+          title: source.path,
+          url: null,
+          observedAt: new Date().toISOString(),
+          summary: `Pinned Git blob ${source.sha}.\n${source.content}`,
+        };
+        const bounded = boundedStoredSeoEvidence(item);
+        remember([bounded]);
+        return observation(bounded, [bounded]);
       },
     }),
     tool({
@@ -388,33 +820,50 @@ export function createSeoReviewTools({
         "Finish with one supported action, gather request, observation or no change. Cite only evidence collected through tools. Return all 22 stage assessments truthfully.",
       schema: () => {
         const productIds = [...collected.values()]
-          .filter(productEvidence)
+          .filter(
+            (item) =>
+              productEvidence(item) &&
+              (input.skill.policyVersion !== CURRENT_SEO_POLICY_VERSION ||
+                observedProductQuotes(item).length > 0),
+          )
           .map((item) => item.id);
         const [change, gather, observe, noChange] =
-          seoReviewOutputSchema.shape.recommendation.options;
+          seoModelReviewOutputSchema.shape.recommendation.options;
         const uncertain = z.discriminatedUnion("kind", [gather, observe]);
         if (!productIds.length)
           return z
             .object({
               ...toolExplanation,
-              result: seoReviewOutputSchema.extend({
-                facts: seoReviewOutputSchema.shape.facts.max(0),
+              result: seoModelReviewOutputSchema.extend({
+                facts: seoModelReviewOutputSchema.shape.facts.max(0),
                 recommendation: uncertain,
               }),
             })
             .strict();
         const facts = z
           .array(
-            seoReviewOutputSchema.shape.facts.element.extend({
+            seoModelReviewOutputSchema.shape.facts.element.extend({
+              text: z
+                .string()
+                .trim()
+                .min(1)
+                .max(4000)
+                .describe(
+                  "Copy a verbatim excerpt of the observed public text or repository string literal. Only whitespace normalization is permitted. Never use provenance metadata or infer unsupported claims.",
+                ),
               evidenceIds: z.array(z.enum(productIds)).min(1).max(12),
             }),
           )
           .max(12);
-        const verified = seoReviewOutputSchema.extend({
+        const verified = seoModelReviewOutputSchema.extend({
           facts: facts.min(1),
-          recommendation: z.discriminatedUnion("kind", [change, noChange]),
+          recommendation:
+            input.skill.policyVersion === CURRENT_SEO_POLICY_VERSION &&
+            !researchStore.snapshot().opportunities.length
+              ? noChange
+              : z.discriminatedUnion("kind", [change, noChange]),
         });
-        const limited = seoReviewOutputSchema.extend({
+        const limited = seoModelReviewOutputSchema.extend({
           facts,
           recommendation: uncertain,
         });
@@ -425,44 +874,74 @@ export function createSeoReviewTools({
       finish: true,
       execute: async ({ result }) => {
         const checked = validateSeoReviewOutput(
-          result,
+          modelSeoReviewToStored(result),
           input,
           [...collected.values()],
           isSeoWritePath,
+          {
+            research:
+              researchStore.snapshot().keywords.length > 0 ||
+              researchStore.snapshot().customerQuestions.length > 0,
+            buyerQuestions:
+              researchStore.snapshot().customerQuestions.length > 0,
+            opportunity: researchStore.snapshot().opportunities.length > 0,
+            representations: false,
+          },
+          researchStore.snapshot(),
         );
         return {
           kind: "finish",
-          result: checked,
+          result: { ...checked, research: researchStore.snapshot() },
           summary: checked.recommendation.summary.slice(0, 1200),
           evidenceIds: checked.recommendation.evidenceIds,
         };
       },
     }),
   ];
-  return tools.filter(
-    (tool) => tool.name !== "read_repository_file" || loadedPaths.length > 0,
-  );
+  return tools;
 }
 
 export function createSeoRevisionTools({
   ownerId,
   input,
   check = checkSeoRevision,
+  runtime,
 }: {
   ownerId: UserId;
   input: SeoRevisionInput;
   check?: typeof checkSeoRevision;
+  runtime?: Awaited<ReturnType<typeof loadSeoRuntime>>;
 }) {
   let latest: {
     id: string;
     draft: SeoDraft;
     checked: SeoRevisionResult | null;
   } | null = null;
-  let candidates = 0;
+  let candidates = 0,
+    procedureReads = 0;
   const tool = <A>(
     config: Parameters<typeof defineSeoTool<A, SeoRevisionResult>>[0],
   ) => defineSeoTool<A, SeoRevisionResult>(config);
   return [
+    tool({
+      name: "read_workflow_procedure",
+      description:
+        "Read a bounded pinned Markdown procedure within this draft's preserved policy version. Instructions do not expand approved write scope.",
+      schema: seoProcedureRequestSchema.extend(toolExplanation),
+      execute: async ({ path, cursor, maxCharacters }) => {
+        if (++procedureReads > 8)
+          throw new Error("The procedure read limit was reached.");
+        const selected =
+          runtime ??
+          (await loadSeoRuntime({
+            mode: "draft",
+            policyVersion: input.review.skill.policyVersion,
+          }));
+        return observation(
+          selected.readProcedure({ path, cursor, maxCharacters }),
+        );
+      },
+    }),
     tool({
       name: "read_approved_file",
       description:
@@ -576,7 +1055,10 @@ export async function runSeoReview({
   input: SeoReviewInput;
   journal: SeoAgentJournal;
 }): Promise<SeoReviewResult> {
-  const runtime = await loadSeoRuntime({ mode: "review" });
+  const runtime = await loadSeoRuntime({
+    mode: "review",
+    policyVersion: input.skill.policyVersion,
+  });
   if (
     runtime.manifestHash !== input.skill.manifestHash ||
     runtime.version !== input.skill.version
@@ -585,33 +1067,113 @@ export async function runSeoReview({
       "The SEO workflow changed. Start a new review to use its current version.",
     );
   const model = await createFundedSeoModelClient(ownerId);
-  return runSeoToolLoop({
-    ownerId,
-    mode: "review",
-    runtimeVersion: runtime.version,
-    instructions: `${REVIEW_INSTRUCTIONS}\n\n${runtime.instructions}`,
-    initial: json({
-      websiteUrl: input.source.websiteUrl,
-      countryCode: input.source.countryCode,
-      languageCode: input.source.languageCode,
-      repository: input.source.repository.repository,
-      baseSha: input.source.repository.baseSha,
-      baselineAvailable: {
-        searchConsole: Boolean(input.baseline.searchConsole),
-        aiAnswers: Boolean(input.baseline.monitoring),
-      },
-      task: "Inspect the available measurements and public content. Investigate what the observations support, then finish one evidence-backed SEO review. Read actual product evidence before proposing facts. Do not force a content change.",
-    }),
-    tools: createSeoReviewTools({
+  const initialIntake = seoInitialIntakeContext(input);
+  const progress: { phase: "pending" | "model_completed" | "unsafe_failure" } =
+    { phase: "pending" };
+  const trackedJournal: SeoAgentJournal = {
+    assertCurrent: journal.assertCurrent,
+    append: async (event) => {
+      try {
+        await journal.append(event);
+        if (event.kind === "model_failed" && event.outcome === "unknown")
+          progress.phase = "unsafe_failure";
+        if (
+          event.kind === "model_completed" &&
+          progress.phase !== "unsafe_failure"
+        )
+          progress.phase = "model_completed";
+      } catch (error) {
+        progress.phase = "unsafe_failure";
+        throw error;
+      }
+    },
+  };
+  try {
+    return await runSeoToolLoop({
       ownerId,
-      input,
-      stages: runtime.stages,
-      research: model.research,
-    }),
-    model: model.round,
-    remainingRequests: model.remainingRequests,
-    journal,
-  });
+      mode: "review",
+      runtimeVersion: runtime.version,
+      instructions: `${REVIEW_INSTRUCTIONS}\n\n${runtime.instructions}`,
+      initial: json({
+        websiteUrl: input.source.websiteUrl,
+        countryCode: input.source.countryCode,
+        languageCode: input.source.languageCode,
+        repository: input.source.repository.repository,
+        baseSha: input.source.repository.baseSha,
+        intake: initialIntake,
+        baselineAvailable: {
+          searchConsole: Boolean(input.baseline.searchConsole),
+          aiAnswers: Boolean(input.baseline.monitoring),
+        },
+        task: "Inspect the available measurements and public content. Investigate what the observations support, then finish one evidence-backed SEO review. Read actual product evidence before proposing facts. Do not force a content change.",
+      }),
+      tools: createSeoReviewTools({
+        ownerId,
+        input,
+        stages: runtime.stages,
+        runtime,
+        research: model.research,
+      }),
+      model: model.round,
+      remainingRequests: model.remainingRequests,
+      journal: trackedJournal,
+      initialEvidenceIds: initialIntake.evidence.map((item) => item.id),
+    });
+  } catch (error) {
+    if (
+      !(error instanceof SeoBudgetError) ||
+      input.skill.policyVersion !== CURRENT_SEO_POLICY_VERSION ||
+      !input.intake ||
+      !initialIntake.evidence.length ||
+      progress.phase !== "model_completed"
+    )
+      throw error;
+    await journal.assertCurrent();
+    const detail =
+      "The bounded analysis stopped before producing a valid recommendation. No qualified change was established. The initially supplied evidence is retained; this is a partial evidence report, not a completed model recommendation.";
+    await journal.append({
+      kind: "decision",
+      summary: detail,
+      evidenceIds: initialIntake.evidence.map((item) => item.id),
+    });
+    await journal.append({
+      kind: "agent_finished",
+      summary:
+        "A partial evidence report is saved for owner review. Analysis remains incomplete. No content change or publication was proposed.",
+    });
+    return {
+      completion: { kind: "bounded_partial", detail },
+      facts: [],
+      evidence: initialIntake.evidence,
+      recommendation: {
+        kind: "gather",
+        title: "Evidence saved; analysis needs follow-up",
+        summary:
+          "Sources were collected, but the bounded analysis did not establish a qualified next change.",
+        evidenceIds: initialIntake.evidence.map((item) => item.id),
+        missingEvidence: [
+          "A validated, source-backed recommendation was not completed within the analysis limits.",
+          "Review the recorded tool activity and remaining coverage gaps before starting a new review with current evidence.",
+        ],
+        limitations: [
+          "No product facts or content-change proposal were accepted from the incomplete analysis.",
+          "Only the intake excerpts initially supplied to the model are listed here. Later tool observations remain in the activity history.",
+          ...(input.intake.coverage.complete
+            ? []
+            : [
+                "The captured website inventory is partial; it does not establish complete site coverage.",
+              ]),
+        ],
+      },
+      stages: runtime.stages.map((stage) => ({
+        stage: stage.id,
+        status: "pending",
+        detail:
+          "No completed assessment is recorded because analysis stopped at its limits.",
+        evidenceIds: [],
+      })),
+    };
+  }
 }
 export async function draftSeoRevision({
   ownerId,
@@ -630,7 +1192,10 @@ export async function draftSeoRevision({
     throw new SeoModelError(
       "Confirm the public product facts before preparing a draft.",
     );
-  const runtime = await loadSeoRuntime({ mode: "draft" });
+  const runtime = await loadSeoRuntime({
+    mode: "draft",
+    policyVersion: input.review.skill.policyVersion,
+  });
   if (runtime.manifestHash !== input.review.skill.manifestHash)
     throw new SeoModelError(
       "The SEO workflow changed. Start a new review before drafting.",
@@ -651,7 +1216,7 @@ export async function draftSeoRevision({
       requestedChanges: input.instructions,
       task: "Read the approved files, propose one candidate, run checks, repair based on actual failures when useful, and finish only the latest checked candidate. Required checks that fail or cannot run must remain visible.",
     }),
-    tools: createSeoRevisionTools({ ownerId, input }),
+    tools: createSeoRevisionTools({ ownerId, input, runtime }),
     model: model.round,
     remainingRequests: model.remainingRequests,
     journal,
@@ -659,6 +1224,8 @@ export async function draftSeoRevision({
   });
 }
 export async function verifySeoPublication(input: {
+  policyVersion?: string;
+  intake?: import("./intake-types").SeoIntakeSnapshot;
   source: SeoSourceSnapshot;
   revision: SeoRevisionResult;
   mergedCommitSha: string;

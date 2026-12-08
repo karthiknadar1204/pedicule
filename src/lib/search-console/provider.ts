@@ -74,7 +74,14 @@ export async function collectSearchConsoleReport(
     input.externalAccountId,
     ownerId,
     input.siteUrl,
+    input.authMode ?? "reporting",
   );
+  const pageAggregation =
+    input.searchType === "discover" ||
+    input.searchType === "googleNews" ||
+    input.filterGroups?.some((group) =>
+      group.filters.some((filter) => filter.dimension === "page"),
+    );
   const query = (
     range: SearchConsoleDateRange,
     dimensions: SearchAnalyticsRequest["dimensions"],
@@ -84,7 +91,10 @@ export async function collectSearchConsoleReport(
   ): SearchAnalyticsRequest => ({
     ...range,
     dimensions,
-    aggregationType,
+    aggregationType: pageAggregation ? "byPage" : aggregationType,
+    ...(input.filterGroups?.length
+      ? { dimensionFilterGroups: input.filterGroups }
+      : {}),
     startRow,
     rowLimit,
     type: input.searchType,
@@ -145,7 +155,8 @@ export async function collectSearchConsoleReport(
   async function dimension(
     name: SearchConsoleDimension,
   ): Promise<SearchConsoleDimensionReport> {
-    const aggregation = name === "page" ? "byPage" : "byProperty";
+    const aggregation =
+      name === "page" || pageAggregation ? "byPage" : "byProperty";
     const rows: SearchConsoleDimensionReport["rows"] = [];
     const seen = new Set<string>();
     for (let offset = 0; offset < 10_000; offset += 1000) {
@@ -180,6 +191,7 @@ export async function collectSearchConsoleReport(
     return { rows, limited: true, aggregation };
   }
   return {
+    aggregation: pageAggregation ? "byPage" : "byProperty",
     totals: { current, previous },
     daily,
     queries: await dimension("query"),

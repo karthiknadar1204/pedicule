@@ -12,9 +12,14 @@ import {
   type Provider,
   type Resource,
 } from "@/lib/composio";
-import { listResourcesForConnection } from "@/lib/connections";
+import {
+  listGoogleAccountsForOwner,
+  listResourcesForConnection,
+} from "@/lib/connections";
 import {
   connectProvider,
+  cancelProvider,
+  chooseGoogleAccount,
   refreshProvider,
   selectResource,
 } from "@/app/dashboard/actions";
@@ -64,15 +69,30 @@ export async function loadProviderState({
   provider,
   connection,
   ownerId,
+  returnPath = "/dashboard/connections",
 }: {
   provider: Provider;
   connection?: typeof connections.$inferSelect;
   ownerId: UserId;
+  returnPath?: string;
 }) {
-  const status = connection?.status ?? "disconnected";
+  const candidateReady = Boolean(
+    connection?.pendingAccountId &&
+    connection.authorizationConsumedAt &&
+    (provider === "github" || connection.pendingIdentity),
+  );
+  const status = candidateReady
+    ? "needs_selection"
+    : (connection?.status ?? "disconnected");
   const configured = isComposioConfigured(provider);
   let resources: Resource[] = [];
-  let resourceError = false;
+  let resourceError = "";
+  let accounts: Awaited<ReturnType<typeof listGoogleAccountsForOwner>> = [];
+  if (configured && provider !== "github") {
+    try {
+      accounts = await listGoogleAccountsForOwner(ownerId, provider);
+    } catch {}
+  }
   if (
     configured &&
     connection &&
@@ -80,8 +100,9 @@ export async function loadProviderState({
   ) {
     try {
       resources = await listResourcesForConnection(connection, ownerId);
-    } catch {
-      resourceError = true;
+    } catch (error) {
+      resourceError =
+        error instanceof Error ? error.message : "temporary_failure";
     }
   }
   const selectedResource = resources.find(
@@ -97,6 +118,21 @@ export async function loadProviderState({
     resourceError,
     selectedResource,
     verified,
+    accounts,
+    identity: candidateReady
+      ? connection?.pendingIdentity
+      : (connection?.accountIdentity ??
+        accounts.find((account) => account.id === connection?.externalAccountId)
+          ?.identity),
+    pending: Boolean(connection?.pendingAccountId),
+    preservedResource:
+      connection?.status === "ready" ? connection.resourceId : null,
+    returnPath,
+    managementAvailable:
+      provider === "google_search_console" &&
+      Boolean(process.env.COMPOSIO_SEARCH_CONSOLE_MANAGEMENT_AUTH_CONFIG_ID),
+    managementReady:
+      connection?.authMode === "management" && connection.status === "ready",
   };
 }
 
@@ -113,6 +149,13 @@ export function ProviderCard({
     resourceError,
     selectedResource,
     verified,
+    accounts,
+    identity,
+    pending,
+    preservedResource,
+    returnPath,
+    managementAvailable,
+    managementReady,
   } = state;
   const item = providers[provider];
   const accessNeedsChecking = status === "ready" && !verified;
@@ -124,7 +167,10 @@ export function ProviderCard({
           <item.icon size={23} aria-hidden="true" />
         </span>
         <div>
-          <h3>{item.name}{provider === "google_analytics" && " · Optional"}</h3>
+          <h3>
+            {item.name}
+            {provider === "google_analytics" && " · Optional"}
+          </h3>
           <p>{item.description}</p>
         </div>
         <span
@@ -137,6 +183,62 @@ export function ProviderCard({
           {accessNeedsChecking ? "Access needs checking" : statusLabels[status]}
         </span>
       </div>
+      {identity && (
+        <p className="provider-note">
+          Google account verified. {identity.name ? `${identity.name} · ` : ""}
+          {identity.email}
+        </p>
+      )}
+      {pending && preservedResource && (
+        <p className="provider-note">
+          Your saved selection remains {preservedResource} until the replacement
+          is verified.
+        </p>
+      )}
+      {pending && (
+        <form action={cancelProvider}>
+          <input type="hidden" name="provider" value={provider} />
+          <SubmitButton variant="ghost">Cancel replacement</SubmitButton>
+        </form>
+      )}
+      {provider !== "github" && accounts.length > 0 && (
+        <details className="resource-picker">
+          <summary>Use a previously connected Google account</summary>
+          <form action={chooseGoogleAccount}>
+            <input type="hidden" name="provider" value={provider} />
+            <label htmlFor={`account-${provider}`}>Google account</label>
+            <NativeSelect id={`account-${provider}`} name="accountId" required>
+              {accounts.map((account) => (
+                <NativeSelectOption key={account.id} value={account.id}>
+                  {account.identity.email}
+                </NativeSelectOption>
+              ))}
+            </NativeSelect>
+            <SubmitButton pendingLabel="Checking account…">
+              Use this account
+            </SubmitButton>
+          </form>
+        </details>
+      )}
+      {managementAvailable && (
+        <div className="provider-action-area">
+          <p className="provider-note">
+            {managementReady
+              ? "Sitemap management is authorized for this selected property."
+              : "Sitemap submission needs a separate Google management grant. Authorize it only when you want to submit an approved sitemap."}
+          </p>
+          {!managementReady && (
+            <form action={connectProvider}>
+              <input type="hidden" name="returnPath" value={returnPath} />
+              <input type="hidden" name="provider" value={provider} />
+              <input type="hidden" name="mode" value="management" />
+              <SubmitButton variant="outline">
+                Authorize sitemap management
+              </SubmitButton>
+            </form>
+          )}
+        </div>
+      )}
       {provider === "google_analytics" && !verified && (
         <p className="provider-note">
           You can finish now and add Analytics later.
@@ -166,6 +268,7 @@ export function ProviderCard({
               </SubmitButton>
             </form>
             <form action={connectProvider}>
+              <input type="hidden" name="returnPath" value={returnPath} />
               <input type="hidden" name="provider" value={provider} />
               <SubmitButton variant="ghost" pendingLabel="Opening…">
                 Start again
@@ -189,15 +292,18 @@ export function ProviderCard({
           )}
           {resourceError ? (
             <p role="alert" className="provider-note provider-error">
-              We could not load your resources. Check the connection or
-              reconnect to grant access again.
+              {resourceError === "insufficient_grant"
+                ? "Google has not granted reporting access. Reconnect and allow Search Console read access."
+                : resourceError === "connection_revoked"
+                  ? "Google access was revoked. Reconnect this account."
+                  : "The provider could not load resources right now. Your saved selection is unchanged. Try again."}
             </p>
           ) : resources.length === 0 ? (
             <p className="provider-note">
-              No accessible{" "}
-              {provider === "github" ? "repositories" : "properties"} were
-              found. Check that this account has access to your website, then
-              reconnect.
+              No matching accessible{" "}
+              {provider === "github" ? "repositories" : "properties"} were found
+              for this website. Check that this account has access to the exact
+              property covering your website, then reconnect.
             </p>
           ) : (
             <details
@@ -241,9 +347,12 @@ export function ProviderCard({
               </SubmitButton>
             </form>
             <form action={connectProvider}>
+              <input type="hidden" name="returnPath" value={returnPath} />
               <input type="hidden" name="provider" value={provider} />
               <SubmitButton variant="ghost" pendingLabel="Opening…">
-                Reconnect
+                {provider === "github"
+                  ? "Reconnect"
+                  : "Choose another Google account"}
               </SubmitButton>
             </form>
           </div>
@@ -257,6 +366,7 @@ export function ProviderCard({
             </p>
           )}
           <form action={connectProvider}>
+            <input type="hidden" name="returnPath" value={returnPath} />
             <input type="hidden" name="provider" value={provider} />
             <SubmitButton
               variant="outline"

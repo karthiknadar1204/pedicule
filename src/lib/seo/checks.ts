@@ -2,9 +2,10 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { execFile } from "node:child_process";
 import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, posix } from "node:path";
 import { promisify } from "node:util";
 import ts from "typescript";
+import { parseHTML } from "linkedom";
 import { z } from "zod";
 import type { UserId } from "@/lib/domain/ids";
 import type {
@@ -105,13 +106,241 @@ function sourceSyntax(path: string, content: string) {
     path.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
   );
 }
-function executableSignatures(source: ts.SourceFile) {
+function staticDataModule(path: string, content: string) {
+  if (path.endsWith(".json")) {
+    try {
+      JSON.parse(content);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  const literal = (node: ts.Expression): boolean => {
+    if (
+      ts.isStringLiteral(node) ||
+      ts.isNumericLiteral(node) ||
+      ts.isNoSubstitutionTemplateLiteral(node) ||
+      [
+        ts.SyntaxKind.TrueKeyword,
+        ts.SyntaxKind.FalseKeyword,
+        ts.SyntaxKind.NullKeyword,
+      ].includes(node.kind)
+    )
+      return true;
+    if (
+      ts.isAsExpression(node) ||
+      ts.isSatisfiesExpression(node) ||
+      ts.isParenthesizedExpression(node)
+    )
+      return literal(node.expression);
+    if (ts.isPrefixUnaryExpression(node))
+      return (
+        node.operator === ts.SyntaxKind.MinusToken &&
+        ts.isNumericLiteral(node.operand)
+      );
+    if (ts.isArrayLiteralExpression(node))
+      return node.elements.every(
+        (item) => ts.isExpression(item) && literal(item),
+      );
+    if (ts.isObjectLiteralExpression(node))
+      return node.properties.every(
+        (item) =>
+          ts.isPropertyAssignment(item) &&
+          (ts.isIdentifier(item.name) ||
+            ts.isStringLiteral(item.name) ||
+            ts.isNumericLiteral(item.name)) &&
+          literal(item.initializer),
+      );
+    return false;
+  };
+  const source = sourceSyntax(path, content);
+  return (
+    source.statements.length > 0 &&
+    source.statements.every(
+      (statement) =>
+        ts.isTypeAliasDeclaration(statement) ||
+        ts.isInterfaceDeclaration(statement) ||
+        (ts.isVariableStatement(statement) &&
+          Boolean(statement.declarationList.flags & ts.NodeFlags.Const) &&
+          statement.declarationList.declarations.every(
+            (declaration) =>
+              ts.isIdentifier(declaration.name) &&
+              declaration.initializer !== undefined &&
+              literal(declaration.initializer),
+          )),
+    )
+  );
+}
+const activeElements = new Set([
+  "script",
+  "iframe",
+  "object",
+  "embed",
+  "base",
+  "animate",
+  "animatetransform",
+  "set",
+  "foreignobject",
+]);
+const formElements = new Set([
+  "form",
+  "button",
+  "input",
+  "select",
+  "option",
+  "textarea",
+]);
+const destinationAttributes = new Set([
+  "href",
+  "src",
+  "xlinkhref",
+  "xlink:href",
+  "action",
+  "formaction",
+  "data",
+  "poster",
+]);
+const activeAttribute = (name: string) =>
+  /^on|^(?:dangerouslysetinnerhtml|srcdoc|formaction|formmethod|formtarget|formenctype|ping|httpequiv|http-equiv)$/.test(
+    name.toLowerCase(),
+  );
+type BehaviorSignatures = Map<string, number>;
+function recordBehavior(signatures: BehaviorSignatures, value: string) {
+  signatures.set(value, (signatures.get(value) ?? 0) + 1);
+}
+function unsafeDestination(value: string) {
+  const decoded = value.includes("&")
+    ? (parseHTML(
+        `<span>${value.replace(/</g, "&lt;")}</span>`,
+      ).document.querySelector("span")?.textContent ?? value)
+    : value;
+  return /^(?:javascript|vbscript|data):/i.test(
+    decoded.replace(/[\u0000-\u0020\u007f-\u009f]/g, ""),
+  );
+}
+function markupSignatures(content: string): BehaviorSignatures {
+  const signatures: BehaviorSignatures = new Map();
+  const elements = content.includes("<")
+    ? parseHTML(content).document.querySelectorAll("*")
+    : [];
+  for (const element of elements) {
+    const tag = element.localName.toLowerCase();
+    if (activeElements.has(tag))
+      recordBehavior(signatures, `markup:${element.outerHTML}`);
+    if (formElements.has(tag))
+      recordBehavior(
+        signatures,
+        `form:${tag}:${JSON.stringify([...element.attributes].map((attribute) => [attribute.name, attribute.value]).sort())}`,
+      );
+    for (const attribute of element.attributes) {
+      const name = attribute.name.toLowerCase();
+      if (
+        activeAttribute(name) ||
+        (destinationAttributes.has(name) && unsafeDestination(attribute.value))
+      )
+        recordBehavior(
+          signatures,
+          `attribute:${tag}:${name}:${attribute.value}`,
+        );
+    }
+  }
+  for (const match of content.matchAll(
+    /\]\(\s*<?([^\s>)]+)|^\s{0,3}\[[^\]]+\]:\s*<?([^\s>]+)/gm,
+  )) {
+    const value = (match[1] ?? match[2] ?? "").replace(/\\([\W_])/g, "$1");
+    if (unsafeDestination(value))
+      recordBehavior(signatures, `markdown-destination:${value}`);
+  }
+  return signatures;
+}
+function staticString(node: ts.Expression, depth = 0): string | null {
+  if (depth > 32) return null;
+  if (ts.isStringLiteralLike(node)) return node.text;
+  if (
+    ts.isParenthesizedExpression(node) ||
+    ts.isAsExpression(node) ||
+    ts.isSatisfiesExpression(node)
+  )
+    return staticString(node.expression, depth + 1);
+  if (
+    ts.isBinaryExpression(node) &&
+    node.operatorToken.kind === ts.SyntaxKind.PlusToken
+  ) {
+    const left = staticString(node.left, depth + 1),
+      right = staticString(node.right, depth + 1);
+    return left === null || right === null ? null : left + right;
+  }
+  if (ts.isTemplateExpression(node)) {
+    let value = node.head.text;
+    for (const span of node.templateSpans) {
+      const expression = staticString(span.expression, depth + 1);
+      if (expression === null) return null;
+      value += expression + span.literal.text;
+    }
+    return value;
+  }
+  return null;
+}
+function dataMarkupSignatures(content: string): BehaviorSignatures {
+  const signatures: BehaviorSignatures = new Map();
+  const visit = (value: unknown) => {
+    if (typeof value === "string") {
+      for (const [signature, count] of markupSignatures(value))
+        for (let i = 0; i < count; i++) recordBehavior(signatures, signature);
+      if (unsafeDestination(value))
+        recordBehavior(signatures, `unsafe-destination:${value}`);
+    } else if (Array.isArray(value)) value.forEach(visit);
+    else if (value && typeof value === "object")
+      Object.values(value).forEach(visit);
+  };
+  try {
+    visit(JSON.parse(content));
+  } catch {
+    throw new SeoGitHubError(
+      "The draft contains invalid JSON content.",
+      "needs_review",
+    );
+  }
+  return signatures;
+}
+function executableSignatures(
+  source: ts.SourceFile,
+  safeDataImports: Set<string> = new Set(),
+) {
   const printer = ts.createPrinter({ removeComments: true });
   const print = (node: ts.Node) =>
     printer.printNode(ts.EmitHint.Unspecified, node, source);
-  const signatures = new Map<string, number>();
-  const record = (value: string) =>
-    signatures.set(value, (signatures.get(value) ?? 0) + 1);
+  const signatures: BehaviorSignatures = new Map();
+  const record = (value: string) => recordBehavior(signatures, value);
+  const bindings = new Map<string, ts.Node[]>(),
+    activeBindings = new Set<string>(),
+    writes: ts.Node[] = [];
+  const references = (node: ts.Node) => {
+    if (ts.isIdentifier(node)) activeBindings.add(node.text);
+    ts.forEachChild(node, references);
+  };
+  const collectBindings = (node: ts.Node) => {
+    if (
+      (ts.isVariableDeclaration(node) || ts.isFunctionDeclaration(node)) &&
+      node.name &&
+      ts.isIdentifier(node.name)
+    )
+      bindings.set(node.name.text, [
+        ...(bindings.get(node.name.text) ?? []),
+        node,
+      ]);
+    if (
+      (ts.isBinaryExpression(node) &&
+        node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment &&
+        node.operatorToken.kind <= ts.SyntaxKind.LastAssignment) ||
+      ts.isPrefixUnaryExpression(node) ||
+      ts.isPostfixUnaryExpression(node) ||
+      ts.isDeleteExpression(node)
+    )
+      writes.push(node);
+    ts.forEachChild(node, collectBindings);
+  };
+  collectBindings(source);
   const globalRoot = (node: ts.Expression): boolean => {
     if (ts.isIdentifier(node)) return protectedGlobals.has(node.text);
     return (
@@ -121,6 +350,66 @@ function executableSignatures(source: ts.SourceFile) {
     );
   };
   const visit = (node: ts.Node) => {
+    if (ts.isExpression(node)) {
+      const value = staticString(node);
+      if (value !== null) {
+        for (const [signature, count] of markupSignatures(value))
+          for (let i = 0; i < count; i++) record(signature);
+        if (unsafeDestination(value)) record(`unsafe-destination:${value}`);
+      } else if (
+        ts.isTemplateExpression(node) ||
+        (ts.isBinaryExpression(node) &&
+          node.operatorToken.kind === ts.SyntaxKind.PlusToken)
+      )
+        record(`computed-content:${print(node)}`);
+    }
+    if (
+      ts.isJsxElement(node) &&
+      activeElements.has(
+        node.openingElement.tagName.getText(source).toLowerCase(),
+      )
+    ) {
+      record(`active-jsx:${print(node)}`);
+      references(node);
+    }
+    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+      const tag = node.tagName.getText(source),
+        lower = tag.toLowerCase();
+      if (activeElements.has(lower) || formElements.has(lower)) {
+        record(`active-opening:${print(node)}`);
+        references(node.attributes);
+      } else if (!/^[a-z][a-z\d-]*$/.test(tag)) record(`component:${tag}`);
+      for (const attribute of node.attributes.properties) {
+        if (ts.isJsxSpreadAttribute(attribute)) {
+          record(`spread:${print(attribute)}`);
+          references(attribute.expression);
+          continue;
+        }
+        const name = attribute.name.getText(source).toLowerCase();
+        const expression =
+          attribute.initializer && ts.isJsxExpression(attribute.initializer)
+            ? attribute.initializer.expression
+            : attribute.initializer;
+        if (
+          activeAttribute(name) ||
+          (destinationAttributes.has(name) &&
+            expression &&
+            (staticString(expression) === null ||
+              unsafeDestination(staticString(expression) ?? "")))
+        ) {
+          record(`jsx-attribute:${tag}:${print(attribute)}`);
+          if (expression) references(expression);
+        }
+      }
+    }
+    if (
+      (ts.isPropertyAssignment(node) ||
+        ts.isShorthandPropertyAssignment(node)) &&
+      activeAttribute(node.name.getText(source).replace(/^["']|["']$/g, ""))
+    ) {
+      record(`behavior-property:${print(node)}`);
+      references(node);
+    }
     if (ts.isCallExpression(node)) {
       const target = node.expression;
       const callee =
@@ -129,6 +418,12 @@ function executableSignatures(source: ts.SourceFile) {
           ? `array.${target.name.text}`
           : print(target);
       record(`call:${callee}(${node.arguments.map(print).join(",")})`);
+    } else if (
+      ts.isImportDeclaration(node) &&
+      ts.isStringLiteral(node.moduleSpecifier) &&
+      safeDataImports.has(node.moduleSpecifier.text)
+    ) {
+      return;
     } else if (
       ts.isNewExpression(node) ||
       ts.isTaggedTemplateExpression(node) ||
@@ -145,13 +440,237 @@ function executableSignatures(source: ts.SourceFile) {
     ts.forEachChild(node, visit);
   };
   visit(source);
+  for (const name of activeBindings) {
+    for (const declaration of bindings.get(name) ?? []) {
+      record(`active-binding:${print(declaration)}`);
+      references(declaration);
+    }
+  }
+  for (const write of writes) {
+    const target = ts.isBinaryExpression(write)
+      ? write.left
+      : ts.isPrefixUnaryExpression(write) || ts.isPostfixUnaryExpression(write)
+        ? write.operand
+        : ts.isDeleteExpression(write)
+          ? write.expression
+          : null;
+    let active = false;
+    const usesActive = (node: ts.Node) => {
+      if (ts.isIdentifier(node) && activeBindings.has(node.text)) active = true;
+      ts.forEachChild(node, usesActive);
+    };
+    if (target) usesActive(target);
+    if (active) record(`active-write:${print(write)}`);
+  }
   return signatures;
 }
-function changedSensitiveBehavior(before: ts.SourceFile, after: ts.SourceFile) {
-  const original = executableSignatures(before);
-  for (const [signature, count] of executableSignatures(after))
+function staticPublicPage(source: ts.SourceFile, safeDataImports: Set<string>) {
+  let page = false,
+    safe = true;
+  for (const statement of source.statements) {
+    if (
+      ts.isImportDeclaration(statement) &&
+      ts.isStringLiteral(statement.moduleSpecifier) &&
+      safeDataImports.has(statement.moduleSpecifier.text)
+    )
+      continue;
+    if (
+      ts.isVariableStatement(statement) &&
+      staticDataModule(source.fileName, statement.getText(source))
+    )
+      continue;
+    if (
+      ts.isFunctionDeclaration(statement) &&
+      statement.modifiers?.some(
+        (modifier) => modifier.kind === ts.SyntaxKind.DefaultKeyword,
+      ) &&
+      !statement.parameters.length &&
+      statement.body?.statements.length === 1 &&
+      ts.isReturnStatement(statement.body.statements[0])
+    ) {
+      page = true;
+      continue;
+    }
+    safe = false;
+  }
+  const visit = (node: ts.Node) => {
+    if (
+      ts.isJsxAttribute(node) &&
+      /^(?:on[A-Z]|dangerouslySetInnerHTML)/.test(node.name.getText(source))
+    )
+      safe = false;
+    if (
+      ts.isJsxSpreadAttribute(node) ||
+      ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) &&
+        /^(?:script|iframe|object|embed)$/i.test(node.tagName.getText(source)))
+    )
+      safe = false;
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return safe && page;
+}
+function changedSensitiveBehavior(
+  before: ts.SourceFile,
+  after: ts.SourceFile,
+  safeDataImports: Set<string>,
+) {
+  const original = executableSignatures(before, safeDataImports);
+  for (const [signature, count] of executableSignatures(after, safeDataImports))
     if (count > (original.get(signature) ?? 0)) return true;
   return false;
+}
+function changedMarkupBehavior(path: string, before: string, after: string) {
+  const signatures = path.endsWith(".json")
+    ? dataMarkupSignatures
+    : markupSignatures;
+  const original = before ? signatures(before) : new Map<string, number>();
+  for (const [signature, count] of signatures(after))
+    if (count > (original.get(signature) ?? 0)) return true;
+  return false;
+}
+function sourceDependencies(
+  path: string,
+  content: string,
+  sources: Map<string, string>,
+) {
+  const found: string[] = [];
+  for (const match of content.matchAll(
+    /(?:from\s*|import\s*)["']([^"']+)["']/g,
+  )) {
+    const specifier = match[1];
+    const roots = specifier.startsWith("@/")
+      ? [specifier.slice(2), `src/${specifier.slice(2)}`]
+      : specifier.startsWith(".")
+        ? [posix.normalize(posix.join(posix.dirname(path), specifier))]
+        : [];
+    for (const root of roots) {
+      const resolved = [
+        root,
+        ...[
+          ".ts",
+          ".tsx",
+          ".json",
+          ".md",
+          ".mdx",
+          "/index.ts",
+          "/index.tsx",
+        ].map((suffix) => root + suffix),
+      ].find((candidate) => sources.has(candidate));
+      if (resolved) found.push(resolved);
+    }
+  }
+  return found;
+}
+export function checkSeoRepresentationSources(
+  input: SeoRevisionInput,
+  draft: SeoDraft,
+): SeoCheck {
+  const sources = new Map(
+    input.review.source.repository.files
+      .filter((file) => file.content !== null)
+      .map((file) => [file.path, file.content ?? ""]),
+  );
+  for (const file of draft.files) {
+    if (file.after === null) sources.delete(file.path);
+    else sources.set(file.path, file.after);
+  }
+  const reachable = (start: string) => {
+    const seen = new Set<string>();
+    const pending = [start];
+    while (pending.length && seen.size < 160) {
+      const path = pending.pop();
+      if (!path || seen.has(path)) continue;
+      seen.add(path);
+      pending.push(
+        ...sourceDependencies(path, sources.get(path) ?? "", sources),
+      );
+    }
+    return seen;
+  };
+  const llms = [...sources.keys()].find((path) =>
+    /^(?:src\/)?(?:public\/llms\.txt|app\/llms\.txt\/route\.ts)$/.test(path),
+  );
+  const gaps: string[] = [];
+  for (const route of draft.publicRoutes) {
+    const html = [...sources.keys()].find((path) => {
+      if (
+        path ===
+        `public${route.htmlPath === "/" ? "/index" : route.htmlPath}.html`
+      )
+        return true;
+      const match = /^(?:src\/)?app\/(.*)page\.tsx$/.exec(path);
+      if (!match) return false;
+      const publicPath =
+        "/" +
+        match[1]
+          .split("/")
+          .filter((part) => part && !/^\(.+\)$/.test(part))
+          .join("/");
+      return publicPath === route.htmlPath;
+    });
+    const markdown =
+      [...sources.keys()].find(
+        (path) =>
+          path === `public${route.markdownPath}` ||
+          path === `src/public${route.markdownPath}`,
+      ) ??
+      [...sources].find(
+        ([path, content]) =>
+          /(?:public-content|markdown\/registry)\.tsx?$/.test(path) &&
+          content.includes(JSON.stringify(route.htmlPath)) &&
+          content.includes(JSON.stringify(route.markdownPath)),
+      )?.[0];
+    if (!html || !markdown || !llms) {
+      gaps.push(
+        `${route.htmlPath} lacks captured HTML, Markdown registry or root llms producer bytes.`,
+      );
+      continue;
+    }
+    const htmlDependencies = reachable(html),
+      markdownDependencies = reachable(markdown),
+      llmsDependencies = reachable(llms);
+    const common = [...htmlDependencies].filter(
+      (path) =>
+        markdownDependencies.has(path) &&
+        /(?:^|\/)(?:content\/|lib\/(?:research\/|public-content))/.test(path),
+    );
+    const inventoryConnected =
+      llmsDependencies.has(markdown) ||
+      (sources.get(llms) ?? "").includes(route.markdownPath ?? "");
+    if (!common.length)
+      gaps.push(
+        `${route.htmlPath} has no observed shared maintained content source for HTML and Markdown.`,
+      );
+    if (!inventoryConnected)
+      gaps.push(
+        `${route.htmlPath} has no observed link from root llms.txt to its Markdown inventory.`,
+      );
+    if (
+      !input.review.source.repository.files.some((file) => file.path === html)
+    ) {
+      const sitemap = [...sources.keys()].find((path) =>
+        /^(?:src\/)?app\/sitemap\.ts$/.test(path),
+      );
+      if (
+        !sitemap ||
+        (!reachable(sitemap).has(markdown) &&
+          !(sources.get(sitemap) ?? "").includes(route.htmlPath))
+      )
+        gaps.push(
+          `${route.htmlPath} is new and has no observed connection to the maintained sitemap source.`,
+        );
+    }
+  }
+  return {
+    id: "representation-sources",
+    label: "Observed HTML, Markdown and llms source connections",
+    required: true,
+    status: gaps.length ? "not_run" : "passed",
+    details: gaps.length
+      ? `${gaps.join(" ")} Dynamic or unsupported pipelines require proof in the site's trusted checks. These missing observations cannot pass.`
+      : "Captured imports connect each declared HTML and Markdown representation to maintained shared content, and root llms.txt to that inventory. Actual rendering and response parity still require build and live checks.",
+  };
 }
 export function validateSeoDraft(
   input: SeoRevisionInput,
@@ -227,10 +746,57 @@ export function validateSeoDraft(
         "This draft exceeds the public content review size limit.",
         "limit",
       );
+    if (
+      file.after !== null &&
+      /\.(?:html|md|txt|json)$/.test(file.path) &&
+      changedMarkupBehavior(file.path, file.before ?? "", file.after)
+    )
+      throw new SeoGitHubError(
+        "The draft introduced active markup outside a public content edit.",
+        "needs_review",
+      );
     if (file.after !== null && /\.(?:ts|tsx|js|jsx|mdx)$/.test(file.path)) {
       const beforeSource = sourceSyntax(file.path, file.before ?? ""),
         afterSource = sourceSyntax(file.path, file.after);
-      if (changedSensitiveBehavior(beforeSource, afterSource))
+      const sources = new Map(
+        input.review.source.repository.files
+          .filter((entry) => entry.content !== null)
+          .map((entry) => [entry.path, entry.content ?? ""]),
+      );
+      for (const entry of draft.files)
+        if (entry.after !== null) sources.set(entry.path, entry.after);
+      const safeDataImports = new Set<string>();
+      for (const statement of afterSource.statements) {
+        if (
+          !ts.isImportDeclaration(statement) ||
+          !ts.isStringLiteral(statement.moduleSpecifier)
+        )
+          continue;
+        const dependencies = sourceDependencies(
+          file.path,
+          statement.getText(afterSource),
+          sources,
+        );
+        if (
+          dependencies.length === 1 &&
+          isSeoWritePath(dependencies[0]) &&
+          /(?:^|\/)(?:content\/|lib\/(?:research\/|public-content))/.test(
+            dependencies[0],
+          ) &&
+          staticDataModule(dependencies[0], sources.get(dependencies[0]) ?? "")
+        )
+          safeDataImports.add(statement.moduleSpecifier.text);
+      }
+      if (
+        file.before === null &&
+        /(?:^|\/)page\.tsx$/.test(file.path) &&
+        !staticPublicPage(afterSource, safeDataImports)
+      )
+        throw new SeoGitHubError(
+          "A new public page must use a static return and verified static data imports. This repository needs a separate implementation for unsupported rendering behavior.",
+          "needs_review",
+        );
+      if (changedSensitiveBehavior(beforeSource, afterSource, safeDataImports))
         throw new SeoGitHubError(
           "The draft introduced executable behavior outside a public content edit.",
           "needs_review",
@@ -301,8 +867,9 @@ export function validateSeoDraft(
       status: "passed",
       required: true,
       details:
-        "Affected routes declare Markdown counterparts and the repository contains a root llms.txt producer. Live response parity is verified after publication.",
+        "Affected routes declare Markdown counterparts and the repository contains a root llms.txt producer. This declaration alone does not verify shared content or public responses after publication.",
     },
+    checkSeoRepresentationSources(input, draft),
   ];
 }
 export function previewSeoDraft(files: SeoFileChange[]): SeoPreview {
@@ -505,6 +1072,41 @@ export function seoRepositoryCommandStatus(result: {
     ? "not_run"
     : "failed";
 }
+export function seoRepositoryCheckPlan(manifest: unknown) {
+  const pkg = packageSchema.parse(manifest);
+  const commands: { id: string; label: string; command: string[] }[] = [];
+  const unavailable: SeoCheck[] = [];
+  for (const [script, label] of [
+    ["test", "Repository tests"],
+    ["build", "Repository production build"],
+  ]) {
+    const value = pkg.scripts?.[script];
+    const command =
+      script === "test" && value === "vitest run"
+        ? ["node", "node_modules/vitest/vitest.mjs", "run"]
+        : script === "test" && value === "node --test"
+          ? ["node", "--test"]
+          : script === "build" && value === "next build"
+            ? ["node", "node_modules/next/dist/bin/next", "build"]
+            : null;
+    if (command)
+      commands.push({
+        id: script === "test" ? "tests" : "build",
+        label,
+        command,
+      });
+    else if (value)
+      unavailable.push({
+        id: script === "test" ? "tests" : "build",
+        label,
+        status: "not_run",
+        required: true,
+        details:
+          "The configured script is outside the fixed isolated command catalogue. It must run in the site's trusted CI before delivery.",
+      });
+  }
+  return { commands, unavailable };
+}
 async function repositoryChecks(directory: string): Promise<SeoCheck[]> {
   let image: string;
   try {
@@ -528,7 +1130,7 @@ async function repositoryChecks(directory: string): Promise<SeoCheck[]> {
         id: "repository-runner",
         label: "Isolated repository checks",
         status: "not_run",
-        required: false,
+        required: true,
         details:
           "A local Node22 Docker image is unavailable. The draft can be reviewed, but repository build and tests still need to run in CI.",
       },
@@ -548,7 +1150,7 @@ async function repositoryChecks(directory: string): Promise<SeoCheck[]> {
         id: "repository-runner",
         label: "Isolated repository checks",
         status: "not_run",
-        required: false,
+        required: true,
         details:
           "This runner currently requires package.json and an npm lockfile. Review the repository's own CI before merging.",
       },
@@ -563,7 +1165,7 @@ async function repositoryChecks(directory: string): Promise<SeoCheck[]> {
         id: "dependency-policy",
         label: "Dependency isolation policy",
         status: "not_run",
-        required: false,
+        required: true,
         details:
           "The dependency source is outside this runner's registry-only policy. Repository checks must run in the site's own trusted CI.",
       },
@@ -582,7 +1184,7 @@ async function repositoryChecks(directory: string): Promise<SeoCheck[]> {
       id: "dependency-install",
       label: "Pinned dependency install",
       status: install.passed ? "passed" : "failed",
-      required: false,
+      required: true,
       details: `Isolated image ${image}. Lifecycle scripts disabled. ${install.passed ? "Pinned npm dependencies installed." : install.output}`,
     },
   ];
@@ -604,7 +1206,7 @@ async function repositoryChecks(directory: string): Promise<SeoCheck[]> {
       id: "route-types",
       label: "Next.js route types",
       status: seoRepositoryCommandStatus(routeTypes),
-      required: false,
+      required: true,
       details: `Network disabled. ${routeTypes.passed ? "Generated route types before TypeScript validation." : routeTypes.output}`,
     });
   const commands: { id: string; label: string; command: string[] }[] = [];
@@ -613,7 +1215,7 @@ async function repositoryChecks(directory: string): Promise<SeoCheck[]> {
       id: "typecheck",
       label: "Repository TypeScript",
       status: "not_run",
-      required: false,
+      required: true,
       details:
         "Next.js route type generation did not complete. Run the site's trusted CI with its required build dependencies before merging.",
     });
@@ -629,18 +1231,9 @@ async function repositoryChecks(directory: string): Promise<SeoCheck[]> {
         "false",
       ],
     });
-  if (pkg.scripts?.test === "vitest run")
-    commands.push({
-      id: "tests",
-      label: "Repository tests",
-      command: ["node", "node_modules/vitest/vitest.mjs", "run"],
-    });
-  if (pkg.scripts?.build === "next build")
-    commands.push({
-      id: "build",
-      label: "Repository production build",
-      command: ["node", "node_modules/next/dist/bin/next", "build"],
-    });
+  const plan = seoRepositoryCheckPlan(pkg);
+  commands.push(...plan.commands);
+  checks.push(...plan.unavailable);
   for (const item of commands) {
     if (
       item.id === "build" &&
@@ -652,7 +1245,7 @@ async function repositoryChecks(directory: string): Promise<SeoCheck[]> {
         id: item.id,
         label: item.label,
         status: "not_run",
-        required: false,
+        required: true,
         details:
           "A required Next.js build prerequisite is unavailable in this isolated runner. Network access remains disabled; run the production build in the site's trusted CI.",
       });
@@ -663,7 +1256,7 @@ async function repositoryChecks(directory: string): Promise<SeoCheck[]> {
       id: item.id,
       label: item.label,
       status: seoRepositoryCommandStatus(result),
-      required: false,
+      required: true,
       details: `Network disabled. ${result.passed ? "Command completed successfully." : result.output}`,
     });
   }
@@ -672,7 +1265,7 @@ async function repositoryChecks(directory: string): Promise<SeoCheck[]> {
       id: "repository-commands",
       label: "Repository checks",
       status: "not_run",
-      required: false,
+      required: true,
       details:
         "This repository's scripts do not match the supported fixed Next.js/TypeScript/Vitest commands. Use its trusted CI.",
     });

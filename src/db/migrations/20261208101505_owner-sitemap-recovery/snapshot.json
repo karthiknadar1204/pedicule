@@ -1,0 +1,65 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "fd6151ec-ad76-4639-a2a1-12a54d81b7f3",
+  "prevIds": [
+    "b8fe3b33-4d6d-4581-84d1-5b59ac6aaa3b"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_sitemap_submissions"
+      ],
+      "writes": [
+        "s|ck|public.seo_sitemap_submissions.seo_sitemap_submission_status"
+      ],
+      "reads": [
+        "n|tbl|public.seo_sitemap_submissions",
+        "n|sch|public",
+        "n|col|public.seo_sitemap_submissions.status",
+        "e|col|public.seo_sitemap_submissions.status"
+      ],
+      "sqlHash": "2045d4d92c625535"
+    },
+    {
+      "statementType": "alter_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_sitemap_submissions"
+      ],
+      "writes": [
+        "s|ck|public.seo_sitemap_submissions.seo_sitemap_submission_completed"
+      ],
+      "reads": [
+        "n|tbl|public.seo_sitemap_submissions",
+        "n|sch|public",
+        "n|col|public.seo_sitemap_submissions.status",
+        "n|col|public.seo_sitemap_submissions.completed_at",
+        "e|col|public.seo_sitemap_submissions.status",
+        "e|col|public.seo_sitemap_submissions.completed_at"
+      ],
+      "sqlHash": "45b00cdd7892ae12"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"seo_sitemap_submissions\",\"seo_sitemap_submission_status\"]",
+      "set": {
+        "value": "\"status\" in ('intent','submitted','unknown','failed','closed_unknown')"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"seo_sitemap_submissions\",\"seo_sitemap_submission_completed\"]",
+      "set": {
+        "value": "(\"status\" in ('submitted','failed','closed_unknown')) = (\"completed_at\" is not null)"
+      }
+    }
+  ]
+}

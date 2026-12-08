@@ -1,6 +1,11 @@
 import type { ConnectionId } from "@/lib/domain/ids";
-import type { SearchConsoleMetrics } from "@/lib/search-console/types";
+import type {
+  SearchConsoleInput,
+  SearchConsoleMetrics,
+} from "@/lib/search-console/types";
 import type { SeoActivityEntry } from "./activity-types";
+import type { SeoIntakeSnapshot } from "./intake-types";
+import type { SeoResearchRecords } from "./research";
 
 export type SeoWorkKind = "review" | "revision" | "delivery" | "verification";
 export type SeoWorkStatus = "queued" | "running" | "ready" | "failed";
@@ -43,7 +48,11 @@ export type SeoSourceSnapshot = {
   github: SeoGithubIdentity;
   repository: SeoRepositorySnapshot;
 };
-export type SeoSkillSnapshot = { version: string; manifestHash: string };
+export type SeoSkillSnapshot = {
+  version: string;
+  manifestHash: string;
+  policyVersion?: string;
+};
 export type SeoEvidence = {
   id: string;
   kind: "website" | "repository" | "search_console" | "ai_sample" | "research";
@@ -95,6 +104,14 @@ export type SeoBaseline = {
     }[];
   } | null;
   searchConsole: {
+    source?: Pick<
+      SearchConsoleInput,
+      | "websiteUrl"
+      | "connectionId"
+      | "externalAccountId"
+      | "connectionRevision"
+      | "siteUrl"
+    > & { authMode: "reporting" | "management" };
     syncId: string;
     capturedAt: string;
     siteUrl: string;
@@ -109,12 +126,15 @@ export type SeoReviewInput = {
   source: SeoSourceSnapshot;
   skill: SeoSkillSnapshot;
   baseline: SeoBaseline;
+  intake?: SeoIntakeSnapshot;
 };
 export type SeoReviewResult = {
+  completion?: { kind: "bounded_partial"; detail: string };
   facts: SeoFact[];
   evidence: SeoEvidence[];
   recommendation: SeoRecommendation;
   stages: SeoStageAssessment[];
+  research?: SeoResearchRecords;
 };
 export type SeoRevisionInput = {
   reviewId: string;
@@ -169,6 +189,8 @@ export type SeoDeliveryRemote = {
   headSha: string | null;
 };
 export type SeoDeliverySnapshot = {
+  policyVersion?: string;
+  intake?: SeoIntakeSnapshot;
   revisionId: string;
   reviewId: string;
   approvalId: string;
@@ -251,6 +273,8 @@ export type SeoRevisionDetail = {
   deliveries: SeoDeliverySummary[];
 };
 export type SeoWorkspace = {
+  analysisUsedToday: number;
+  analysisLimit: number;
   project: { name: string; websiteUrl: string } | null;
   githubReady: boolean;
   reviews: SeoReviewSummary[];

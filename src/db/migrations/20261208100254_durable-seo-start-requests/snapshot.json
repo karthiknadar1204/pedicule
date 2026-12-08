@@ -1,0 +1,81 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "b8fe3b33-4d6d-4581-84d1-5b59ac6aaa3b",
+  "prevIds": [
+    "0a2aca6e-4558-4277-975f-222cda6bd9b8"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "seo_intakes",
+        "start_requests"
+      ],
+      "writes": [
+        "s|col|public.seo_intakes.start_requests",
+        "n|col|public.seo_intakes.start_requests",
+        "e|col|public.seo_intakes.start_requests"
+      ],
+      "reads": [
+        "n|tbl|public.seo_intakes",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "seo_reviews",
+        "start_requests"
+      ],
+      "writes": [
+        "s|col|public.seo_reviews.start_requests",
+        "n|col|public.seo_reviews.start_requests",
+        "e|col|public.seo_reviews.start_requests"
+      ],
+      "reads": [
+        "n|tbl|public.seo_reviews",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_intakes",
+        "name": "start_requests",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'[]'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "start_requests",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'[]'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}
