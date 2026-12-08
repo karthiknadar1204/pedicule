@@ -28,6 +28,7 @@ import {
   materializeSeoCheckout,
 } from "./checkout";
 import { safePublicPath } from "./prompt";
+import { createSeoFontEgress, type SeoFontBuildNetwork } from "./font-egress";
 
 const exec = promisify(execFile);
 const privateSegments =
@@ -972,7 +973,18 @@ export function seoContainerArgs(
   name: string,
   install: boolean,
   command: string[],
+  fontNetwork?: SeoFontBuildNetwork,
 ) {
+  const productionBuild =
+    !install &&
+    command.length === 3 &&
+    command[0] === "node" &&
+    command[1] === "node_modules/next/dist/bin/next" &&
+    command[2] === "build";
+  if (fontNetwork && !productionBuild)
+    throw new SeoGitHubError(
+      "Restricted font egress is only available to the fixed production build command.",
+    );
   const uid = process.getuid?.() ?? 1000,
     gid = process.getgid?.() ?? 1000;
   if (uid === 0)
@@ -995,7 +1007,17 @@ export function seoContainerArgs(
     "--user",
     `${uid}:${gid}`,
     "--network",
-    install ? "bridge" : "none",
+    install ? "bridge" : (fontNetwork?.networkName ?? "none"),
+    ...(fontNetwork
+      ? [
+          "--dns",
+          "127.0.0.1",
+          "--env",
+          `HTTP_PROXY=${fontNetwork.proxyUrl}`,
+          "--env",
+          `HTTPS_PROXY=${fontNetwork.proxyUrl}`,
+        ]
+      : []),
     "--tmpfs",
     install ? "/tmp:rw,nosuid,nodev,size=1g" : "/tmp:rw,nosuid,nodev,size=256m",
     "--mount",
@@ -1008,6 +1030,9 @@ export function seoContainerArgs(
     "CI=1",
     "--env",
     "NEXT_TELEMETRY_DISABLED=1",
+    ...(productionBuild
+      ? ["--env", "DATABASE_URL=postgresql://build:build@127.0.0.1:1/build"]
+      : []),
     image,
     "timeout",
     "--signal=KILL",
@@ -1020,12 +1045,13 @@ async function dockerCommand(
   image: string,
   install: boolean,
   command: string[],
+  fontNetwork?: SeoFontBuildNetwork,
 ) {
   const name = `pedicule-seo-${randomUUID()}`;
   try {
     const result = await exec(
       "docker",
-      seoContainerArgs(directory, image, name, install, command),
+      seoContainerArgs(directory, image, name, install, command, fontNetwork),
       {
         env: dockerEnvironment(),
         timeout: 315_000,
@@ -1251,14 +1277,43 @@ async function repositoryChecks(directory: string): Promise<SeoCheck[]> {
       });
       continue;
     }
-    const result = await dockerCommand(directory, image, false, item.command);
-    checks.push({
-      id: item.id,
-      label: item.label,
-      status: seoRepositoryCommandStatus(result),
-      required: true,
-      details: `Network disabled. ${result.passed ? "Command completed successfully." : result.output}`,
-    });
+    let fontEgress;
+    try {
+      if (item.id === "build" && hasNext) {
+        try {
+          fontEgress = await createSeoFontEgress({
+            image,
+            environment: dockerEnvironment(),
+          });
+        } catch {
+          checks.push({
+            id: item.id,
+            label: item.label,
+            status: "not_run",
+            required: true,
+            details:
+              "The restricted Google Fonts connection could not start. This runner requires Docker28 or later with isolated internal networks. No general network access was enabled.",
+          });
+          continue;
+        }
+      }
+      const result = await dockerCommand(
+        directory,
+        image,
+        false,
+        item.command,
+        fontEgress,
+      );
+      checks.push({
+        id: item.id,
+        label: item.label,
+        status: seoRepositoryCommandStatus(result),
+        required: true,
+        details: `${fontEgress ? "Only Google Fonts HTTPS connections are permitted through a restricted proxy; other network access and direct DNS are blocked. The build uses a nonsecret loopback database placeholder. Database access and private user journeys are not validated." : "Network disabled."} ${result.passed ? "Command completed successfully." : result.output}`,
+      });
+    } finally {
+      await fontEgress?.dispose();
+    }
   }
   if (!commands.length)
     checks.push({
