@@ -1,0 +1,4 @@
+interface:
+  display_name: "Launch App SEO"
+  short_description: "Research, launch, and measure organic app discovery"
+  default_prompt: "Use $launch-app-seo for this project in order. Identify its stage, research pre-launch keywords, load the relevant skills, verify the site and product, investigate search and AI answers, prepare useful content and backlinks, and measure the next improvement. Reuse completed setup and keep ad spend at $0."

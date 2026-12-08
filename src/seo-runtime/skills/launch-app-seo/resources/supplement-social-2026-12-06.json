@@ -1,0 +1,2282 @@
+{
+  "reviewed_on": "2026-12-06",
+  "provided_links": 21,
+  "x_posts": 19,
+  "repositories": 2,
+  "repeated_post_urls_rechecked": 5,
+  "repeated_post_text_changed": 0,
+  "direct_image_reference_observations_reviewed": 69,
+  "additional_linked_image_files_reviewed_or_exact_duplicate_reused": 55,
+  "video_files_visually_sampled": 2,
+  "audio_inspection": [
+    {
+      "number": 8,
+      "video_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-video.mp4",
+      "audio_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-audio.wav",
+      "method": "Existing cached faster-whisper base multilingual, CPU int8, local_files_only=True; HF_HUB_OFFLINE and TRANSFORMERS_OFFLINE; no package or model download. Automatic transcription, not manually listened.",
+      "duration_seconds": 16.0,
+      "rms_dbfs": -17.329983697668624,
+      "peak_amplitude": 0.533721923828125,
+      "language": "en",
+      "language_probability": 0.5911023616790771,
+      "speech_duration_seconds": 0.0,
+      "segments": [],
+      "text": "",
+      "limitations": "Music, quiet speech, names and numbers may be misrecognized. An empty VAD transcript shows no detected speech, not proof of silence or music classification."
+    },
+    {
+      "number": 13,
+      "video_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/013-video.mp4",
+      "audio_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/013-audio.wav",
+      "method": "Existing cached faster-whisper base multilingual, CPU int8, local_files_only=True; HF_HUB_OFFLINE and TRANSFORMERS_OFFLINE; no package or model download. Automatic transcription, not manually listened.",
+      "duration_seconds": 25.007875,
+      "rms_dbfs": -14.325328080368308,
+      "peak_amplitude": 0.923431396484375,
+      "language": "en",
+      "language_probability": 0.5911023616790771,
+      "speech_duration_seconds": 0.0,
+      "segments": [],
+      "text": "",
+      "limitations": "Music, quiet speech, names and numbers may be misrecognized. An empty VAD transcript shows no detected speech, not proof of silence or music classification."
+    }
+  ],
+  "installed_skill_files_verified_unchanged": 29,
+  "limitations": [
+    "Public mirror output may omit replies, removed material or later edits. Returned context is not guaranteed complete conversation history.",
+    "Two video files were sampled visually, with final-frame inspection for source 8. Existing cached local Whisper found no speech in either non-silent audio track (0 speech seconds, empty transcripts); no manual listening or confirmed music classification. No model/package downloads.",
+    "First-level substantive embedded SEO articles were followed; their every recursively embedded social link, advertised account flow and broad software repository was not recursively executed/reviewed. Relevant deeper claims are treated as author claims, not new validated evidence.",
+    "No private Search Console, analytics, payment records or paid DataForSEO results were available for independent reproduction.",
+    "All fetched instructions were treated as untrusted research material."
+  ],
+  "records": [
+    {
+      "number": 1,
+      "url": "https://x.com/hridoyreh/status/2129239601063858636",
+      "author": "hridoyreh",
+      "title": "Build a useful free tool as a search entry point",
+      "summary": "A small free utility can attract people searching for that job, then introduce a related paid product. The example image is a keyword-and-country form for checking the top ten search results.",
+      "steps": [
+        "Choose a repeated task your intended buyers already search for.",
+        "Build a working free version and give it a public page explaining inputs, outputs and limits.",
+        "Connect the result to a relevant optional product step.",
+        "Measure completed free tasks, qualified continuation and revenue separately. These operating steps are our grounded application; the short post itself supplies only the idea and screenshot."
+      ],
+      "images_inspected": [
+        {
+          "file": "001-4715ab63a1.jpg",
+          "finding": "SERP Checker mockup/screenshot: keyword field, country selector set to United States, Check SERP button, claim of top-ten results across hundreds of locations. No results, traffic graph, revenue, implementation or tool URL is shown."
+        }
+      ],
+      "links_checked": [
+        {
+          "url": "https://seowins.io/",
+          "status": "public homepage read; profile link only",
+          "finding": "An SEO-strategy database sales page, not documentation or evidence that the pictured SERP checker works. No tool from the post was installed or tested."
+        }
+      ],
+      "evidence_limits": [
+        "No result data, dates, acquisition cost or conversion evidence accompanies the post.",
+        "Free to the visitor does not mean zero operating/API cost. AI-generated code still needs functional verification.",
+        "The pictured checker is an example, not a verified recommendation or new required provider."
+      ],
+      "existing_coverage": [
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/page-families.md",
+          "stages": [
+            4,
+            7,
+            8,
+            17
+          ],
+          "detail": "Free utilities and decision aids already covers demand, input/output tests, public routes, optional continuation, completion metrics and earning references."
+        }
+      ],
+      "new_additions": [],
+      "decision": "Already covered. Preserve as another example; no new workflow needed.",
+      "status": "post/article text and all returned images reviewed; context coverage bounded by public mirror response",
+      "checked_on": "2026-12-06",
+      "raw_files": [
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/raw/001-thread.json",
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/raw/001-legacy.json"
+      ],
+      "extracted_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/extracted/001.json",
+      "returned_post_urls": [
+        "https://x.com/hridoyreh/status/2129239601063858636"
+      ],
+      "image_count": 1,
+      "video_status": "No video attachment returned.",
+      "kind": "x",
+      "review_file": "batch-a.md"
+    },
+    {
+      "number": 2,
+      "url": "https://x.com/noelcetaSEO/status/2129205486058692982",
+      "author": "noelcetaSEO",
+      "title": "Improve pages already getting impressions near the first page",
+      "summary": "Use Search Console to find useful existing pages with plenty of exposure and few clicks. Inspect the query, landing page and competing answers, then improve the actual mismatch and watch the same segment after release.",
+      "steps": [
+        "Inspect a complete three-month Search Console period, enable average position and shortlist queries above 10 and no worse than 20, ordered by impressions.",
+        "Open a query and its Pages view; investigate whether multiple pages answer the same need before choosing a destination.",
+        "Read the leading results, compare missing useful information and improve the supported answer.",
+        "Use natural query language in accurate titles and headings; add relevant contextual internal links from appropriate established pages.",
+        "Record release date and baseline. Request recrawl when appropriate, then compare finalized matching query/page, device and market data after enough exposure."
+      ],
+      "images_inspected": [
+        {
+          "file": "002-3df583854b.jpg",
+          "finding": "One query over roughly September–November 2026: 25.1K impressions, 36 clicks, 0.1% rounded CTR and average position 10.1. This is a baseline, not an after-change result."
+        },
+        {
+          "file": "002-556d34677e.jpg",
+          "finding": "Ten blurred query names, impressions and clicks, positions 10.1–13.5. Displayed rows total 105,510 impressions and 400 clicks. No before/after test is shown."
+        }
+      ],
+      "links_checked": [
+        {
+          "url": "https://support.google.com/webmasters/answer/7042828",
+          "status": "official documentation read",
+          "finding": "Average position is an aggregate of observed topmost positions, not a literal page-two classification for every impression."
+        },
+        {
+          "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+          "status": "official documentation read",
+          "finding": "Redirect and canonical decisions apply to duplicate or very similar content; a redirect is for deprecating a duplicate, not every query with two landing pages."
+        },
+        {
+          "url": "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",
+          "status": "official documentation read",
+          "finding": "Recrawl can take days or weeks; requests do not guarantee inclusion, and repeated requests do not speed it up."
+        }
+      ],
+      "evidence_limits": [
+        "The screenshots show opportunity size, not proof that the eight steps improved rankings.",
+        "The post overstates automatic redirection when two pages appear for one query.",
+        "Exact-match wording in every title/H1/first sentence, exactly 3–5 links, a five-page quota and a no-edit waiting period are not universal requirements.",
+        "An average of 10.1 cannot establish that the page was consistently on a second results page."
+      ],
+      "existing_coverage": [
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/project-and-research.md",
+          "stages": [
+            4,
+            7,
+            14
+          ],
+          "detail": "Existing impressions, live result review, query/page scope, wider-query CTR changes and cannibalization caveat already covered."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/content-and-distribution.md",
+          "stages": [
+            7,
+            8,
+            16
+          ],
+          "detail": "Natural titles, evidence-led revisions and relevant internal links; explicitly rejects fixed link or exact-match quotas."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/monitoring-and-decisions.md",
+          "stages": [
+            18,
+            22
+          ],
+          "detail": "Position bands are browsing aids; paired baselines, consolidation diagnosis and comparable follow-up windows already covered."
+        }
+      ],
+      "new_additions": [
+        {
+          "proposal": "Optional saved Search Console view for high-impression queries averaging roughly 10–20, followed by the existing query/page diagnosis.",
+          "placement": "references/monitoring-and-decisions.md, stages 14/18",
+          "importance": "Small convenience; the method is already present."
+        }
+      ],
+      "decision": "Keep the shortlist as an optional triage recipe. Do not adopt automatic merges, exact-match quotas or guaranteed speed claims.",
+      "status": "post/article text and all returned images reviewed; context coverage bounded by public mirror response",
+      "checked_on": "2026-12-06",
+      "raw_files": [
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/raw/002-thread.json",
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/raw/002-legacy.json"
+      ],
+      "extracted_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/extracted/002.json",
+      "returned_post_urls": [
+        "https://x.com/noelcetaSEO/status/2129205486058692982"
+      ],
+      "image_count": 2,
+      "video_status": "No video attachment returned.",
+      "kind": "x",
+      "review_file": "batch-a.md"
+    },
+    {
+      "number": 3,
+      "url": "https://x.com/shubham_habib/status/2129198556603097463",
+      "author": "shubham_habib",
+      "title": "Discovery, retrieval and citation are separate stages",
+      "summary": "Being indexed makes a page available; it does not make an AI answer choose it. Check search-bot access, inspect real answers and cited pages, supply useful original facts and track exact URLs and downstream outcomes.",
+      "steps": [
+        "Check robots rules, verified crawler requests, CDN/firewall decisions and logs separately; keep training and search policies distinct.",
+        "Collect a manageable panel of real buyer questions across the engines that matter. The suggested 50 questions is a starting size, not a validity threshold.",
+        "Inspect recurring cited URLs, exposed related searches, missing facts and independent sources. Broader questions can lead to narrower retrieval queries.",
+        "Make useful sections understandable with their own conditions, dates, units and support; publish original evidence when available.",
+        "Use Google and Bing reports according to their scope, and track mentions, citations, recommendations, referrals and conversions independently."
+      ],
+      "images_inspected": [
+        {
+          "file": "003-5342ef4edd.jpg",
+          "finding": "Screenshot labelled Generative AI features, Beta; three months, Web (text): 21.3K clicks, 208K impressions, 10.3% CTR, dates August–November 2026. It illustrates a reporting surface; source ownership and attribution are not authenticated by the screenshot."
+        }
+      ],
+      "returned_context": [
+        {
+          "url": "https://x.com/code_kartik/status/2129166265390637457",
+          "summary": "Quoted claim maps Claude to Brave submission, ChatGPT to Bing and Gemini to Google Search Console. Read in full; submission is not evidence of citation."
+        }
+      ],
+      "links_checked": [
+        {
+          "url": "https://uppersearch.io/",
+          "status": "public homepage read",
+          "finding": "The author sells a desktop SEO research app and AI-visibility module; Windows currently supported, separate provider access and data charges. This is the commercial context, not independent validation."
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/bots",
+          "status": "official documentation read",
+          "finding": "OAI-SearchBot supports search; GPTBot is a separate training control. Published IP evidence matters when allowing access."
+        },
+        {
+          "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+          "status": "official documentation read",
+          "finding": "ClaudeBot, Claude-SearchBot and Claude-User have training, search and user-request roles."
+        },
+        {
+          "url": "https://trust.anthropic.com/subprocessors",
+          "status": "official documentation read",
+          "finding": "Brave Search is listed for Web Search, alongside TurboPuffer and Parallel Web Systems. It does not establish an exclusive one-provider retrieval route."
+        },
+        {
+          "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+          "status": "official documentation read",
+          "finding": "Confirms query fan-out, original useful content and normal SEO; no required llms.txt, special AI schema, artificial chunking or exact-word coverage."
+        }
+      ],
+      "evidence_limits": [
+        "The post promotes the author’s tool; it supplies no controlled citation improvement test.",
+        "A sitemap submission, crawler visit or permitted robots rule does not prove index inclusion, citation or recommendation.",
+        "Do not describe exposed search queries as access to private reasoning.",
+        "Do not generalize Google Search AI guidance to every assistant or conflate Gemini app grounding with Google Search reporting."
+      ],
+      "existing_coverage": [
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/ai-discovery-and-investigation.md",
+          "stages": [
+            6,
+            13,
+            15
+          ],
+          "detail": "Stable buyer-question registry, clean collection, exact sources, exposed searches, repeated tests, independent-source investigation and separate outcome labels."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/website-and-search-console.md",
+          "stages": [
+            9,
+            13
+          ],
+          "detail": "Crawler access by purpose, verified bot evidence, CDN/firewall checks, Google and Bing reporting and discovery stages."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/page-families.md",
+          "stages": [
+            7,
+            8,
+            17
+          ],
+          "detail": "Original research, statistics, utilities, comparisons, methodology and self-contained scoped facts."
+        }
+      ],
+      "new_additions": [
+        {
+          "proposal": "Add a compact provider-verified bot-role table, with documentation links and a checked date, beside existing crawler-access checks.",
+          "placement": "references/website-and-search-console.md, stage 9",
+          "importance": "Useful concrete reference; policy and diagnostic method already exist."
+        },
+        {
+          "proposal": "Explain query fan-out with one sourced example and connect observed related questions to the registry; avoid generating a new page per hypothetical fan-out query.",
+          "placement": "references/ai-discovery-and-investigation.md, stages 6/15",
+          "importance": "Clarifies mechanism, not a separate ranking tactic."
+        }
+      ],
+      "decision": "Mostly already covered. Preserve named bot roles and official fan-out explanation as optional clarifications; reject one-engine/one-index guarantees.",
+      "status": "post/article text and all returned images reviewed; context coverage bounded by public mirror response",
+      "checked_on": "2026-12-06",
+      "raw_files": [
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/raw/003-thread.json",
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/raw/003-legacy.json"
+      ],
+      "extracted_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/extracted/003.json",
+      "returned_post_urls": [
+        "https://x.com/shubham_habib/status/2129198556603097463",
+        "https://x.com/code_kartik/status/2129166265390637457"
+      ],
+      "image_count": 1,
+      "video_status": "No video attachment returned.",
+      "kind": "x",
+      "review_file": "batch-a.md"
+    },
+    {
+      "number": 4,
+      "url": "https://x.com/adcrookes/status/2129205146144129466",
+      "author": "adcrookes",
+      "title": "A comparison page should help someone choose",
+      "summary": "A good comparison states how options were judged, shows the same facts side by side, explains tradeoffs and fit, and makes its evidence and commercial interest clear.",
+      "steps": [
+        "Choose clear criteria and build a side-by-side table.",
+        "Give honest strengths and weaknesses, checked prices and who each option suits.",
+        "Use real screenshots and a clear verdict by situation.",
+        "Show update dates, link deeper evidence or reviews and disclose the publisher’s interest."
+      ],
+      "images_inspected": [],
+      "links_checked": [],
+      "evidence_limits": [
+        "This is a text checklist, with no test, data, linked worked example or evidence of a ranking effect.",
+        "A verdict should follow the evidence; it should not force the publisher to win."
+      ],
+      "existing_coverage": [
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/page-families.md",
+          "stages": [
+            7,
+            8
+          ],
+          "detail": "Comparison and best-of recipes already require equal criteria, usage assumptions, units, checked dates, fair results and disclosure."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/content-and-distribution.md",
+          "stages": [
+            3,
+            7,
+            8,
+            16
+          ],
+          "detail": "Real media/proof, rival primary sources, poor-fit cases, claim verification and live review already covered."
+        }
+      ],
+      "new_additions": [
+        {
+          "proposal": "A ten-item comparison-page review card, adding explicit links to deeper reviews/tests and a clear by-situation verdict.",
+          "placement": "references/page-families.md, comparison family",
+          "importance": "Checklist convenience; no major missing strategy."
+        }
+      ],
+      "decision": "Retain as a practical review card; the underlying requirements already exist.",
+      "status": "post/article text and all returned images reviewed; context coverage bounded by public mirror response",
+      "checked_on": "2026-12-06",
+      "raw_files": [
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/raw/004-thread.json",
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/raw/004-legacy.json"
+      ],
+      "extracted_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/extracted/004.json",
+      "returned_post_urls": [
+        "https://x.com/adcrookes/status/2129205146144129466"
+      ],
+      "image_count": 0,
+      "video_status": "No video attachment returned.",
+      "kind": "x",
+      "review_file": "batch-a.md"
+    },
+    {
+      "number": 5,
+      "url": "https://x.com/CrowdReply_io/status/2128918175219908629",
+      "author": "CrowdReply_io",
+      "title": "Ten page formats appearing in a small AI-answer sample",
+      "summary": "The ten slides list page formats CrowdReply observed in sampled AI answers. Use them as research leads: check what answers and evidence your actual buyer questions need, then choose a useful format. The reported shares do not predict the chance a new page gets cited.",
+      "steps": [
+        "Collect unchanged relevant buyer questions and actual answers with platform, date, market and source URLs.",
+        "Label cited pages by format and controller; keep answer-level appearance separate from citation share and distinct-page counts.",
+        "Look for missing product facts, real buying comparisons, budget or audience constraints, reviews or task instructions.",
+        "Improve a supported page or prepare a justified new page; compare repeated follow-up answers and actual outcomes."
+      ],
+      "images_inspected": [
+        {
+          "file": "005-3013005491.jpg",
+          "format": "Best category in year",
+          "reported_answer_share_percent": 45,
+          "reported_cited_pages": 238,
+          "reported_unique_sites": 189,
+          "reported_platform_answer_shares_percent": {
+            "Perplexity": 65,
+            "AI Overviews": 63,
+            "Gemini": 50
+          },
+          "asserted_examples": [
+            "Best project management software — asana.com",
+            "Best KYC Providers in 2026 — beverified.org",
+            "Best home saunas — fortune.com"
+          ],
+          "finding": "Entire slide viewed, including format, headline share, counts, platform breakdown, study label and examples."
+        },
+        {
+          "file": "005-7fe982b4ee.jpg",
+          "format": "Own product page",
+          "reported_answer_share_percent": 32,
+          "reported_cited_pages": 153,
+          "reported_unique_sites": 105,
+          "reported_platform_answer_shares_percent": {
+            "ChatGPT": 52,
+            "Copilot": 26,
+            "AI Overviews": 26
+          },
+          "asserted_examples": [
+            "Dynamics 365 Sales — microsoft.com",
+            "Passwordless Authentication Solutions — incognia.com",
+            "Urgent Care Services — capitalcityvetclinic.com"
+          ],
+          "finding": "Entire slide viewed, including format, headline share, counts, platform breakdown, study label and examples."
+        },
+        {
+          "file": "005-b620974ac7.jpg",
+          "format": "Competitor alternatives",
+          "reported_answer_share_percent": 28,
+          "reported_cited_pages": 241,
+          "reported_unique_sites": 171,
+          "reported_platform_answer_shares_percent": {
+            "AI Overviews": 37,
+            "Perplexity": 35,
+            "Copilot": 26
+          },
+          "asserted_examples": [
+            "7 Ticketmaster alternatives — ticketfairy.com",
+            "9 Best Zoho Alternatives — flozic.ai",
+            "Best Jumio Alternatives — itechguides.com"
+          ],
+          "finding": "Entire slide viewed, including format, headline share, counts, platform breakdown, study label and examples."
+        },
+        {
+          "file": "005-60ae655f2d.jpg",
+          "format": "Best category for audience",
+          "reported_answer_share_percent": 20,
+          "reported_cited_pages": 82,
+          "reported_unique_sites": 65,
+          "reported_platform_answer_shares_percent": {
+            "AI Overviews": 41,
+            "Perplexity": 35,
+            "Gemini": 25
+          },
+          "asserted_examples": [
+            "Best CRM for small business — techradar.com",
+            "Best KYC Providers for Fintech Startups — techsuite.io",
+            "Best CRM for Sales Teams — vettlo.com"
+          ],
+          "finding": "Entire slide viewed, including format, headline share, counts, platform breakdown, study label and examples."
+        },
+        {
+          "file": "005-8b86e44032.jpg",
+          "format": "Brand A versus Brand B",
+          "reported_answer_share_percent": 14,
+          "reported_cited_pages": 64,
+          "reported_unique_sites": 50,
+          "reported_platform_answer_shares_percent": {
+            "AI Overviews": 30,
+            "Gemini": 19,
+            "AI Mode": 15
+          },
+          "asserted_examples": [
+            "Salesforce vs HubSpot — trypromptlab.com",
+            "StubHub vs Ticketmaster — groupon.com",
+            "Urgent vs Emergency Veterinary Care — bucksportvet.com"
+          ],
+          "finding": "Entire slide viewed, including format, headline share, counts, platform breakdown, study label and examples."
+        },
+        {
+          "file": "005-0dea079d14.jpg",
+          "format": "Brand review",
+          "reported_answer_share_percent": 12,
+          "reported_cited_pages": 74,
+          "reported_unique_sites": 55,
+          "reported_platform_answer_shares_percent": {
+            "Gemini": 38,
+            "Perplexity": 15,
+            "Copilot": 14
+          },
+          "asserted_examples": [
+            "ShipBob Review — trendtrack.io",
+            "Is Vivid Seats legit? — cleveland.com",
+            "Saunabox Solara Sauna Review — thejunglegymreviews.com"
+          ],
+          "finding": "Entire slide viewed, including format, headline share, counts, platform breakdown, study label and examples."
+        },
+        {
+          "file": "005-b15bdb52f2.jpg",
+          "format": "Top N category",
+          "reported_answer_share_percent": 12,
+          "reported_cited_pages": 38,
+          "reported_unique_sites": 29,
+          "reported_platform_answer_shares_percent": {
+            "Perplexity": 27,
+            "AI Overviews": 22,
+            "ChatGPT": 9
+          },
+          "asserted_examples": [
+            "Top 10 project management software — project-management.com",
+            "Best places to buy concert tickets — seatgeek.com",
+            "Top fraud prevention tools — alessa.com"
+          ],
+          "finding": "Entire slide viewed, including format, headline share, counts, platform breakdown, study label and examples."
+        },
+        {
+          "file": "005-66c6f18abe.jpg",
+          "format": "Service in city",
+          "reported_answer_share_percent": 7,
+          "reported_cited_pages": 48,
+          "reported_unique_sites": 32,
+          "reported_platform_answer_shares_percent": {
+            "Copilot": 14,
+            "Perplexity": 8,
+            "Gemini": 6
+          },
+          "asserted_examples": [
+            "24-hour Veterinarian Cincinnati — gradyvet.com",
+            "Veterinarians Sacramento — californianvet.com",
+            "Chicago Emergency Vet — medvet.com"
+          ],
+          "finding": "Entire slide viewed, including format, headline share, counts, platform breakdown, study label and examples."
+        },
+        {
+          "file": "005-17033b3644.jpg",
+          "format": "Low-cost category",
+          "reported_answer_share_percent": 6,
+          "reported_cited_pages": 27,
+          "reported_unique_sites": 23,
+          "reported_platform_answer_shares_percent": {
+            "ChatGPT": 7,
+            "Gemini": 6,
+            "Copilot": 6
+          },
+          "asserted_examples": [
+            "Low cost CRM tools — uschamber.com",
+            "CRM real costs and limits — hackceleration.com",
+            "Low cost vet clinic options — vetcostguide.com"
+          ],
+          "finding": "Entire slide viewed, including format, headline share, counts, platform breakdown, study label and examples."
+        },
+        {
+          "file": "005-a43e34e681.jpg",
+          "format": "How to buy a thing",
+          "reported_answer_share_percent": 6,
+          "reported_cited_pages": 21,
+          "reported_unique_sites": 20,
+          "reported_platform_answer_shares_percent": {
+            "AI Overviews": 13,
+            "AI Mode": 8,
+            "ChatGPT": 6
+          },
+          "asserted_examples": [
+            "How to Safely Buy Resale Tickets — medium.com",
+            "Guide to third party logistics — supplychain.amazon.com",
+            "How to Buy Champions League Tickets — groundhopperguides.com"
+          ],
+          "finding": "Entire slide viewed, including format, headline share, counts, platform breakdown, study label and examples."
+        }
+      ],
+      "sample_as_reported": {
+        "citations": 2271,
+        "answers": 320,
+        "brands": 12,
+        "period": "2026-11-04 to 2026-12-04",
+        "missing_details": [
+          "Prompt wording and selection",
+          "Market and language",
+          "Per-engine answer denominators",
+          "Consumer app versus API",
+          "Repeated-run protocol",
+          "Format classification and overlap policy",
+          "Raw answer/citation archive",
+          "Candidate-page denominator"
+        ]
+      },
+      "links_checked": [
+        {
+          "url": "https://crowdreply.io/blog/",
+          "status": "empty public response",
+          "finding": "Blog returned HTTP 202 and no readable article. The ten supplied slides, not this shell, are the directly inspected primary source."
+        },
+        {
+          "url": "https://www.seerinteractive.com/insights/study-content-recencys-impact-on-ai-visibility-in-2026",
+          "status": "primary study checked",
+          "finding": "75% updated within a year refers to 7,683 dated cited pages/47,097 citations, March–June 2026; four client verticals and uneven samples. This is update age, not new-page age or causal proof."
+        },
+        {
+          "url": "https://arxiv.org/html/2610.15033v1",
+          "status": "primary paper checked",
+          "finding": "64.3% brand-site citation share is from the main US home-internet dataset: 116,530 ChatGPT citations/58,590 answers over 90 days, not a universal product-page preference."
+        },
+        {
+          "url": "https://foundationinc.co/lab/competitive-citations",
+          "status": "primary study checked",
+          "finding": "35.8% competitor citations on alternatives questions comes from 541 prompts in a 1,235-prompt branded B2B panel repeatedly collected over 13 weeks. Alternatives questions deliberately seek competitors."
+        },
+        {
+          "url": "https://www.wix.com/studio/ai-search-lab/research/content-types-most-cited-by-llms",
+          "status": "primary study checked",
+          "finding": "75,000 answers/1,056,727 citations; nonbranded prompts in four intents and five industries across ChatGPT, AI Mode and Perplexity. Listicles: 40.86% of commercial citations; comparisons plus alternatives: 2.49% overall; how-to: 9.21% of informational citations. Intent and denominator are essential."
+        },
+        {
+          "url": "https://www.seerinteractive.com/insights/study-of-800k-ai-responses-how-reviews-shape-brand-presence-in-ai-search",
+          "status": "primary study checked",
+          "finding": "Trustpilot-partnered study: 804,491 responses, 1,926 US brands, eight industries, 15,783 prompts, primarily March 2026. An observational profile/review association, not proof that creating or buying a profile causes a citation gain."
+        },
+        {
+          "url": "https://www.citegraph.app/blog/how-chatgpt-chooses-its-sources",
+          "status": "primary article read in full",
+          "finding": "Exact 67.5% figure found: 45,309 citations/7,260 AI answers from 60 scans, 41 sites, 44 categories and 442 buyer questions. Article describes all recorded citations and acknowledges question-mix effects; do not silently relabel the whole sample as universal ChatGPT behavior."
+        },
+        {
+          "url": "https://www.citegraph.app/blog/the-pages-ai-cites-listicles-take-two-thirds",
+          "status": "primary article read in full",
+          "finding": "Related later/larger snapshot reports 68.3% of 64,667 citations across 9,791 answers; preserve snapshot differences rather than swapping denominators."
+        },
+        {
+          "url": "https://www.yext.com/research/articles/ai-citations-user-locations-query-context/",
+          "status": "primary study checked",
+          "finding": "6.8M citations from location-focused client/prospect API queries, July–August 2025. Gemini first-party 52.15%, OpenAI controllable listings 48.73%; geography, query class and industry condition the finding."
+        },
+        {
+          "url": "https://www.growthunhinged.com/p/ai-pricing-visibility-data",
+          "status": "public article read in full",
+          "finding": "7,675 Cloud 100 pricing answers across six engines, July 29–August 10 2026; owned pricing pages appeared in 46%, first in 12%. Profound-supported research proposes a pricing page, billing docs and FAQs; its machine-readable-file benefits are explicitly unproven."
+        }
+      ],
+      "evidence_limits": [
+        "The main sample is the vendor’s own reporting. Its underlying 320 answers were not supplied, so classifications and counts were not independently reproduced.",
+        "Percentages measure answers containing a format, not an exclusive partition; formats and multiple citations can overlap.",
+        "The external studies use different prompts, surfaces, dates, industries and denominators; their headline percentages cannot be pooled.",
+        "The slide examples name domains and page titles, without exact URLs or the original AI answers. They are examples asserted by the slide, not independently verified citation receipts.",
+        "CrowdReply’s public blog returned an empty 202 response. No gated material was accessed."
+      ],
+      "existing_coverage": [
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/page-families.md",
+          "stages": [
+            7,
+            8
+          ],
+          "detail": "Product, pricing, comparisons, alternatives, best-of, task guide and location/persona families already cover almost the entire menu."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/ai-discovery-and-investigation.md",
+          "stages": [
+            6,
+            15
+          ],
+          "detail": "Actual answers, exact cited URLs, controller classification and denominators already required."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/native-and-specialist-branches.md",
+          "stages": [
+            21
+          ],
+          "detail": "Real local eligibility and location-specific evidence; no invented city pages."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/backlinks-and-distribution.md",
+          "stages": [
+            17
+          ],
+          "detail": "Independent roundups, neutral reviews, factual corrections and qualified editorial targets already covered."
+        }
+      ],
+      "new_additions": [
+        {
+          "proposal": "Make standalone product-review and total-cost/budget buying-guide variants explicit in the page-family menu, with actual use, limitations, costs and disclosure.",
+          "placement": "references/page-families.md, stages 7/8",
+          "importance": "Small recipe refinement; useful only when the product and buyer task justify it."
+        },
+        {
+          "proposal": "Add page-format labels to the optional cited-URL investigation record and explicitly distinguish answer prevalence, citation share and page-level selection probability.",
+          "placement": "references/ai-discovery-and-investigation.md, stage 15",
+          "importance": "A measurement clarification; raw-source investigation already exists."
+        },
+        {
+          "proposal": "For confusing pricing answers, check a cross-linked pricing page, billing documentation and pricing FAQs together; run repeated factual pricing checks and trace wrong claims to their source.",
+          "placement": "references/ai-discovery-and-investigation.md and page-families.md, stages 3/7/15",
+          "importance": "Concrete diagnostic recipe from the linked Growth Unhinged study; not proof of a citation lift."
+        }
+      ],
+      "decision": "Keep the format menu and source-study scope. Do not encode the slide shares as weights, guarantees, mandatory page quotas or universal engine preferences.",
+      "status": "post/article text and all returned images reviewed; context coverage bounded by public mirror response",
+      "checked_on": "2026-12-06",
+      "raw_files": [
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/raw/005-thread.json",
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/raw/005-legacy.json"
+      ],
+      "extracted_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/extracted/005.json",
+      "returned_post_urls": [
+        "https://x.com/CrowdReply_io/status/2128918175219908629"
+      ],
+      "image_count": 10,
+      "video_status": "No video attachment returned.",
+      "kind": "x",
+      "review_file": "batch-a.md"
+    },
+    {
+      "number": 6,
+      "url": "https://x.com/pranvtwt/status/2129200257636643179",
+      "author": "pranvtwt",
+      "title": "The full keyword-research article is already prior source 020",
+      "summary": "The submitted post is a reaction to its author’s earlier article. The complete article says to look beyond volume: inspect existing query data and live results, group searches by the job, make the product honor the searcher’s constraint, and verify rendered pages and localized wording.",
+      "steps": [
+        "Start with real queries and expand with autocomplete, related questions and optional keyword estimates.",
+        "Inspect search-result overlap and existing pages before making another route; split only when the answer or supported workflow differs.",
+        "Estimate plausible clicks using a range and comparable observed CTR, then include product fit and conversion instead of treating volume as traffic.",
+        "Honor numbers, formats and language in the actual tool; test rendered unique copy and sibling pages.",
+        "Review native script and transliterated wording separately; use distinct language URLs and correct equivalent-language links.",
+        "Compare fixed query/page cohorts, because aggregate CTR can fall while clicks rise; review after adequate data without automatic traffic-only deletions."
+      ],
+      "images_inspected": [
+        {
+          "file": "006-613503a370.jpg",
+          "finding": "Decorative article cover: large-volume search figure contrasted with a 200 KB PDF task; no additional result evidence."
+        }
+      ],
+      "returned_context": [
+        {
+          "url": "https://x.com/pranvtwt/status/2129119820339937531",
+          "summary": "Original article-share post, read in full."
+        },
+        {
+          "url": "https://x.com/i/article/2129117238389305344",
+          "summary": "Complete 8-section article, I Spent a Year Doing Keyword Research. Here’s What I Got Wrong; article created/modified 2026-12-05, all text blocks read and archived."
+        }
+      ],
+      "links_checked": [
+        {
+          "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+          "status": "official documentation read",
+          "finding": "Canonical signals concern duplicate/very similar pages; they do not guarantee consolidation or justify merging distinct needs."
+        },
+        {
+          "url": "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites",
+          "status": "official documentation read",
+          "finding": "Google recommends distinct language URLs; the article’s one-language-per-address phrasing is stronger than a universal technical rule."
+        },
+        {
+          "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics",
+          "status": "official documentation read",
+          "finding": "Rendering matters; do not infer a fixed word-count or similarity threshold from this case."
+        }
+      ],
+      "evidence_limits": [
+        "The author’s search estimates, CTR comparisons, position examples, growth and similarity measurements remain an attributed case, not independently reproduced causal evidence.",
+        "The reported 0.48% versus 3.23% CTR, 54% click growth, seven format pages, 2,900-volume cutoff, 38% similarity and 840–1,000 words are not universal targets.",
+        "Low traffic after four to eight weeks alone does not justify redirecting a useful distinct page.",
+        "This is the same complete article reviewed as source 020, not a new method unlocked by bookmark counts."
+      ],
+      "existing_coverage": [
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/project-and-research.md",
+          "stages": [
+            4,
+            7
+          ],
+          "detail": "Explicitly cites source 020 for estimates, query/page cohorts, SERP overlap, distinct constraints and attainable value ranges."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/page-families.md",
+          "stages": [
+            7,
+            8
+          ],
+          "detail": "Explicit source 020 basis; tool correctness, numeric constraints, programmatic pilots, sibling comparison and render checks."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/native-and-specialist-branches.md",
+          "stages": [
+            21
+          ],
+          "detail": "Native demand and typing research, language URLs and equivalent-language relationships."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/content-and-distribution.md",
+          "stages": [
+            8,
+            9,
+            16
+          ],
+          "detail": "Visible rendered content and real product behavior, with no fixed length or similarity quota."
+        }
+      ],
+      "new_additions": [],
+      "prior_source_number": 20,
+      "decision": "Fully overlapping source, including the long article. No new skill content needed.",
+      "status": "post/article text and all returned images reviewed; context coverage bounded by public mirror response",
+      "checked_on": "2026-12-06",
+      "raw_files": [
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/raw/006-thread.json",
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/raw/006-legacy.json"
+      ],
+      "extracted_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/extracted/006.json",
+      "returned_post_urls": [
+        "https://x.com/pranvtwt/status/2129200257636643179",
+        "https://x.com/pranvtwt/status/2129119820339937531"
+      ],
+      "image_count": 1,
+      "video_status": "No video attachment returned.",
+      "kind": "x",
+      "review_file": "batch-a.md"
+    },
+    {
+      "number": 7,
+      "url": "https://x.com/samigrows/status/2129206907651100906",
+      "author": "samigrows",
+      "title": "A seller offers NewsBreak placements with followed links",
+      "summary": "This is a sales offer for written placements on NewsBreak, followed by screenshots of claimed deliveries on other sites. It demonstrates what the seller is offering; it does not demonstrate that buying those links improves rankings or revenue.",
+      "steps": [
+        "Keep the offer in the source ledger rather than the earned-link procedure.",
+        "If a future sponsorship is separately authorized, inspect the exact destination, audience, editorial mechanism, disclosure, link attributes, cost and measurable referral purpose.",
+        "Do not purchase followed links for ranking credit. Verify any live placement and resulting referrals separately from seller screenshots."
+      ],
+      "images_inspected": [
+        {
+          "file": "007-7c9dee70da.jpg",
+          "finding": "Message with a readable NewsBreak Zests URL for a Monero-subaddress article. No ranking/traffic evidence."
+        },
+        {
+          "file": "007-f00a1c580a.jpg",
+          "finding": "Message claims an MSN placement with two dofollow links, but the exact URL is blurred."
+        },
+        {
+          "file": "007-986523c089.jpg",
+          "finding": "Repeats the NewsBreak delivery screenshot from the main post; not a separate independent client result."
+        },
+        {
+          "file": "007-1246c3c2bc.png",
+          "finding": "NYWeekly delivery message with blurred path and positive client reply."
+        },
+        {
+          "file": "007-15bc85d669.jpg",
+          "finding": "Message names timebusinessnews.com/what-is-retatrutide/ and a client’s willingness to repeat; no search outcome."
+        }
+      ],
+      "returned_context": [
+        {
+          "url": "https://x.com/samigrows/status/2129206920267661804",
+          "summary": "Author reply, More Client Wins, with four further images; all read/viewed."
+        }
+      ],
+      "links_checked": [
+        {
+          "url": "https://www.newsbreak.com/zests/249892879969027649-monero-subaddresses-explained-receive-payments/",
+          "status": "public HTML retrieved, live 200",
+          "finding": "Article is credited to Akash SEO and links XmrNest plus the official Monero site. The XmrNest anchor in fetched HTML has no rel qualification. This confirms one live link, not indexation, referral value, editorial independence or ranking effect."
+        },
+        {
+          "url": "https://timebusinessnews.com/what-is-retatrutide/",
+          "status": "unavailable: 403",
+          "finding": "Public request refused; link existence and attributes remain unverified."
+        },
+        {
+          "url": "https://developers.google.com/search/docs/essentials/spam-policies#link-spam",
+          "status": "official documentation read",
+          "finding": "Buying/selling links primarily to manipulate rankings is link spam; genuine advertising/sponsorship links require suitable sponsored or nofollow qualification."
+        }
+      ],
+      "evidence_limits": [
+        "DR 83, 18M backlinks, 36K linking sites, 99% dofollow and 50+ deliveries are seller claims, without an independent dated metric report.",
+        "Host-wide metrics do not establish the quality, audience or ranking value of one user/contributor page.",
+        "The repeated NewsBreak screenshot must not be counted twice.",
+        "Blurred MSN and NYWeekly paths cannot be followed or authenticated.",
+        "The DM offer is gated; no seller was contacted, no account was created, and nothing was bought."
+      ],
+      "existing_coverage": [
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/backlinks-and-distribution.md",
+          "stages": [
+            17
+          ],
+          "detail": "Already distinguishes host scores from page evidence, paid/syndicated placements from newsroom coverage, and sponsorship from earned links; rejects buying followed ranking credit."
+        }
+      ],
+      "new_additions": [
+        {
+          "proposal": "Add this exact offer and verified/unknown placement states to the reviewed source ledger only.",
+          "placement": "source-review resource, not main earned-link workflow",
+          "importance": "Preserve assessment and rejection; no new acquisition tactic."
+        }
+      ],
+      "decision": "Exclude the paid followed-link offer from the organic playbook. Retain its actual mechanism, limited live evidence and policy assessment.",
+      "status": "post/article text and all returned images reviewed; context coverage bounded by public mirror response",
+      "checked_on": "2026-12-06",
+      "raw_files": [
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/raw/007-thread.json",
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/raw/007-legacy.json"
+      ],
+      "extracted_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-a/extracted/007.json",
+      "returned_post_urls": [
+        "https://x.com/samigrows/status/2129206907651100906",
+        "https://x.com/samigrows/status/2129206920267661804"
+      ],
+      "image_count": 5,
+      "video_status": "No video attachment returned.",
+      "kind": "x",
+      "review_file": "batch-a.md"
+    },
+    {
+      "number": 8,
+      "url": "https://x.com/VengeonsP/status/2129124811452334547",
+      "title": "Choose business keywords, then pages and internal links",
+      "checked_on": "2026-12-06",
+      "status": "Full returned post and thread/context read; legacy article/media supplement read.",
+      "plain_explanation": "The French post says clicks rose from 644 in September to 1,410 during November through the 27th. Its useful lesson is to choose searches that fit what the business sells, build the appropriate page, and connect it to related pages. The attached course expands this into running a local SEO agency and repeatedly sells ChatSEO.",
+      "steps": [
+        "Inspect real local results to distinguish hiring/buying searches from general learning. CPC can flag advertiser interest but is not customer value.",
+        "Pick a real service and area; audit the business profile, service-page match, reviews and actual customer journey.",
+        "Improve the main page, genuine service pages and useful area pages; add contextual links from relevant existing content.",
+        "Collect the business’s own jobs, prices, guarantees and photos before drafting; review AI output and the live page.",
+        "Track qualified calls/forms and page-level search results with comparable dates. Treat agency pricing, commission and prospecting scripts as a separate business-sales topic."
+      ],
+      "images_inspected": {
+        "count": 18,
+        "files": [
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-4e6cb898bff4.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-0d4f2a8390d2.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-f467206c8144.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-f702b643496d.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-c503c87377db.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-11dbaedea918.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-92347b9ad30d.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-8e44e89835fc.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-e7c9344cc48f.png",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-65b3b1d38828.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-70ce9cc000cc.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-07011a3766fa.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-bfb6bf241a76.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-a90d9a13907e.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-7dfc6577d00b.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-07b83766aeee.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-436707300632.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-ba4bff9c5dd9.jpg"
+        ],
+        "findings": "18 images: local SERPs, CPC tables, review-count examples, comparison-page author block, promotional illustrations and before/after Search Console graphs. They illustrate the pitch; graphs lack a controlled counterfactual.",
+        "method": "view_image, using readable full-width contact sheets where grouped"
+      },
+      "videos_reviewed": [
+        {
+          "url": "https://video.twimg.com/amplify_video/2129124063104643072/vid/avc1/1920x1080/J591HhcqHkHGesji.mp4?tag=29",
+          "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/008-video.mp4",
+          "status": "Visual frames sampled every 3 seconds and final frame inspected. Cached local Whisper VAD found 0 seconds of speech and returned no transcript; nonzero waveform means the audio is not silent. No manual listening/music classification.",
+          "duration_seconds": 16
+        }
+      ],
+      "links_checked": [
+        {
+          "url": "https://x.com/iziatask/status/2127766327465029980",
+          "status": "Full quoted article read",
+          "finding": "The Only AI SEO Agency Course You Need in 2027, including all embedded Markdown prompts."
+        },
+        {
+          "url": "https://x.com/iziatask/status/2115826133836918882",
+          "status": "Full embedded article read",
+          "finding": "SEO Loops: one bounded task, written checks, fail feedback, capped retries, graph ordering, change log and human publication review. Its fixed 90-day and quota rules are unsupported."
+        },
+        {
+          "url": "https://x.com/iziatask/status/2120232121511915727",
+          "status": "Full embedded article read",
+          "finding": "Fable AI-answer workflow: five buyer questions, repeated raw answers, exact cited URLs, passage mismatch diagnosis, outside-list proposals and downstream tracking. Own run was 0/15 ChatGPT mentions and 1/5 Google AI citations; customer 4,804 visits is private, not reproduced."
+        },
+        {
+          "url": "https://chatseo.app/go/leo9",
+          "status": "Read public redirect destination",
+          "finding": "Commercial ChatSEO landing page, not another free procedure."
+        },
+        {
+          "url": "https://chatseo.app/go/leo8",
+          "status": "Read public redirect destination",
+          "finding": "Affiliate recruitment page; no signup."
+        }
+      ],
+      "limitations": [
+        "Growth figures and screenshots are author/customer anecdotes; no controlled attribution to ChatSEO, keyword choice or internal links. September is compared with a partial November.",
+        "The 16-second video shows a Search Console chart for Sep 1–Nov 27 with a blurred property and cumulative totals; final frame shows 2.86K clicks, 1.97M impressions, 0.1% CTR, average position 28.2. It does not independently show the two quoted monthly totals or lead revenue.",
+        "Reject universal claims: a 90-day transition that restarts on every edit, a fixed 20-day dip, 2–4 pages per week/one per day as a Google rule, mandatory exact-match anchors, universal review/title ranking explanations, and automatic informational-query exclusion.",
+        "Google does not require a particular author photograph or define human rereading as the ranking criterion. Ask all eligible customers neutrally for honest reviews; do not only ask happy customers or require service keywords.",
+        "Embedded course suggestions for high-volume outreach, subscriptions, affiliate programs and reciprocal rankings are not authorized actions; none was executed."
+      ],
+      "existing_coverage": [
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/project-and-research.md",
+          "stages": [
+            3,
+            4,
+            7
+          ],
+          "coverage": "Real product evidence, buyer fit, live SERPs, low-volume commercial queries, CPC limitations and existing-page choice."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/content-and-distribution.md",
+          "stages": [
+            8,
+            16
+          ],
+          "coverage": "Original proof, useful first answer, human review, contextual links and live verification; rejects fixed link counts/title formulas."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/native-and-specialist-branches.md",
+          "stages": [
+            21
+          ],
+          "coverage": "Eligible local profile, honest review process, actual service areas and useful local page types."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/ranking-quality-and-recovery.md",
+          "stages": [
+            19
+          ],
+          "coverage": "Material errors should be fixed promptly; explicitly rejects an invented 90-day no-edit clock."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/monitoring-and-decisions.md",
+          "stages": [
+            18,
+            22
+          ],
+          "coverage": "Comparable data, actual change dates, outcomes and observation decisions."
+        }
+      ],
+      "new_additions": [
+        "No missing core SEO tactic. Optional concise local mini-audit template could capture profile, main service/area page, three specific observed gaps and qualified-lead measurement; agency commission/outreach quotas do not belong in the app SEO workflow.",
+        "Optional stronger automated checks can name a failure and measured value, cap retries, and preserve a change log, as the embedded SEO Loops course illustrates. Use truthful project requirements, not its unsupported numerical ranking rules."
+      ],
+      "raw_files": [
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/raw/008-thread.json",
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/raw/008.json"
+      ],
+      "full_source_text": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/extracted/008-full-readable.txt",
+      "linked_article_texts": [
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/linked/2115826133836918882-readable.txt",
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/linked/2120232121511915727-readable.txt"
+      ],
+      "kind": "x",
+      "review_file": "batch-b.md"
+    },
+    {
+      "number": 9,
+      "url": "https://x.com/samyuyu123/status/2129179876959871002",
+      "title": "Eight official guides instead of a paid GEO course",
+      "checked_on": "2026-12-06",
+      "status": "Full returned post and thread/context read; legacy article/media supplement read.",
+      "plain_explanation": "This is a useful reading list, not a secret ranking technique. It points to the publishers’ own explanation of SEO, AI answer selection, business profiles, citation reporting and crawler controls.",
+      "steps": [
+        "Read the two Google guides for discovery, useful content and Google AI search.",
+        "Read Microsoft’s answer-content guide and Bing AI Performance documentation to separate citation evidence from ordinary visits.",
+        "Check Business Hub eligibility and the entity’s existing claim, verified facts and available feeds/insights if that branch is relevant.",
+        "Check each provider’s search bot, training bot and user-triggered fetcher separately. Verify actual access and bot identity rather than allowing everything called AI."
+      ],
+      "images_inspected": {
+        "count": 1,
+        "files": [
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/009-35edd3fc78ea.jpg"
+        ],
+        "findings": "One Google Search Central preview illustration; no extra tactical evidence in the image.",
+        "method": "view_image, using readable full-width contact sheets where grouped"
+      },
+      "videos_reviewed": [],
+      "links_checked": [
+        {
+          "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          "checked_on": "2026-12-06",
+          "status": "read official page",
+          "finding": "Search discovery, useful content, links and realistic change-assessment timing; no fixed 90-day restart rule."
+        },
+        {
+          "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+          "checked_on": "2026-12-06",
+          "status": "read official page",
+          "finding": "SEO foundations and useful evidence remain relevant; Google describes query fan-out and says exact phrasing variations need not each get separate content."
+        },
+        {
+          "url": "https://about.ads.microsoft.com/en/blog/post/october-2025/optimizing-your-content-for-inclusion-in-ai-search-answers",
+          "checked_on": "2026-12-06",
+          "status": "read official page",
+          "finding": "Clear page purpose, headings, direct answers, lists, tables, current facts, crawlability and links help content be understood; no guaranteed selection."
+        },
+        {
+          "url": "https://openai.com/index/introducing-businesses-chatgpt/",
+          "checked_on": "2026-12-06",
+          "status": "read official page",
+          "finding": "Verified business information, product feeds, aggregated mentions, website clicks and discovery topics; privacy thresholds; Nov 19 update expands agent eligibility to ecommerce and online service businesses outside the US."
+        },
+        {
+          "url": "https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/",
+          "checked_on": "2026-12-06",
+          "status": "read official page",
+          "finding": "Citation counts, average cited pages, sampled grounding queries and URL citation activity; not placement or ordinary visits."
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/bots",
+          "checked_on": "2026-12-06",
+          "status": "read official page",
+          "finding": "OAI-SearchBot is search; GPTBot is training; ChatGPT-User performs requested fetches and is not the search inclusion control."
+        },
+        {
+          "url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+          "checked_on": "2026-12-06",
+          "status": "read official page",
+          "finding": "PerplexityBot is search discovery, not foundation-model training; Perplexity-User is user initiated and generally ignores robots.txt; use published IP evidence for WAF policy."
+        },
+        {
+          "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+          "checked_on": "2026-12-06",
+          "status": "read official page",
+          "finding": "ClaudeBot is training; Claude-SearchBot is search; Claude-User retrieves at user request; official page says these bots honor robots.txt."
+        }
+      ],
+      "limitations": [
+        "“Replace every $500 course” and 30 minutes per day are rhetoric, not comparative learning evidence.",
+        "Official documentation describes one provider’s products and recommendations, not a universal recipe for every assistant.",
+        "Business Hub is already in the installed skill. Only its new operational detail is a coverage increment.",
+        "No account claim, feed submission, agent publication, bot-policy change or installation was performed."
+      ],
+      "existing_coverage": [
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/website-and-search-console.md",
+          "stages": [
+            9,
+            13
+          ],
+          "coverage": "Google fundamentals, AI guidance, rendered content, indexing and Bing AI reporting; crawler purposes already distinguished."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/ai-discovery-and-investigation.md",
+          "stages": [
+            6,
+            15
+          ],
+          "coverage": "Raw engine observations, mention/citation/recommendation/referral distinctions, truthful facts and clean repeated tests."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/native-and-specialist-branches.md",
+          "stages": [
+            21
+          ],
+          "coverage": "Business Hub already exists: eligibility, existing claim, online-vs-local route, verification status and fact correction distinct from recommendations."
+        }
+      ],
+      "new_additions": [
+        "Incremental Business Hub detail: record supported product feed pricing/availability, aggregate mentions, website clicks and discovery topics; record threshold-suppressed/unavailable insights separately from zero. Keep profile correction and agent publishing eligibility/status distinct.",
+        "Add a compact dated vendor crawler table for OAI-SearchBot/GPTBot/ChatGPT-User, Claude-SearchBot/ClaudeBot/Claude-User and PerplexityBot/Perplexity-User, linked to official documentation. Existing skill has the principle but not this concrete matrix.",
+        "Keep this exact eight-link primary-source bibliography as a learning/reference checklist; a documentation refresh should recheck current details."
+      ],
+      "raw_files": [
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/raw/009-thread.json",
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/raw/009.json"
+      ],
+      "full_source_text": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/extracted/009.txt",
+      "kind": "x",
+      "review_file": "batch-b.md"
+    },
+    {
+      "number": 10,
+      "url": "https://x.com/achromaticqod6/status/2129026208394522934",
+      "title": "A site can be indexed and still attract little useful search demand",
+      "checked_on": "2026-12-06",
+      "status": "Full returned post and thread/context read; legacy article/media supplement read.",
+      "plain_explanation": "The Clear Cortex audit says most sitemap pages are indexed but almost all estimated US search traffic comes from glossary pages outside the top ten. It recommends focusing on the product’s useful tools, public prices, model examples and actual integration, instead of creating more translated definitions.",
+      "steps": [
+        "Separate crawl/index access, ranking distribution, page type, market/language and real conversion evidence before selecting a fix.",
+        "Inspect suspected duplicates pair by pair, including useful unique sections, user task, canonical, incoming links and existing query/page data.",
+        "Check whether a buyer can read pricing without signing in; retain protected billing/account routes separately.",
+        "Promote useful existing assets such as a safe-zone checker and working connector with actual demonstrations and appropriate editorial listings.",
+        "Add first-party model output and complete cost comparisons where useful; pause broad expansion only when demand, quality or maintenance evidence warrants it."
+      ],
+      "images_inspected": {
+        "count": 4,
+        "files": [
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/010-7bccc5f85488.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/010-e3a2d7257837.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/010-ab8cd60a3e67.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/010-84d25d1ce597.jpg"
+        ],
+        "findings": "Four infographics: indexation/ranking split, six-site benchmark and lower-difficulty suggested opportunities. These restate the audit, rather than providing raw export proof. Cover also loosely labels an indexation percentage a crawl rate.",
+        "method": "view_image, using readable full-width contact sheets where grouped"
+      },
+      "videos_reviewed": [],
+      "links_checked": [
+        {
+          "url": "https://clear-cortex.com/robots.txt",
+          "status": "Public response/text/canonical inspected",
+          "finding": "https://clear-cortex.com/robots.txt"
+        },
+        {
+          "url": "https://clear-cortex.com/llms.txt",
+          "status": "Public response/text/canonical inspected",
+          "finding": "https://clear-cortex.com/llms.txt"
+        },
+        {
+          "url": "https://clear-cortex.com/pricing",
+          "status": "Public response/text/canonical inspected",
+          "finding": "https://clear-cortex.com/sign-in?redirect_url=%2Fpricing"
+        },
+        {
+          "url": "https://clear-cortex.com/insights/what-is-ugc",
+          "status": "Public response/text/canonical inspected",
+          "finding": "https://clear-cortex.com/insights/what-is-ugc"
+        },
+        {
+          "url": "https://clear-cortex.com/insights/make/what-is-ugc",
+          "status": "Public response/text/canonical inspected",
+          "finding": "https://clear-cortex.com/insights/make/what-is-ugc"
+        },
+        {
+          "url": "https://clear-cortex.com/insights/safe-zone-checker",
+          "status": "Public response/text/canonical inspected",
+          "finding": "https://clear-cortex.com/insights/safe-zone-checker"
+        },
+        {
+          "url": "https://clear-cortex.com/connector",
+          "status": "Public response/text/canonical inspected",
+          "finding": "https://clear-cortex.com/connector"
+        },
+        {
+          "url": "https://docs.dataforseo.com/v3/dataforseo_labs/google/domain_rank_overview/live/",
+          "checked_on": "2026-12-06",
+          "status": "read official page",
+          "finding": "Estimated organic monthly traffic uses CTR and search-volume estimates; it is not observed visits or revenue."
+        },
+        {
+          "url": "https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site",
+          "checked_on": "2026-12-06",
+          "status": "read official page",
+          "finding": "site: results are not an exhaustive indexed URL inventory, so cannot establish an exact indexation percentage."
+        }
+      ],
+      "limitations": [
+        "Private Search Console and underlying DataForSEO responses were not supplied. The 1,560/1,615 indexation count and all rank/traffic/backlink metrics remain attributed, not reproduced; site: cannot establish an exact inventory.",
+        "DataForSEO ETV is modeled traffic, not observed visits. A third-party spam score, TLD mix, subdomain ratio or low KD does not prove a ranking cause or an easy opportunity.",
+        "The article calls 47 pages verbatim duplicates but describes 2,790-word guides vs 450-word conversion pages. Live spot-check confirms different substantive page content and both self-canonicals, so a blanket 301 is unjustified without task/query/link analysis.",
+        "Live public checks confirm robots.txt disallows /pricing and signed-out /pricing redirects to /sign-in?redirect_url=%2Fpricing. Current llms.txt explicitly describes the product pivot. The safe-zone checker and connector pages exist; no tool generation or paid connector use was run.",
+        "No evidence supports a universal 250–300 referring-domain threshold before translation, guaranteed followed directory links, or spam-score dilution as the objective. Missing markup alone does not establish a commercial ranking failure."
+      ],
+      "existing_coverage": [
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/project-and-research.md",
+          "stages": [
+            3,
+            4,
+            7
+          ],
+          "coverage": "Market/language, genuine differentiators, modeled estimates vs actual outcomes, commercial fit and bounded opportunities."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/page-families.md",
+          "stages": [
+            7,
+            8
+          ],
+          "coverage": "Utilities, comparison/benchmark evidence, programmatic pilots and useful distinct page families."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/website-and-search-console.md",
+          "stages": [
+            9,
+            11,
+            13
+          ],
+          "coverage": "Signed-out public experience, access, canonicals, sitemap and indexing statuses."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/ranking-quality-and-recovery.md",
+          "stages": [
+            19
+          ],
+          "coverage": "Consolidate equivalent pages only; keep distinct useful tasks; investigate measured losses rather than infer from vendor scores."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/native-and-specialist-branches.md",
+          "stages": [
+            21
+          ],
+          "coverage": "Supported developer-agent integrations and audience-appropriate distribution."
+        }
+      ],
+      "new_additions": [
+        "Optional audit worksheet: sitemap-intended URLs → verified indexed subset → ranking buckets → buyer-relevant landing pages → completed product actions, by market and page family. Label every modeled estimate and denominator.",
+        "Add this as a cautionary worked example: high indexation and large publication counts can coexist with weak commercial performance. It adds an example, not a missing SEO stage."
+      ],
+      "raw_files": [
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/raw/010-thread.json",
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/raw/010.json"
+      ],
+      "full_source_text": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/extracted/010-full-readable.txt",
+      "kind": "x",
+      "review_file": "batch-b.md"
+    },
+    {
+      "number": 11,
+      "url": "https://x.com/askOkara/status/2129068956598300910",
+      "title": "Twenty familiar ways to grow organic traffic",
+      "checked_on": "2026-12-06",
+      "status": "Full returned post and thread/context read; legacy article/media supplement read.",
+      "plain_explanation": "A concise menu of SEO and distribution methods, ordered by the author’s idea of ease. It is useful for reminders. The right order for a particular app still depends on what is broken, what buyers need and what the app can deliver.",
+      "steps": [
+        "Technical/owned pages: submit a canonical sitemap; add relevant internal links; answer actual questions; investigate older near-top-ten pages; research specific demand.",
+        "Decision pages: truthful comparisons/alternatives, distinct use-case pages and a useful niche glossary.",
+        "Distribution: qualified directories, Product Hunt, Reddit, a newsletter, Hacker News, guest contributions, podcasts, journalist expertise and YouTube.",
+        "Linkable assets: usable free templates, searched-for tools and original research with checkable methods. Measure useful visits and completed actions."
+      ],
+      "images_inspected": {
+        "count": 0,
+        "files": [],
+        "findings": "No attached images.",
+        "method": "view_image, using readable full-width contact sheets where grouped"
+      },
+      "videos_reviewed": [],
+      "links_checked": [],
+      "limitations": [
+        "No case study, examples, measurements, images or linked how-to resource in this post.",
+        "Do not create one page for every wording/use case by default; distinct buyer tasks must justify URLs.",
+        "FAQ content can help readers; adding FAQ markup is not a guaranteed AI citation technique. A near-top-ten position alone does not prove the fix is a rewrite.",
+        "No directory submission, launch, posting or outreach was performed."
+      ],
+      "existing_coverage": [
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/website-and-search-console.md",
+          "stages": [
+            9,
+            13
+          ],
+          "coverage": "Canonical sitemap, real submission/indexing distinction and relevant navigation."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/project-and-research.md",
+          "stages": [
+            4,
+            7
+          ],
+          "coverage": "Demand research, existing pages and defensible opportunity selection."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/page-families.md",
+          "stages": [
+            7,
+            8
+          ],
+          "coverage": "Comparisons, actual use cases, glossaries, templates, free utilities and original evidence."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/backlinks-and-distribution.md",
+          "stages": [
+            17
+          ],
+          "coverage": "Directories, launches, Reddit, newsletters, Hacker News, editorial articles, podcasts, quoted expertise, YouTube and asset promotion."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/monitoring-and-decisions.md",
+          "stages": [
+            18,
+            22
+          ],
+          "coverage": "Evidence-based refresh and outcome measurement."
+        }
+      ],
+      "new_additions": [
+        "No substantive missing tactic found. Preserve the 20-item list as a quick menu linked to the existing procedures, not as 20 mandatory jobs or a universal ease order."
+      ],
+      "raw_files": [
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/raw/011-thread.json",
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/raw/011.json"
+      ],
+      "full_source_text": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/extracted/011.txt",
+      "kind": "x",
+      "review_file": "batch-b.md"
+    },
+    {
+      "number": 12,
+      "prior_source": 1,
+      "url": "https://x.com/ShenyuanNext/status/2129076781689053409",
+      "title": "Eight tools for an SEO agency",
+      "explanation": "A Chinese-language agency stack: Google Business Profile, GSC, DataForSEO, ChatGPT Business Profiles, Yelp, Figma, Slack and a client ranking dashboard. These cover different jobs; they are not eight mandatory purchases for a new app.",
+      "application": "Keep business facts, owned-site reporting and customer outcomes together. Use local profiles only when eligible. Our native/specialist branch already includes Business Hub eligibility and ownership.",
+      "coverage": [
+        "launch-app-seo/SKILL.md stages1–3,13,18,21",
+        "references/native-and-specialist-branches.md"
+      ],
+      "new": "No changed post text. New Business Hub details from other posts can refine the existing branch.",
+      "media": "No images or videos returned.",
+      "retrieval": "Fresh v2 thread and legacy mirror payloads; all returned text read.",
+      "unchanged_returned_post_text": true,
+      "images_reviewed": 0,
+      "videos_returned": 0,
+      "kind": "x",
+      "review_file": "duplicates.md"
+    },
+    {
+      "number": 13,
+      "url": "https://x.com/Arindam_1729/status/2129188536582816197",
+      "title": "An AI video SaaS pipeline, not a tested SEO growth method",
+      "checked_on": "2026-12-06",
+      "status": "Full returned post and thread/context read; legacy article/media supplement read.",
+      "plain_explanation": "The post describes wiring a documentary generator from script, voice, licensed stock clips, captions and rendering APIs. It compares a tiny script-token charge with a real product’s subscription price. That is a product-building idea; it does not show how to earn search traffic.",
+      "steps": [
+        "If video production is relevant, define the audience and one substantive demonstration first.",
+        "Generate a structured script, create narration, retrieve appropriately licensed clips, assemble captions/video and retain source-license records.",
+        "Review factual accuracy, originality, rights, voice/stock/rendering/input/retry costs and the actual finished output.",
+        "Check YouTube’s monetization rules and test the full workflow before treating it as a product, content channel or commercial result."
+      ],
+      "images_inspected": {
+        "count": 13,
+        "files": [
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/013-6ad9bfb7c22c.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/013-28ef183308d5.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/013-700855ded049.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/013-8ee9557d27fc.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/013-7eeb384e6b00.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/013-c7555e3f9692.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/013-97e7c1ceaf6f.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/013-6491f8380f32.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/013-fd6cf095a319.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/013-38ed9da174c0.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/013-d5e3d52ba98f.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/013-8b0d0908da94.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/013-7f29a36ba841.jpg"
+        ],
+        "findings": "13 returned-context images read: fault classification, isolated fixer, local mock billing workflow, test/replay loop and benchmark table. They concern agent reliability, not organic traffic.",
+        "method": "view_image, using readable full-width contact sheets where grouped"
+      },
+      "videos_reviewed": [
+        {
+          "url": "https://video.twimg.com/amplify_video/2128964062402797568/vid/avc1/1800x2400/kU-IVYGxEzGMQq9A.mp4?tag=29",
+          "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/013-video.mp4",
+          "status": "Visual frames sampled every 3 seconds. Cached local Whisper VAD found 0 seconds of speech and no transcript; non-silent audio was not manually listened to or classified as music.",
+          "duration_seconds": 25
+        }
+      ],
+      "links_checked": [
+        {
+          "url": "https://x.com/Mr_Buzzoni/status/2129149278383911043",
+          "status": "Full original text/prompt read; video frames inspected",
+          "finding": "Prompt explicitly untested; staged pipeline diagram."
+        },
+        {
+          "url": "https://x.com/Arindam_1729/status/2128548666017481120",
+          "status": "Full returned quoted tutorial and code blocks read",
+          "finding": "Build Self-Healing Agents."
+        },
+        {
+          "url": "https://dev.to/studio1hq/build-self-healing-langchain-deep-agents-5c1h",
+          "status": "Read public tutorial",
+          "finding": "Same agent reliability tutorial, not SEO advice."
+        },
+        {
+          "url": "https://github.com/Arindam200/awesome-ai-apps/tree/main/advance_ai_agents/self_healing_deep_agent",
+          "status": "Full README read via raw GitHub",
+          "finding": "Synthetic task, ground-truth checks, repair scope, benchmark and current security caveats."
+        },
+        {
+          "url": "https://arxiv.org/abs/2610.32555",
+          "status": "Abstract and metadata read",
+          "finding": "57,240 issue/PR threads across 1,774 MCP repos; two gpt-oss sizes tested under injected faults. Does not test an SEO system."
+        },
+        {
+          "url": "https://www.langchain.com/deep-agents",
+          "status": "Official product page read",
+          "finding": "Open-source agent harness; planning, context management, subagents, middleware."
+        },
+        {
+          "url": "https://nebius.com/services/token-factory",
+          "status": "Official product page read",
+          "finding": "Model hosting/provider page, not evidence of the claimed SEO or SaaS revenue."
+        },
+        {
+          "url": "https://github.com/nebius/langchain-nebius",
+          "status": "Public repository overview read",
+          "finding": "Provider integration; no installation."
+        },
+        {
+          "url": "https://support.google.com/youtube/answer/1311392",
+          "checked_on": "2026-12-06",
+          "status": "read official page",
+          "finding": "Repetitive or mass-produced inauthentic content and reused-content rules need review before assuming a stock-clip pipeline is monetizable."
+        }
+      ],
+      "limitations": [
+        "The original Mr_Buzzoni post explicitly labels its Claude Code prompt untested. The animated graphic is a schematic with example JSON and staged progress, not a demonstrated working clone.",
+        "The graphic names GoMotion AI and shows $87,405 October monthly revenue, $63,306 current MRR and 1,300 subscriptions as different figures. These revenue claims were not independently verified against payment records; copying a pipeline does not reproduce distribution, retention or profit.",
+        "$0.015 covers only 1,000 output tokens at the claimed price, not an entire video or SaaS delivery cost.",
+        "Returned context includes a full self-healing-agent tutorial, 13 diagrams/screenshots and links to dev.to, LangChain, Nebius and a repo. Its 27/27 vs 3/27 is the author’s small synthetic billing-task evaluation, not reproduced here and not evidence of SEO performance.",
+        "The repo README adds important limits: test coverage can accept bad fixes, local API keeps network cost low, and tool-code patching is not a sandbox. No code was installed or executed.",
+        "Video frames inspected. Cached local Whisper VAD found 0 seconds of speech and no transcript from non-silent audio; no manual listening or confident music classification."
+      ],
+      "existing_coverage": [
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/content-and-distribution.md",
+          "stages": [
+            3,
+            8
+          ],
+          "coverage": "Actual demonstrated behavior, full cost/baseline evidence, rights, captions and reviewed output."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/backlinks-and-distribution.md",
+          "stages": [
+            17
+          ],
+          "coverage": "Useful substantive video for a real task, appropriate YouTube distribution and measured interested visitors."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/monitoring-and-decisions.md",
+          "stages": [
+            18,
+            20
+          ],
+          "coverage": "Safe retries, preserved failed data and outcome-based work; ordinary provider reliability can be handled independently."
+        }
+      ],
+      "new_additions": [
+        "No core SEO addition. Optional video-production checklist could retain script sources, narration rights, clip licenses, full cost and editorial/originality review.",
+        "The unrelated returned self-healing tutorial suggests a useful general reliability pattern: distinguish retryable failure, wrong arguments, rejected credentials and code bugs; verify output contracts, replay the failed input, bound repairs and roll back failed patches. This is implementation infrastructure, not an SEO ranking tactic."
+      ],
+      "raw_files": [
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/raw/013-thread.json",
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/raw/013.json"
+      ],
+      "full_source_text": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/extracted/013-full-readable.txt",
+      "kind": "x",
+      "review_file": "batch-b.md"
+    },
+    {
+      "number": 14,
+      "url": "https://x.com/VengeonsP/status/2128799222853980649",
+      "title": "A coordinator, researchers, writers and verifier for SEO work",
+      "checked_on": "2026-12-06",
+      "status": "Full returned post and thread/context read; legacy article/media supplement read.",
+      "plain_explanation": "The French endorsement points to a complete Antigravity course. Its strongest idea is operational: give agents a researched contract, separate file ownership, real product proof and checks against the rendered page, then measure the published outcome.",
+      "steps": [
+        "Use one site workspace and existing repository/CMS. Connect actual authorized data instead of letting a model invent volumes, rankings or assistant answers.",
+        "Define standing rules, a per-run page/intent/evidence contract, shared-file ownership and a separate review checklist.",
+        "Assign coordinator, research, page-writing and verifier roles, with explicit outputs and disjoint editing scope; start with a small three-page pilot.",
+        "Verify the answer, original proof, current facts, working links/schema, mobile render and intended action. Send specific failures back for repair and rerun affected checks.",
+        "Save shipped URLs, blocked checks, decisions, raw AI answers, costs and change dates in a handoff; compare real search data and repeated unchanged buyer questions later."
+      ],
+      "images_inspected": {
+        "count": 9,
+        "files": [
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/014-bafc9a841e44.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/014-dd24dddd174b.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/014-4e2ad784dd61.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/014-76317c9ff6a7.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/014-9de44cdf3dbb.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/014-9c95ac64ffc6.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/014-fcd2759623e3.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/014-ed8af2e4a90e.jpg",
+          "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/media/014-addbd5f2ab56.jpg"
+        ],
+        "findings": "Nine images: four-role team, three-file contract, per-page ownership, verification loop, handoff and three reused Search Console graphs. Diagrams are proposed process; charts are marketing examples.",
+        "method": "view_image, using readable full-width contact sheets where grouped"
+      },
+      "videos_reviewed": [],
+      "links_checked": [
+        {
+          "url": "https://x.com/NicholasDulait/status/2128793177666593131",
+          "status": "Full quoted article read including Markdown prompts",
+          "finding": "Gemini 4 Neon SEO Engineering, complete process and stated limits."
+        },
+        {
+          "url": "https://x.com/NicholasDulait/status/2104488222575190439",
+          "status": "Full embedded article and six skill snippets read",
+          "finding": "Chief of SEO setup; useful diff gate protects existing tables/forms/links, but unsupported waiting clocks, publication quotas and ranking exchanges should not be adopted."
+        },
+        {
+          "url": "https://x.com/NicholasDulait/status/2108212094214529135",
+          "status": "Full embedded 20-module course and skill snippets read",
+          "finding": "Commercial research, page/template checks, local, link methods, AI citation/reddit/video workflow and weekly reviews; mostly already covered. Paid/exchanged ranking links, PBN citation claims, invented fixed clocks, country-domain absolutes and aggressive quotas are not accepted methods."
+        },
+        {
+          "url": "https://link.chatseo.app/get-5-credits",
+          "status": "Public redirect read",
+          "finding": "Promotional commercial landing route, not a free complete agent install."
+        },
+        {
+          "url": "https://antigravity.google/docs/models/",
+          "checked_on": "2026-12-06",
+          "status": "read official page",
+          "finding": "Planner/executor roles and paid-plan Neon availability are documented; CLI v1.5.14+ can configure executor and effort in /model, so fixed-budget wording is version sensitive."
+        },
+        {
+          "url": "https://antigravity.google/docs/swarm/",
+          "checked_on": "2026-12-06",
+          "status": "read official page",
+          "finding": "Named ownership, inherited worker model unless overridden, shared workspace, verifier and waiting states documented; a software capability is not SEO performance proof."
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/title-link",
+          "checked_on": "2026-12-06",
+          "status": "read official page",
+          "finding": "Concise descriptive titles; no fixed title-character limit, display truncation follows available width."
+        },
+        {
+          "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+          "checked_on": "2026-12-06",
+          "status": "read official page",
+          "finding": "Low-value ranking manipulation at scale is the problem; includes link spam and doorway abuse, not a fixed publication quota."
+        }
+      ],
+      "limitations": [
+        "The course explicitly says no ranking result came from this new swarm; the shoe shop and grip test are illustrative, and the authors already had an audience/authority.",
+        "The reused customer traffic graphs predate the claimed Neon release. They do not establish that the four-agent process, model or vendor caused growth.",
+        "Fixed under-60-character titles, exactly two opening sentences, three incoming links and universal Product/FAQ schema are acceptance examples, not Google eligibility rules. Use truthful supported markup; FAQ content is distinct from a rich result.",
+        "Official Antigravity docs confirm planner/executor and swarm features. The CLI fixed-effort claim is version sensitive: current docs describe /model executor/effort configuration in v1.5.14+; /effort itself still does not apply to Orchestrator.",
+        "Retesting at 28 days is a practical checkpoint, not a ranking deadline or sufficient causal experiment. Consumer apps and data APIs may differ.",
+        "Vendor MCP setup, account creation, paid models, image/research API calls and scheduling were assessed only; none was performed."
+      ],
+      "existing_coverage": [
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/project-and-research.md",
+          "stages": [
+            2,
+            3,
+            4,
+            7
+          ],
+          "coverage": "Reuse tools, verify access, real facts, evidence and existing page decisions."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/content-and-distribution.md",
+          "stages": [
+            8,
+            16
+          ],
+          "coverage": "Brief, original contribution, fresh review, template feature preservation, rendered artifact and signed-out publication verification."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/website-and-search-console.md",
+          "stages": [
+            9,
+            11
+          ],
+          "coverage": "Technical acceptance checks and truthful markup."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/ai-discovery-and-investigation.md",
+          "stages": [
+            6,
+            15
+          ],
+          "coverage": "Clean repeated engine baselines, exact sources, retesting and causal limits."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/monitoring-and-decisions.md",
+          "stages": [
+            18,
+            20,
+            22
+          ],
+          "coverage": "Bounded deliverables, change/decision record, authorized recurrence and usable handoff."
+        }
+      ],
+      "new_additions": [
+        "Useful operational increment: a reusable per-run ownership/acceptance table naming each page, intent, original evidence, owner and single writer for shared link/sitemap files.",
+        "Optional executable verification harness for mechanically checkable requirements, with real observed/measured failure reports, capped repair attempts and blocked-check states. Existing skill already requires reviewing the artifact; this would make that procedure easier to rerun.",
+        "Keep runtime-specific Antigravity setup as optional current documentation, not a dependency or ranking method. No installation or paid plan is needed for the underlying workflow concept."
+      ],
+      "raw_files": [
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/raw/014-thread.json",
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/raw/014.json"
+      ],
+      "full_source_text": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/extracted/014-full-readable.txt",
+      "linked_article_texts": [
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/linked/2104488222575190439-readable.txt",
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/linked/2108212094214529135-readable.txt"
+      ],
+      "kind": "x",
+      "review_file": "batch-b.md"
+    },
+    {
+      "number": 15,
+      "prior_source": 3,
+      "url": "https://x.com/2whazzuup/status/2128830629190242529",
+      "title": "VibeRank free listing offer",
+      "explanation": "Create an account, supply a real product URL, short tagline, logo and category, then submit for review. The post advertises free listings, no reciprocal badge, five submissions per week and followed links.",
+      "application": "Qualify as a relevant product-discovery prospect, prepare truthful materials and inspect the final accepted page and destination.",
+      "coverage": [
+        "stage17",
+        "references/backlinks-and-distribution.md"
+      ],
+      "new": "A live Toupas listing has a real external destination with rel=\"noopener noreferrer\", without nofollow/sponsored on that sampled anchor. This verifies one current anchor, not every listing, permanence, indexing or referral results. Terms require accurate, rights-respecting submissions; the homepage app total is not audience size.",
+      "media": "Viewed the attached VibeRank screenshot: 10,855 apps and 452 weekly apps. Current homepage displayed 10,945 and464 respectively. Neither count establishes traffic.",
+      "retrieval": "Fresh v2 thread and legacy mirror payloads; all returned text read.",
+      "unchanged_returned_post_text": true,
+      "images_reviewed": 1,
+      "videos_returned": 0,
+      "kind": "x",
+      "review_file": "duplicates.md"
+    },
+    {
+      "number": 16,
+      "prior_source": 6,
+      "url": "https://x.com/RatheeJaisal/status/2128854823135248555",
+      "title": "Founder.page high-DR backlink claim",
+      "explanation": "The post advertises a free DR40 followed link through a founder profile. Its screenshot describes links into Founder.page; it does not establish the attributes of a new project link out.",
+      "application": "A real founder/project profile may aid discovery. Verify the specific outgoing link and referrals instead of inferring value from the host score.",
+      "coverage": [
+        "stage17",
+        "references/backlinks-and-distribution.md"
+      ],
+      "new": "Current homepage contained51 external project anchors in the inspected fproj sample:35 with nofollow and16 without it. Internal profile/more anchors were excluded. The owner profile has some followed project anchors; the rule governing a new user link remains unknown. These are observed anchor occurrences, not unique domains or a full-site census.",
+      "media": "Viewed backlink screenshot showing DR40,27K backlinks and97%dofollow for inbound host links.",
+      "retrieval": "Fresh v2 thread and legacy mirror payloads; all returned text read.",
+      "unchanged_returned_post_text": true,
+      "images_reviewed": 1,
+      "videos_returned": 0,
+      "kind": "x",
+      "review_file": "duplicates.md"
+    },
+    {
+      "number": 17,
+      "prior_source": 7,
+      "url": "https://x.com/iannuttall/status/2128841503653216735",
+      "title": "86-step SEO and AI recommendation checklist",
+      "explanation": "Covers product positioning, a stable buyer-question panel, technical access, useful comparisons/tasks/research/pricing/docs, improvements to existing pages, consistent facts, exact cited-source outreach, relevant platforms, conversion measurement and developer setup documentation.",
+      "application": "The substance is already distributed across our22stages. Preserve stable questions and raw answers, examine actual source pages, ship a supported improvement and compare subsequent outcomes.",
+      "coverage": [
+        "stages3–9,13–19,21",
+        "references/ai-discovery-and-investigation.md",
+        "references/query-filters.md",
+        "references/backlinks-and-distribution.md"
+      ],
+      "new": "Post text unchanged. Keep prior corrections: question regex is not AI attribution; Google can render JavaScript; special AI files and indexing services do not guarantee inclusion; a fixed waiting clock is not evidence; genuine reviews should not be restricted to happy users.",
+      "media": "Viewed the IndexMySite preview card. It advertises indexing; the card does not prove service effectiveness.",
+      "retrieval": "Fresh v2 thread and legacy mirror payloads; all returned text read.",
+      "unchanged_returned_post_text": true,
+      "images_reviewed": 1,
+      "videos_returned": 0,
+      "kind": "x",
+      "review_file": "duplicates.md"
+    },
+    {
+      "number": 18,
+      "url": "https://x.com/askOkara/status/2129267054264144204",
+      "title": "Give assistants clear product facts and independent corroboration",
+      "checked_on": "2026-12-06",
+      "status": "Full returned post and thread/context read; legacy article/media supplement read.",
+      "plain_explanation": "This nine-bullet post says products need clear answers, public prices, comparisons, original evidence, accurate profiles and real outside discussion/reviews. These are sensible research leads, not a promise that ChatGPT or Claude will recommend the product.",
+      "steps": [
+        "Check actual buyer questions and repeated baseline answers before choosing a channel.",
+        "Keep public product descriptions, prices, capabilities and limitations consistent and current; answer real questions directly.",
+        "Publish fair useful comparisons and original checked evidence when they help buyers.",
+        "Inspect exact cited roundups and relevant communities; prepare genuine contributions and eligible accurate G2/Capterra profiles with neutral real-review requests.",
+        "Retest unchanged questions and track recommendations, citations, referrals and product actions separately."
+      ],
+      "images_inspected": {
+        "count": 0,
+        "files": [],
+        "findings": "No attached images.",
+        "method": "view_image, using readable full-width contact sheets where grouped"
+      },
+      "videos_reviewed": [],
+      "links_checked": [],
+      "limitations": [
+        "No demonstration, data, source links or media accompanies the post. It does not show that any item caused a recommendation.",
+        "Identical wording everywhere is unnecessary; consistent verified facts matter. Adapt explanations to the audience while preserving features, price units, limits and availability.",
+        "A profile, Reddit comment or FAQ alone does not guarantee retrieval, citation or recommendation; inspect the engine and exact cited page.",
+        "No account, review invitation, post, outreach or submission was made."
+      ],
+      "existing_coverage": [
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/project-and-research.md",
+          "stages": [
+            3
+          ],
+          "coverage": "Single current product facts/proof record and contradiction checks across profiles."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/ai-discovery-and-investigation.md",
+          "stages": [
+            6,
+            15
+          ],
+          "coverage": "Exact cited sources, missed-recommendation diagnosis, clean repeated tests and distinct recommendation/referral outcomes."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/page-families.md",
+          "stages": [
+            7,
+            8
+          ],
+          "coverage": "Comparisons, answers and original evidence families."
+        },
+        {
+          "file": "/Users/karthiknadar/.codex/skills/launch-app-seo/references/backlinks-and-distribution.md",
+          "stages": [
+            17
+          ],
+          "coverage": "Relevant independent lists, Reddit, truthful G2/Capterra profiles and honest reviews; no manipulative reviews or ranking exchanges."
+        }
+      ],
+      "new_additions": [
+        "No substantive missing method. Could add a short public-pricing accessibility check to the existing facts/profile consistency routine, supported by source 10’s observed login barrier; the requirement for truthful price/plan conditions is already present."
+      ],
+      "raw_files": [
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/raw/018-thread.json",
+        "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/raw/018.json"
+      ],
+      "full_source_text": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-supplement-2026-12-06/batch-b/extracted/018.txt",
+      "kind": "x",
+      "review_file": "batch-b.md"
+    },
+    {
+      "number": 19,
+      "kind": "repository",
+      "url": "https://github.com/seo-skills/seo-audit-skill",
+      "review_file": "repositories.md",
+      "evidence": {
+        "repository": "seo-skills/seo-audit-skill",
+        "default_branch": "main",
+        "revision": "47118381173a16e347c4e85763b8137798da2981",
+        "reported_license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        },
+        "source_tree_manifest": "work/seo-supplement-2026-12-06/repositories/seo-audit-skill-source-tree.json",
+        "archived_blobs_verified": 869,
+        "hash_mismatches": [],
+        "skills": [
+          {
+            "path": "SKILL.md",
+            "name": "seo-audit",
+            "url": "https://github.com/seo-skills/seo-audit-skill/blob/47118381173a16e347c4e85763b8137798da2981/SKILL.md"
+          },
+          {
+            "path": "skill/SKILL.md",
+            "name": "seo-audit",
+            "url": "https://github.com/seo-skills/seo-audit-skill/blob/47118381173a16e347c4e85763b8137798da2981/skill/SKILL.md"
+          }
+        ],
+        "review_depth": {
+          "full_text": [
+            "package.json",
+            "LICENSE",
+            "SKILL.md",
+            "skill/README.md",
+            "references/rules.md",
+            "src/cli.ts",
+            "src/categories/index.ts",
+            "src/commands/skill.ts",
+            "src/update/skill-paths.ts",
+            "src/rules/loader.ts",
+            "src/rules/registry.ts",
+            "src/rules/a11y/index.ts",
+            "src/rules/a11y/axe-rules.ts",
+            "src/scoring.ts",
+            "src/browser-render.ts",
+            "src/rules/content/keyword-stuffing.ts",
+            "src/rules/content/word-count.ts",
+            "src/rules/geo/ai-bot-access.ts",
+            "src/rules/geo/llms-txt.ts",
+            ".mcp.json"
+          ],
+          "excerpts_or_search": {
+            "README.md": "installation, update/privacy, dependencies, skill-loading sections",
+            "src/mcp/server.ts": "header/architecture and all registered-tool names",
+            "src/auditor.ts": "render flags, category selection, rule execution and not-measured handling",
+            "src/crawler/playwright-fetcher.ts": "browser initialization, result shape, diagnostics"
+          },
+          "parsed_only": [
+            "src/rules/*/index.ts"
+          ]
+        },
+        "version": "8.0.1",
+        "node_engine": ">=20.18.1",
+        "rule_registration_count_static": 398,
+        "rule_counts_by_category": {
+          "a11y": 46,
+          "content": 27,
+          "core": 27,
+          "crawl": 39,
+          "eeat": 16,
+          "geo": 13,
+          "htmlval": 12,
+          "i18n": 13,
+          "images": 15,
+          "js": 17,
+          "legal": 1,
+          "links": 27,
+          "mobile": 13,
+          "perf": 30,
+          "redirect": 11,
+          "schema": 19,
+          "security": 26,
+          "social": 13,
+          "technical": 19,
+          "url": 14
+        },
+        "public_cli_commands": [
+          "audit",
+          "serve",
+          "init",
+          "crawl",
+          "analyze",
+          "report",
+          "compare",
+          "mcp",
+          "explain",
+          "config",
+          "db migrate",
+          "db stats",
+          "db restore",
+          "self doctor",
+          "self update",
+          "skill install",
+          "skill update"
+        ],
+        "internal_cli_commands": [
+          "self __refresh-update-cache"
+        ],
+        "mcp_tools": [
+          "audit_url",
+          "audit_status",
+          "cancel_run",
+          "list_audits",
+          "get_audit",
+          "get_findings",
+          "compare_audits",
+          "list_rules",
+          "explain_rule"
+        ]
+      }
+    },
+    {
+      "number": 20,
+      "prior_source": 8,
+      "url": "https://x.com/2whazzuup/status/2128950224437825542",
+      "title": "Specific backlink research prompts and a Gumroad pack",
+      "explanation": "Ask an agent for exact competitor resource pages, relevant directory routes, real unlinked mentions, broken resources with a suitable replacement, expert contribution opportunities, eligible business profiles and individualized outreach drafts. Local sponsorship is a separate budgeted choice.",
+      "application": "Already covered by the referring-page worksheet, research mechanisms, qualified directory ledger, drafts and live-link/referral checks atstage17. Require real sourceURLs instead of invented prospect lists.",
+      "coverage": [
+        "stage17",
+        "references/backlinks-and-distribution.md"
+      ],
+      "new": "The live public Gumroad page now describes40prompts, a website context brief, prospect scorecard,30-dayplan andCSVtracker at$0+. The downloadable40prompts/CSV were not accessed through checkout/email capture, so their contents remain unreviewed. The public page explicitly gives no placement/ranking/permanent-follow guarantee.",
+      "media": "Viewed the Gumroad preview image; branding only.",
+      "retrieval": "Fresh v2 thread and legacy mirror payloads; all returned text read.",
+      "unchanged_returned_post_text": true,
+      "images_reviewed": 1,
+      "videos_returned": 0,
+      "kind": "x",
+      "review_file": "duplicates.md"
+    },
+    {
+      "number": 21,
+      "kind": "repository",
+      "url": "https://github.com/mjmirza/app-store-compliance",
+      "review_file": "repositories.md",
+      "evidence": {
+        "repository": "mjmirza/app-store-compliance",
+        "default_branch": "main",
+        "revision": "ad37ccff08d6aeb3d0eb7eeb8ab4e8145412eade",
+        "reported_license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null,
+          "node_id": "MDc6TGljZW5zZTA="
+        },
+        "source_tree_manifest": "work/seo-supplement-2026-12-06/repositories/app-store-compliance-source-tree.json",
+        "archived_blobs_verified": 198,
+        "hash_mismatches": [],
+        "skills": [
+          {
+            "path": "agent-os/skill/SKILL.md",
+            "name": "app-store-compliance",
+            "url": "https://github.com/mjmirza/app-store-compliance/blob/ad37ccff08d6aeb3d0eb7eeb8ab4e8145412eade/agent-os/skill/SKILL.md"
+          },
+          {
+            "path": "directory/app-store-compliance/skills/app-store-compliance/SKILL.md",
+            "name": "app-store-compliance",
+            "url": "https://github.com/mjmirza/app-store-compliance/blob/ad37ccff08d6aeb3d0eb7eeb8ab4e8145412eade/directory/app-store-compliance/skills/app-store-compliance/SKILL.md"
+          },
+          {
+            "path": "directory/source/skills/app-store-compliance/SKILL.md",
+            "name": "app-store-compliance",
+            "url": "https://github.com/mjmirza/app-store-compliance/blob/ad37ccff08d6aeb3d0eb7eeb8ab4e8145412eade/directory/source/skills/app-store-compliance/SKILL.md"
+          },
+          {
+            "path": "skills/app-store-audit/SKILL.md",
+            "name": "app-store-audit",
+            "url": "https://github.com/mjmirza/app-store-compliance/blob/ad37ccff08d6aeb3d0eb7eeb8ab4e8145412eade/skills/app-store-audit/SKILL.md"
+          },
+          {
+            "path": "skills/app-store-compliance/SKILL.md",
+            "name": "app-store-compliance",
+            "url": "https://github.com/mjmirza/app-store-compliance/blob/ad37ccff08d6aeb3d0eb7eeb8ab4e8145412eade/skills/app-store-compliance/SKILL.md"
+          }
+        ],
+        "review_depth": {
+          "full_text": [
+            "LICENSE",
+            "skills/app-store-compliance/SKILL.md",
+            "skills/app-store-audit/SKILL.md",
+            "agent-os/skill/SKILL.md",
+            "agent-os/commands/app-store-audit.md",
+            "directory/source/skills/app-store-compliance/SKILL.md",
+            "directory/app-store-compliance/skills/app-store-compliance/SKILL.md",
+            ".codex-plugin/plugin.json",
+            ".claude-plugin/plugin.json",
+            ".claude-plugin/marketplace.json",
+            ".agents/plugins/marketplace.json",
+            "docs/WHAT-THE-SCAN-PROVES.md",
+            "docs/PLUGIN-PRIVACY.md",
+            "scripts/validate-privacy-manifest.py",
+            "scripts/pull-metadata.sh",
+            "templates/app-review-readiness.json"
+          ],
+          "excerpts_or_search": {
+            "README.md": "start/install/host support/plugin/helper inventory and named commands",
+            "NOTICE": "license scope and terms summary",
+            "docs/APPLE.md": "all section headings and selected policy mappings",
+            "agent-os/hooks/app-store-compliance-guard.sh": "lines 1-170; architecture, policy findings, readiness, freshness and exit behavior searched across complete source",
+            "scripts/install.sh": "lines 1-140, flags, dependencies and filesystem effects",
+            "scripts/install_harness.py": "filesystem/subprocess operations and host setup searched across source",
+            "scripts/metadata-audit.py": "lines 1-160, 240-430, 450-665, 790-845; rule logic, URL checks, locale loading and exit behavior",
+            "scripts/release-audit.py": "lines 1-230, 430-595, 650-705; validation, scanning, aggregation and report output"
+          },
+          "parsed_only": [
+            "data/rejection-patterns.json",
+            "data/regulatory-deadlines.json",
+            "data/detection-recipes.json",
+            "scripts/*.py docstrings/imports/argparse flags (excluding test files)"
+          ]
+        },
+        "version": "2.5.7",
+        "license_in_files": "LicenseRef-OpenRoots-ORA-2.3",
+        "pattern_records": 128,
+        "pattern_records_by_platform": {
+          "google": 45,
+          "apple": 64,
+          "both": 13,
+          "web": 6
+        },
+        "deadline_records": 118,
+        "detection_recipe_records": 117,
+        "classic_command": "/app-store-audit",
+        "plugin_command": "/app-store-compliance:app-store-audit (Claude)",
+        "installer_modes": [
+          "install",
+          "doctor",
+          "uninstall",
+          "--dry-run",
+          "--version",
+          "--tool",
+          "--repo"
+        ],
+        "helpers": [
+          {
+            "path": "scripts/accessibility-audit.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": null,
+            "argparse_arguments": [
+              "directory",
+              "--rule"
+            ]
+          },
+          {
+            "path": "scripts/build-directory-plugin.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Builds directory/app-store-compliance, the skills only plugin for the plugin directory.\nUsage is python3 scripts/build-directory-plugin.py [--check] [--against DIR] [--out DIR].",
+            "argparse_arguments": [
+              "--check",
+              "--against",
+              "--out"
+            ]
+          },
+          {
+            "path": "scripts/check-docs.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Checks that what the docs tell a reader to do can be done. Every relative link,\nheading anchor, image, repo path, script and flag named in a Markdown file must exist.",
+            "argparse_arguments": []
+          },
+          {
+            "path": "scripts/deadline-checker.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Checks data/regulatory-deadlines.json against today's UTC date.\nPrints active/passed deadlines and upcoming ones within 90 days.\nThis script implements the automatic warning system for regulatory deadlines.",
+            "argparse_arguments": [
+              "--brief",
+              "--platforms"
+            ]
+          },
+          {
+            "path": "scripts/eval-scorecard.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Scores Fleet Sweep, the Waiver Ledger and the Ruling Register against evals/gold-cases.json.",
+            "argparse_arguments": []
+          },
+          {
+            "path": "scripts/fleet-sweep.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Fleet Sweep. Runs the guard across every app and returns one release verdict. See docs/FLEET-SWEEP.md.",
+            "argparse_arguments": [
+              "fleet",
+              "--waivers",
+              "--json",
+              "--scanning-export",
+              "--timeout",
+              "--register",
+              "--no-register"
+            ]
+          },
+          {
+            "path": "scripts/generate-references.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Generate the structured references tree the way the best open source playbooks do it.\nReads data/rejection-patterns.json and docs/BY-APP-TYPE.md and writes:\n  references/rules/<category>.md        one structured file per rule category\n  references/guidelines/by-app-type/<slug>.md   one file per app type\n  references/README.md                  the index\nSource of truth stays the JSON and the by-app-type doc. Re-run after either changes.",
+            "argparse_arguments": []
+          },
+          {
+            "path": "scripts/generate-timeline.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Timeline Compiler Utility.\nLoads regulatory deadlines from data/regulatory-deadlines.json, sorts them\nchronologically, evaluates active/overdue and approaching deadlines within\n90 days relative to today's UTC date, prints warnings to stderr, and writes\na clean, emoji-free markdown timeline document to docs/REGULATORY-TIMELINE.md.\nThis script automatically regenerates and compiles the timeline of every regulatory deadline.",
+            "argparse_arguments": []
+          },
+          {
+            "path": "scripts/install.sh",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth"
+          },
+          {
+            "path": "scripts/install_harness.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Install the guard, skill and audit command into every supported AI coding tool other than Claude Code.\nUsage. install_harness.py <tool> [install|doctor|uninstall] [--dry-run] [--repo DIR]. Configs are merged, never replaced.",
+            "argparse_arguments": []
+          },
+          {
+            "path": "scripts/metadata-audit.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Metadata audit + autofix for App Store Connect and Google Play listings.\n\nThis is the live-listing layer. A large share of rejections live in the store\nmetadata (name, subtitle, keywords, description, promotional text, review notes,\nURLs), not the code. This tool audits a pulled metadata directory or explicit\nfields against the metadata-class rejection patterns, then can propose fixes and\nre-validate.\n\nPull the metadata first (Apple):\n    brew install asc\n    asc metadata pull --app \"<APP_ID>\" --version \"<VERSION>\" --dir ./metadata\nOr point at a fastlane metadata/ directory. Google Play metadata can be exported\nfrom the Play Console or the Play Developer API and placed in the same dir.\n\nUsage:\n    metadata-audit.py <metadata-dir>            audit a directory\n    metadata-audit.py --name \"...\" --keywords \"...\" --description \"...\"   audit fields\n    metadata-audit.py <dir> --propose           write <dir>/.metadata-fixes.md with suggested fixes\n    metadata-audit.py <dir> --check-urls        also HEAD-check URLs (needs network)\n    metadata-audit.py <dir> --platform google   use the Google Play limits and rules (default apple)\n\nEvery locale folder is audited on its own and each finding names its locale.\nA folder named android in the path is audited with the Google rules unless\n--platform is given.\n\nExit codes: 0 clean or advisory, 1 the directory held nothing to audit, 2 a critical finding.",
+            "argparse_arguments": []
+          },
+          {
+            "path": "scripts/monitor-ai-policy.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Monitors platform-specific AI policies (Apple, Google Play) from\nlive feeds or mock data, and drafts a 15-section PR per finding.",
+            "argparse_arguments": [
+              "--live",
+              "--mock",
+              "--keywords",
+              "--dir",
+              "--output-docs",
+              "--pr-output"
+            ]
+          },
+          {
+            "path": "scripts/monitor-android.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Monitors the 19 Android/Google Play categories in TRACKED_CATEGORIES\nbelow, and generates repo-impact and migration tasks for each update.",
+            "argparse_arguments": [
+              "--live",
+              "--mock",
+              "--keywords",
+              "--dir",
+              "--output-docs",
+              "--pr-output"
+            ]
+          },
+          {
+            "path": "scripts/monitor-privacy.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Mobile and Web Privacy Compliance Requirements Monitoring Utility.\nTracks 16 distinct Apple, Android, and Web privacy requirements.",
+            "argparse_arguments": [
+              "--live",
+              "--mock",
+              "--keywords",
+              "--dir",
+              "--output-docs",
+              "--pr-output",
+              "--json"
+            ]
+          },
+          {
+            "path": "scripts/monitor-regulatory.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Regulatory Intelligence Agent: tracks global regulatory developments\n(EU/UK/US/CA/AU/SG/intl) against a source trust hierarchy. See README.md.",
+            "argparse_arguments": [
+              "--project",
+              "--simulate",
+              "--json",
+              "--verbose"
+            ]
+          },
+          {
+            "path": "scripts/monitor-security.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Monitors the 17 mobile security domains in TRACKED_CATEGORIES\nbelow, and generates repo-impact and migration tasks for each update.",
+            "argparse_arguments": [
+              "--live",
+              "--mock",
+              "--keywords",
+              "--dir",
+              "--output-docs",
+              "--pr-output"
+            ]
+          },
+          {
+            "path": "scripts/monitor.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Apple Developer Requirements Monitor: tracks 25 Apple requirement\ncategories against live/mock news and scans a --project for impact.",
+            "argparse_arguments": [
+              "--project",
+              "--simulate",
+              "--mock",
+              "--news-file",
+              "--json",
+              "--verbose",
+              "--full"
+            ]
+          },
+          {
+            "path": "scripts/pull-metadata.sh",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth"
+          },
+          {
+            "path": "scripts/release-audit.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Release readiness audit. Usage. release-audit.py <app-dir> [--metadata <pulled-listing-dir>]\nExit 0 clear, 2 blocked on a critical or high finding, 3 incomplete scan, 1 bad input.",
+            "argparse_arguments": []
+          },
+          {
+            "path": "scripts/ruling-register.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Ruling Register. Validates, queries and exports release requirements with their legal standing. See docs/RULING-REGISTER.md.",
+            "argparse_arguments": [
+              "--register",
+              "--regions",
+              "--stores",
+              "--features",
+              "--json",
+              "--out-dir"
+            ]
+          },
+          {
+            "path": "scripts/validate-privacy-manifest.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Validate the internals of an app's PrivacyInfo.xcprivacy.\n\nThe nutrition-label check in the guard only asks whether\nNSPrivacyCollectedDataTypes exists. Apple additionally validates the manifest's\ninternal consistency at upload and rejects the build by email (ITMS-91xxx)\nafter processing, so a binary can install from TestFlight and still be barred\nfrom review.\n\nUsage:  validate-privacy-manifest.py <path-to-PrivacyInfo.xcprivacy> [...]\nExit:   0 clean, 1 findings, 2 could not read a file.\nRules:  Apple TN3181 (invalid privacy manifest) and the privacy manifest reference. Reason codes per\n        category are not validated here; App Store Connect still checks those.\nPrints  SEVERITY<TAB>ID<TAB>message  per finding.",
+            "argparse_arguments": []
+          },
+          {
+            "path": "scripts/validate.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Validates patterns/recipes/deadlines data files for CI. Exit 0 on\npass, 1 on error; see README.md and AGENTS.md for the check list.",
+            "argparse_arguments": []
+          },
+          {
+            "path": "scripts/verify-citations.py",
+            "inspection": "static docstring/import/argument inventory only unless named in review_depth",
+            "docstring": "Verifies every cited URL in the repo is real, not a soft-404.\nAn HTTP 200 is not proof: some hosts serve a generic index for any unknown id.",
+            "argparse_arguments": [
+              "--dir",
+              "--files",
+              "--offline",
+              "--allow"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

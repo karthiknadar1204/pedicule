@@ -1,0 +1,2266 @@
+{
+  "programmatic_and_stack": {
+    "checked_date": "2026-12-06",
+    "scope": "Two supplied Kalash Vasaniya articles only; read/verify; no skill installation, skill edits, publication, outreach, account creation, or paid API use.",
+    "inputs": [
+      {
+        "path": "/Users/karthiknadar/.codex/attachments/10c4f6b9-6791-4c5c-abb3-4e11427f938a/Pasted text.txt",
+        "bytes": 5739,
+        "sha256": "36ca749802524ab35a496ea26433483e4a936501b995b72f6f74c50a68c9f202",
+        "read_in_full": true
+      },
+      {
+        "path": "/Users/karthiknadar/.codex/attachments/9ebb47d0-1338-481c-88a8-3caa40949024/Pasted text.txt",
+        "bytes": 11229,
+        "sha256": "e2dfefa3538c039c67f3fb605cf9adc73c972fba1b37823edf8b26e1b2a2d5ad",
+        "read_in_full": true
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-01.png",
+        "bytes": 53910,
+        "sha256": "d141ab056d448f0634e302530c3cf8d57d65d47ae042470c7a29b971245e40bf",
+        "visually_inspected": true
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-02.png",
+        "bytes": 121818,
+        "sha256": "6f6812a7359d01781445567b65f2b2a58c1bd65e708d1f086901bf098f5159f6",
+        "visually_inspected": true
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-03.png",
+        "bytes": 120210,
+        "sha256": "6d80552fa8e9440b682a427363d5131f99c252bdb70a508ce53e6a8a3f9d65ec",
+        "visually_inspected": true
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-04.png",
+        "bytes": 130989,
+        "sha256": "9139331191e8ad27aefa84865616b104311ed252b6eb96b003c5ccaf78f337a9",
+        "visually_inspected": true
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-05.png",
+        "bytes": 201759,
+        "sha256": "6a55685f50d56bd67c5acbf0cf52eadaca164d30d4ae7fb8bf685668cd4b8c0c",
+        "visually_inspected": true
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-06.png",
+        "bytes": 365558,
+        "sha256": "5357a623bb545fe471f1e4802f6c9a9301a403db42596c008e50767d99c392be",
+        "visually_inspected": true
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-07.png",
+        "bytes": 115102,
+        "sha256": "6e3216297288730b0e6d8ace25e63797048be73139e8c807d9af6653c444f782",
+        "visually_inspected": true
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-08.png",
+        "bytes": 284787,
+        "sha256": "3afc548bb2b65a859469fc807fda008a1bfa07bb6fea03425b55f7a7231eeff6",
+        "visually_inspected": true
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-09.png",
+        "bytes": 218743,
+        "sha256": "a9961e19428dedcee469f435167d540d845612f54303522c31a4548782cbe477",
+        "visually_inspected": true
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-10.png",
+        "bytes": 406285,
+        "sha256": "05a3976cd4659e829665960b7852405483806e145398270ecca208c11eba838c",
+        "visually_inspected": true
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/141-01.png",
+        "bytes": 33609,
+        "sha256": "561f8a83c998b6d6c442fde35ec8c3eed93593cd6c2e800e236c7fc0f40cafde",
+        "visually_inspected": true
+      }
+    ],
+    "sources": {
+      "pseo": {
+        "title": "Programmatic SEO article",
+        "url": "https://kalashvasaniya.medium.com/programmatic-seo-playbook-2e8c5a1f3d6b"
+      },
+      "stack": {
+        "title": "Three SEO tools article",
+        "url": "https://kalashvasaniya.medium.com/these-are-the-3-seo-tools-im-using-to-grow-my-saas-to-7-000-month-9acd8dfa28d2"
+      },
+      "income": {
+        "title": "Author income screenshot",
+        "url": "https://miro.medium.com/v2/0*DRO3l4DhXnIp6YWF"
+      },
+      "gsc_price": {
+        "title": "Google API pricing",
+        "url": "https://developers.google.com/webmaster-tools/pricing"
+      },
+      "gsc_query": {
+        "title": "Google Search Analytics API",
+        "url": "https://developers.google.com/webmaster-tools/v1/searchanalytics/query"
+      },
+      "gsc_limits": {
+        "title": "Google API quotas",
+        "url": "https://developers.google.com/webmaster-tools/limits"
+      },
+      "gsc_data": {
+        "title": "Google performance-data limits",
+        "url": "https://developers.google.com/search/blog/2022/10/performance-data-deep-dive"
+      },
+      "gsc_inspect": {
+        "title": "Google URL Inspection API",
+        "url": "https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect"
+      },
+      "gsc_services": {
+        "title": "Google API services",
+        "url": "https://developers.google.com/webmaster-tools/v1/api_reference_index"
+      },
+      "title": {
+        "title": "Google title guidance",
+        "url": "https://developers.google.com/search/docs/appearance/title-link"
+      },
+      "snippet": {
+        "title": "Google snippet guidance",
+        "url": "https://developers.google.com/search/docs/appearance/snippet"
+      },
+      "ahrefs_price": {
+        "title": "Ahrefs API plans and pricing",
+        "url": "https://ahrefs.com/seo-api"
+      },
+      "ahrefs_intro": {
+        "title": "Ahrefs API introduction",
+        "url": "https://docs.ahrefs.com/en/api/docs/introduction"
+      },
+      "ahrefs_units": {
+        "title": "Ahrefs API unit calculation",
+        "url": "https://docs.ahrefs.com/en/api/docs/limits-consumption"
+      },
+      "ahrefs_dr_free": {
+        "title": "Ahrefs free DR endpoint",
+        "url": "https://docs.ahrefs.com/en/api/reference/public/get-domain-rating-free"
+      },
+      "ahrefs_traffic": {
+        "title": "Ahrefs traffic estimation",
+        "url": "https://help.ahrefs.com/en/articles/1863206-what-is-organic-traffic-in-ahrefs-and-how-do-we-calculate-it"
+      },
+      "ahrefs_dr": {
+        "title": "Ahrefs on DR and Google ranking",
+        "url": "https://ahrefs.com/blog/what-is-a-good-domain-rating/"
+      },
+      "dr4": {
+        "title": "Ahrefs DR4 rollout update",
+        "url": "https://ahrefs.com/blog/domain-rating-dr4/"
+      },
+      "spam": {
+        "title": "Google spam policies",
+        "url": "https://developers.google.com/search/docs/essentials/spam-policies"
+      },
+      "reviews": {
+        "title": "Google review guidance",
+        "url": "https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews"
+      },
+      "locale": {
+        "title": "Google localized-page guidance",
+        "url": "https://developers.google.com/search/docs/specialty/international/localized-versions"
+      },
+      "ai": {
+        "title": "Google generative AI guide",
+        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+      },
+      "sitemap": {
+        "title": "Google sitemap guidance",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview"
+      },
+      "home": {
+        "title": "ScrollLaunch homepage",
+        "url": "https://www.scrolllaunch.com/"
+      },
+      "product": {
+        "title": "Live product page",
+        "url": "https://www.scrolllaunch.com/products/topin"
+      },
+      "md": {
+        "title": "Live Markdown product",
+        "url": "https://www.scrolllaunch.com/products/track-my-subscriptions.md"
+      },
+      "html": {
+        "title": "Matching HTML product",
+        "url": "https://www.scrolllaunch.com/products/track-my-subscriptions"
+      },
+      "maker": {
+        "title": "Live maker profile",
+        "url": "https://www.scrolllaunch.com/makers/kalashvasaniya"
+      },
+      "tools": {
+        "title": "Live tools hub",
+        "url": "https://www.scrolllaunch.com/tools"
+      },
+      "tools_map": {
+        "title": "Live tools sitemap",
+        "url": "https://www.scrolllaunch.com/sitemap/tools.xml"
+      },
+      "map": {
+        "title": "Live sitemap index",
+        "url": "https://www.scrolllaunch.com/sitemap.xml"
+      },
+      "products_map": {
+        "title": "Live products sitemap",
+        "url": "https://www.scrolllaunch.com/sitemap/products.xml"
+      },
+      "robots": {
+        "title": "Live robots file",
+        "url": "https://www.scrolllaunch.com/robots.txt"
+      },
+      "compare": {
+        "title": "Sample product comparison",
+        "url": "https://www.scrolllaunch.com/compare/appthetics-vs-creadefy"
+      },
+      "audience": {
+        "title": "Live audience archive",
+        "url": "https://www.scrolllaunch.com/for/startups"
+      },
+      "country": {
+        "title": "Live country archive",
+        "url": "https://www.scrolllaunch.com/country"
+      },
+      "glossary": {
+        "title": "Live DR glossary page",
+        "url": "https://www.scrolllaunch.com/glossary/domain-rating"
+      },
+      "directory": {
+        "title": "Live directory",
+        "url": "https://www.scrolllaunch.com/directories"
+      },
+      "pricing": {
+        "title": "Live ScrollLaunch pricing",
+        "url": "https://www.scrolllaunch.com/pricing"
+      },
+      "word": {
+        "title": "Live word-counter page",
+        "url": "https://www.scrolllaunch.com/tools/word-counter"
+      }
+    },
+    "claims": [
+      {
+        "id": "P01",
+        "article": "pseo",
+        "claim": "$4,500/month was made with programmatic SEO.",
+        "status": "author_self_report; causality_unverified",
+        "finding": "The article asserts this result. Its body is a twelve-format idea menu, without a revenue period, recurring-revenue definition, payment export, source-attributed purchases, or before/after cohort. Its cached image is a decorative title graphic. The separate stack article has an income screenshot, but that does not identify $4,500 as pSEO-acquired recurring revenue.",
+        "evidence_sources": [
+          "pseo",
+          "income"
+        ],
+        "limits_or_missing_evidence": "No basis to declare the amount false; no basis to certify it or attribute it to pSEO."
+      },
+      {
+        "id": "P02",
+        "article": "pseo",
+        "claim": "Programmatic SEO should provide scalable real utility rather than low-value mass pages.",
+        "status": "supported_principle",
+        "finding": "Consistent with Google distinguishing useful content from scaled pages produced mainly to manipulate rankings. Automation alone does not decide quality.",
+        "evidence_sources": [
+          "spam"
+        ],
+        "limits_or_missing_evidence": "This principle does not certify ScrollLaunch’s entire generated corpus."
+      },
+      {
+        "id": "P03",
+        "article": "pseo",
+        "claim": "Twelve families and their sample URL patterns describe possible page systems.",
+        "status": "useful_taxonomy; not_empirical_proof",
+        "finding": "These are recognizable ways to organize repeated tasks. They overlap, are not an exhaustive taxonomy, and none is a Google ranking requirement. The examples span unrelated businesses; the article does not show that ScrollLaunch implemented every family.",
+        "evidence_sources": [
+          "pseo",
+          "spam"
+        ],
+        "limits_or_missing_evidence": "No per-family demand, conversion rate, traffic lift, cost, or revenue experiment is provided."
+      },
+      {
+        "id": "P04",
+        "article": "pseo",
+        "claim": "The families bring high intent, large demand, sharing, authority, backlinks, or higher conversion.",
+        "status": "conditional_marketing_hypotheses",
+        "finding": "Intent and usefulness depend on the actual query, market, product fit, competing answers, and page. A comparison can support a purchase decision, but the phrase “X vs Y” does not itself prove demand or conversion. Evaluate these benefits as hypotheses to test.",
+        "evidence_sources": [
+          "pseo",
+          "reviews"
+        ],
+        "limits_or_missing_evidence": "No keyword dataset or experiment validates the benefits universally."
+      },
+      {
+        "id": "P05",
+        "article": "pseo",
+        "claim": "Combining locations, personas, curation, integrations, or languages scales opportunity.",
+        "status": "conditional; combinatorial_expansion_not_validated",
+        "finding": "A compound page can be justified when it answers a distinct task with adequate evidence. Generating every cross-product can instead produce near-duplicates, irrelevant matches, or doorway pages. The article’s “Slack for sales teams” example is an audience/use-case query; it does not by itself establish a two-product integration.",
+        "evidence_sources": [
+          "pseo",
+          "spam"
+        ],
+        "limits_or_missing_evidence": "No unique-value audit of the proposed combinations."
+      },
+      {
+        "id": "P06",
+        "article": "pseo",
+        "claim": "Translation can reach new markets with lower competition.",
+        "status": "partly_supported; lower_competition_unproven",
+        "finding": "Localized versions can serve users in other languages. Google documents hreflang and alternate-page handling. Competition, demand, and conversion differ by market; translating does not inherently lower competition. A vendor handle is a suggestion, not comparative evidence of translation quality.",
+        "evidence_sources": [
+          "locale",
+          "pseo"
+        ],
+        "limits_or_missing_evidence": "No locale-specific SERP comparison, native review result, or Lingo.dev benchmark in the article."
+      },
+      {
+        "id": "S01",
+        "article": "stack",
+        "claim": "The title proves $7,000/month SaaS MRR.",
+        "status": "not_established; headline_requires_qualification",
+        "finding": "The wording describes growing toward $7,000/month. A cached embedded screenshot supplies a separate author report of $7,415.33 total September 2026 income. It allocates $5,271 to ScrollLaunch (+campaign), $1,704 to sponsorship, $229.33 to X, $96 to affiliate, $79 to Superfast, and $36 to MakeItLast. That is mixed one-month income, not demonstrated $7k SaaS MRR or SEO-attributed revenue.",
+        "evidence_sources": [
+          "stack",
+          "income"
+        ],
+        "limits_or_missing_evidence": "Screenshot is attributed self-report, not independently audited receipts. No recurring-versus-one-off ledger, expenses, refunds, or attribution."
+      },
+      {
+        "id": "S02",
+        "article": "stack",
+        "claim": "Public promotion works, but traffic slows when promotion stops; SEO can continue afterward.",
+        "status": "author_experience; plausible_not_guaranteed",
+        "finding": "The author describes his experience and desired channel mix. A durable indexed answer can continue being found, but these texts do not isolate promotion decay, SEO persistence, or an incremental channel effect.",
+        "evidence_sources": [
+          "stack"
+        ],
+        "limits_or_missing_evidence": "No channel-separated time-series or controlled stop/start comparison."
+      },
+      {
+        "id": "S03",
+        "article": "stack",
+        "claim": "ScrollLaunch is a launch platform with public product and maker pages.",
+        "status": "verified_public_capability",
+        "finding": "Current homepage, Topin listing, and maker profile are publicly retrievable; these corroborate the existence of those surfaces.",
+        "evidence_sources": [
+          "home",
+          "product",
+          "maker"
+        ],
+        "limits_or_missing_evidence": "Page existence does not verify every maker-submitted product claim, full coverage, or acquisition outcome."
+      },
+      {
+        "id": "S04",
+        "article": "stack",
+        "claim": "Google Search Console and its API are free.",
+        "status": "verified",
+        "finding": "Google states that all Search Console API use is free, subject to limits. Engineering, storage, and operating an automation may still have costs.",
+        "evidence_sources": [
+          "gsc_price"
+        ],
+        "limits_or_missing_evidence": "No paid account, billing setup, or credentials were used in this review."
+      },
+      {
+        "id": "S05",
+        "article": "stack",
+        "claim": "GSC can report queries, pages, impressions, clicks, CTR, and position.",
+        "status": "verified_with_coverage_limits",
+        "finding": "Search Analytics supplies these metrics and grouping/filter dimensions for an authorized property. The data is first-party search measurement, but not a complete unfiltered log of every query or visit.",
+        "evidence_sources": [
+          "gsc_query",
+          "gsc_data"
+        ],
+        "limits_or_missing_evidence": "Privacy filtering and top-row limits mean query rows may not sum to totals. GSC is not a revenue ledger."
+      },
+      {
+        "id": "S06",
+        "article": "stack",
+        "claim": "GSC can be integrated into a codebase for recurring collection.",
+        "status": "verified_feasibility; author_implementation_unverified",
+        "finding": "Google exposes documented authenticated APIs for Search Analytics, Sites, Sitemaps, and URL Inspection. The author’s specific connection, schema, job, and reliability are not public proof of execution.",
+        "evidence_sources": [
+          "gsc_services",
+          "gsc_query"
+        ],
+        "limits_or_missing_evidence": "No repository, sanitized request/response, scheduler log, or audit output supplied."
+      },
+      {
+        "id": "S07",
+        "article": "stack",
+        "claim": "Impressions with low clicks justify title/meta and intent investigation.",
+        "status": "sound_triage; not_a_diagnosis",
+        "finding": "A sensible investigation. Google automatically generates title links and snippets, and may use page text instead of the supplied meta description. Low CTR can also reflect position, query mix, device, brand, seasonality, or result layout.",
+        "evidence_sources": [
+          "title",
+          "snippet"
+        ],
+        "limits_or_missing_evidence": "No guarantee an edit will be displayed or increase clicks; compare like-for-like page/query cohorts."
+      },
+      {
+        "id": "S08",
+        "article": "stack",
+        "claim": "Losing clicks or new queries can guide improvement and new-page decisions.",
+        "status": "sound_triage; causal_inference_limited",
+        "finding": "Use observed query-page changes to formulate an investigation. A decline does not identify stale content as the cause, and impressions alone do not establish that a new page is needed. Improving the existing answer can be appropriate.",
+        "evidence_sources": [
+          "gsc_query",
+          "stack"
+        ],
+        "limits_or_missing_evidence": "Need comparable dates, countries/devices, query mix, demand, index status, and business fit."
+      },
+      {
+        "id": "S09",
+        "article": "stack",
+        "claim": "Ahrefs tracks backlinks, referring domains, organic keywords, and estimated traffic.",
+        "status": "verified_product_capability",
+        "finding": "Ahrefs documents these report/API families. Its organic traffic is modeled monthly Google clicks based on observed ranking positions, search volume, and estimated CTR; it is not measured visits.",
+        "evidence_sources": [
+          "ahrefs_intro",
+          "ahrefs_traffic"
+        ],
+        "limits_or_missing_evidence": "Keyword coverage comes from Ahrefs’ index, not every query a site receives."
+      },
+      {
+        "id": "S10",
+        "article": "stack",
+        "claim": "DR 73 demonstrates stronger SEO or revenue.",
+        "status": "historical_snapshot_supported; inference_not_supported",
+        "finding": "The cached screenshot visibly reports DR 73. DR measures relative backlink-profile strength and is not a Google ranking factor or a revenue measure. A high score cannot establish that the pages serve users, attract qualified visitors, or generate sales.",
+        "evidence_sources": [
+          "ahrefs_dr",
+          "stack"
+        ],
+        "limits_or_missing_evidence": "No current independent account lookup was performed; do not present the October snapshot as today’s score."
+      },
+      {
+        "id": "S11",
+        "article": "stack",
+        "claim": "Ahrefs can be connected directly to code.",
+        "status": "verified_feasibility; costs_and_scope_required",
+        "finding": "General API access currently starts at Lite, not only Enterprise. Monthly US-dollar list prices excluding tax are Lite $129 (200,000 units; 100 rows/request), Standard $249 (800,000; 250), and Advanced $449 (2 million; 500). Starter $29 has limited free test queries rather than general production access.",
+        "evidence_sources": [
+          "ahrefs_price"
+        ],
+        "limits_or_missing_evidence": "Author plan, spend, API calls, and integration were not independently verified; these are current terms, not a reconstruction of October billing."
+      },
+      {
+        "id": "S12",
+        "article": "stack",
+        "claim": "Ahrefs Free means no usable API access whatsoever.",
+        "status": "overbroad; important_exception",
+        "finding": "The free Domain Rating endpoint requires a free Ahrefs account/API key and attribution, consumes no API units, and supports DR3/DR4. It does not provide the full backlink, traffic, and keyword workflow described by the article.",
+        "evidence_sources": [
+          "ahrefs_dr_free"
+        ],
+        "limits_or_missing_evidence": "No account or key was created or accessed."
+      },
+      {
+        "id": "S13",
+        "article": "stack",
+        "claim": "API availability makes a weekly SEO system unlimited or maintenance-free.",
+        "status": "not_claimed_by_article; implementation_constraint",
+        "finding": "Documented request quotas and metered fields apply. Most Ahrefs data requests cost at least 50 units; row count and selected/filter/order fields affect cost. Google pagination defaults to 1,000 with at most 25,000 rows per request and does not guarantee all rows.",
+        "evidence_sources": [
+          "ahrefs_units",
+          "gsc_query"
+        ],
+        "limits_or_missing_evidence": "Need bounded requests, stored period definitions, access/error handling, and budget controls; no system configuration was inspected."
+      },
+      {
+        "id": "S14",
+        "article": "stack",
+        "claim": "The author built an automated weekly audit that produces actionable decisions.",
+        "status": "author_self_report; technically_plausible",
+        "finding": "Combining the APIs into an audit is feasible. The article explains intended checks but supplies no code, completed weekly-run record, issue list with resolutions, or before/after result of an automated recommendation.",
+        "evidence_sources": [
+          "stack",
+          "gsc_services",
+          "ahrefs_intro"
+        ],
+        "limits_or_missing_evidence": "Cannot certify its implementation, decision quality, time saving, or revenue effect."
+      },
+      {
+        "id": "S15",
+        "article": "stack",
+        "claim": "The system can investigate indexing issues.",
+        "status": "partly_verified_capability; scope_limited",
+        "finding": "URL Inspection can return Google’s stored index status for a specified URL in an accessible property. It cannot run a live indexability test. The public API is not a wholesale clone of every GSC indexing report.",
+        "evidence_sources": [
+          "gsc_inspect",
+          "gsc_services"
+        ],
+        "limits_or_missing_evidence": "Inspection currently allows 2,000 requests/site/day and 600/site/minute. Missing search clicks alone does not diagnose indexing."
+      },
+      {
+        "id": "S16",
+        "article": "stack",
+        "claim": "Dedicated product pages create more search discovery opportunities.",
+        "status": "plausible; public_implementation_observed",
+        "finding": "Distinct public product pages provide addressable content beyond the homepage. This creates a possible retrieval surface, not a guarantee of indexing, ranking, traffic, or paid users.",
+        "evidence_sources": [
+          "product",
+          "html",
+          "sitemap"
+        ],
+        "limits_or_missing_evidence": "No property access or page-level conversion export to verify the outcome."
+      },
+      {
+        "id": "S17",
+        "article": "stack",
+        "claim": "Markdown versions exist and are easier for LLM systems to consume.",
+        "status": "existence_verified; universal_benefit_unproven",
+        "finding": "The sampled Markdown URL returns 200 and text/markdown with product title, facts, and description. It has Content-Location pointing to the HTML URL and X-Robots-Tag noindex, follow; matching HTML is index, follow and self-canonical. This demonstrates an accessible representation, not adoption by every LLM.",
+        "evidence_sources": [
+          "md",
+          "html"
+        ],
+        "limits_or_missing_evidence": "No complete parity audit, crawler-usage logs, controlled token/accuracy measurement, or citation-lift test."
+      },
+      {
+        "id": "S18",
+        "article": "stack",
+        "claim": "Markdown or llms.txt improves Google ranking or Google AI inclusion.",
+        "status": "not_established; Google_explicitly_does_not_require_or_use_them",
+        "finding": "The article mostly frames Markdown as a goal for broader discoverability. Do not turn that into a proven ranking claim. Google’s current guide explicitly says special AI text files and Markdown are unnecessary for Google Search and its generative AI features; llms.txt neither helps nor harms Google visibility.",
+        "evidence_sources": [
+          "ai"
+        ],
+        "limits_or_missing_evidence": "Other agents may consume optional formats; their behavior must be checked separately."
+      },
+      {
+        "id": "S19",
+        "article": "stack",
+        "claim": "Structured-data pSEO, profiles, and free tools are implemented.",
+        "status": "public_surfaces_verified; usefulness_partial",
+        "finding": "Public product/profile/archive/tool hubs exist. The tools sitemap contains 74 URLs, including the hub, consistent with 73 utility routes. The word-counter page exposes an input and explanatory output fields. These checks do not execute or validate all 73 tools.",
+        "evidence_sources": [
+          "maker",
+          "tools",
+          "tools_map",
+          "word"
+        ],
+        "limits_or_missing_evidence": "No whole-corpus accuracy, demand, accessibility, functional, maintenance-cost, or conversion audit."
+      },
+      {
+        "id": "S20",
+        "article": "stack",
+        "claim": "A massive sitemap efficiently exposes important pages.",
+        "status": "discovery_aid_supported; size_not_success_metric",
+        "finding": "Current sitemap index returns 200 and lists 23 child maps. Sampled products map has 1,770 loc entries; tools map has 74. Robots declares the index. Google says sitemaps can help discovery but do not guarantee crawling/indexing. The article itself also mentions internal links, crawlability, and page value.",
+        "evidence_sources": [
+          "map",
+          "products_map",
+          "tools_map",
+          "robots",
+          "sitemap"
+        ],
+        "limits_or_missing_evidence": "Counts are URL entries, not unique indexed pages, successful crawls, or visits; no full sitemap crawl was performed."
+      },
+      {
+        "id": "S21",
+        "article": "stack",
+        "claim": "66 organic keywords (+28), estimated traffic 550 (+221), and DR73 are live or one consistent measurement.",
+        "status": "attributed_historical_snapshots; do_not_merge",
+        "finding": "The body explicitly calls 66/550 a particular historical update. Cached screenshots show separate snapshots: DR73, 2.8K referring domains, 61 keywords, 285 estimated traffic; and DR72, 2.9K domains, 63 keywords, 315 estimated traffic. These are different observations, not amounts to add or contradictions to resolve by choosing the largest.",
+        "evidence_sources": [
+          "stack",
+          "ahrefs_traffic"
+        ],
+        "limits_or_missing_evidence": "Dates/filters for every screenshot are not fully visible. Present each with its own provenance; no current independent Ahrefs verification."
+      },
+      {
+        "id": "S22",
+        "article": "stack",
+        "claim": "GSC and Ahrefs images substantiate search activity and AI visibility.",
+        "status": "attributed_screenshot_evidence; bounded_scope",
+        "finding": "GSC image shows a three-month Web report with 5.1K clicks, 528K impressions, 1% CTR, position 32, and a July–October 2026 graph. Ahrefs image shows 34 sampled AI responses (including 0 ChatGPT), DR73, and traffic estimates. These support the report being made, not independently authenticated source data or all-provider visibility.",
+        "evidence_sources": [
+          "stack"
+        ],
+        "limits_or_missing_evidence": "Screenshots are not raw exports. A sampled 0 ChatGPT count does not prove universal absence; none attributes purchases."
+      },
+      {
+        "id": "S23",
+        "article": "stack",
+        "claim": "The stack caused the reported business growth.",
+        "status": "causality_unverified",
+        "finding": "The article describes simultaneous social promotion, product launches, pSEO, tools, profiles, paid offerings, and an automated workflow. It gives no channel-attributed customer ledger or counterfactual separating these activities. The author also explicitly distinguishes DR from revenue.",
+        "evidence_sources": [
+          "stack",
+          "income",
+          "pricing"
+        ],
+        "limits_or_missing_evidence": "Cannot infer ROI, SEO revenue share, or a repeatable income promise from co-occurring metrics."
+      },
+      {
+        "id": "S24",
+        "article": "stack",
+        "claim": "Start with GSC, add Ahrefs if budget fits, automate once manual analysis is repetitive.",
+        "status": "reasonable_conditional_workflow",
+        "finding": "This is sensible prioritization, not a requirement to buy Ahrefs or build custom software. Existing reports/scripts can already meet a small site’s needs. A manual decision loop should be useful before making it recurring.",
+        "evidence_sources": [
+          "stack",
+          "gsc_price",
+          "ahrefs_price"
+        ],
+        "limits_or_missing_evidence": "No comparative time/cost study or universal automation threshold is provided."
+      },
+      {
+        "id": "L01",
+        "article": "live_check",
+        "claim": "A shared category is enough to make a useful generated product comparison.",
+        "status": "counterexample_observed",
+        "finding": "The first linked comparison on the current hub pairs Appthetics (mobile-app UI/UX design) with Creadefy (digital certificates/badges). It shows maker-submitted facts, prices, and upvotes, but the products address different jobs. This is a concrete reason to validate substitute/use-case relevance before scaling pair combinations.",
+        "evidence_sources": [
+          "compare"
+        ],
+        "limits_or_missing_evidence": "One bounded sample demonstrates the category rule is insufficient; it does not establish a sitewide quality failure, penalty, or lack of demand for every comparison."
+      },
+      {
+        "id": "L02",
+        "article": "live_check",
+        "claim": "ScrollLaunch’s DR4 glossary timing is current.",
+        "status": "currently_stale_public_fact",
+        "finding": "The live DR glossary says DR4 went live in the UI on December 1, 2026. Ahrefs’ December 1 update instead delays the release and says the dashboard/API continue showing DR3. This current sample shows why generated factual pages need source-based refreshes.",
+        "evidence_sources": [
+          "glossary",
+          "dr4"
+        ],
+        "limits_or_missing_evidence": "This is a later public-page error, not evidence that the October article falsely described a November/December rollout."
+      }
+    ],
+    "page_families": [
+      {
+        "family": "Templates",
+        "legitimate_task": "A usable downloadable or interactive asset completing the named task.",
+        "verification": "Test that the asset actually works, includes substantive variations where needed, and is available as promised.",
+        "evidence_limit": "Potentially useful; no proof all examples were built on ScrollLaunch."
+      },
+      {
+        "family": "Curation",
+        "legitimate_task": "A decision-ready selection with criteria, scope, evidence, and updates.",
+        "verification": "“Best” needs a defensible basis; a vendor/submission list is not independent testing. Affiliate links are compatible with useful reviews when handled appropriately.",
+        "evidence_limit": "Public directory observed; no validation of blanket commercial-intent or conversion claims."
+      },
+      {
+        "family": "Conversions",
+        "legitimate_task": "An accurate converter or direct answer for a real conversion need.",
+        "verification": "Check units, inputs, edge cases, current rates/data where applicable, and successful output. Avoid thousands of input-value pages with no distinct need.",
+        "evidence_limit": "73 tool routes observed; no claim all tools or conversions were functionally tested."
+      },
+      {
+        "family": "Comparisons",
+        "legitimate_task": "A comparison between real alternatives for a shared decision.",
+        "verification": "Verify prices/features and explain tradeoffs for a common task; shared broad category alone is insufficient.",
+        "evidence_limit": "A live UI-design-versus-certificates sample exposes this limit."
+      },
+      {
+        "family": "Examples",
+        "legitimate_task": "Real examples with enough context to learn from or inspect.",
+        "verification": "Keep screenshots/links current and explain why examples matter; a copied gallery alone adds little.",
+        "evidence_limit": "Idea is plausible; no family-wide implementation evidence in the articles."
+      },
+      {
+        "family": "Locations",
+        "legitimate_task": "Accurate local listings, genuine service coverage, or relevant local facts.",
+        "verification": "Do not substitute city names into nearly identical funnels. A maker-country directory is a different task from a local-service page.",
+        "evidence_limit": "Country archive observed; does not validate dentist/coworking examples or local ranking claims."
+      },
+      {
+        "family": "Personas",
+        "legitimate_task": "Real product or catalog relevance for a particular audience.",
+        "verification": "Change evidence, capabilities, examples, or selection criteria as the audience requires, rather than only changing a role label.",
+        "evidence_limit": "Startup audience archive observed; no conversion uplift established."
+      },
+      {
+        "family": "Integrations",
+        "legitimate_task": "A real, currently functioning connection between products.",
+        "verification": "Verify the supported integration, authorization/setup, limits, and output. A general “product for sales teams” page is not proof of an integration.",
+        "evidence_limit": "No integration execution evidence supplied."
+      },
+      {
+        "family": "Glossary",
+        "legitimate_task": "Accurate definitions plus examples and relevant distinctions.",
+        "verification": "Source contested or changing facts and maintain them; definitions alone do not confer authority.",
+        "evidence_limit": "Glossary observed, including one demonstrably stale DR4 rollout fact."
+      },
+      {
+        "family": "Translations",
+        "legitimate_task": "Useful localized answers for an actual language/market audience.",
+        "verification": "Review language, currency, examples, product availability, and alternate-page signals. Hreflang helps associate versions; it does not itself create demand.",
+        "evidence_limit": "No market-specific demand or lower-competition evidence supplied."
+      },
+      {
+        "family": "Directory",
+        "legitimate_task": "A maintained collection with accurate entries and useful browsing/filtering.",
+        "verification": "Verify completeness claims, inclusion criteria, freshness, and what a visitor can do next. Listing count is not proof of link-worthiness.",
+        "evidence_limit": "Public directory implementation observed; backlink-magnet claim unmeasured."
+      },
+      {
+        "family": "Profiles",
+        "legitimate_task": "An accurate entity record answering a genuine lookup task.",
+        "verification": "Ground identity, attributes, product links, and updates; avoid invented expertise or data.",
+        "evidence_limit": "Product and maker profiles observed; authority and conversion gains unmeasured."
+      }
+    ],
+    "cached_images": [
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-01.png",
+        "visually_inspected": true,
+        "finding": "Author tweet: September income $7,415.33; ScrollLaunch $5,271 (+campaign), sponsorship $1,704, X $229.33, affiliate $96, Superfast $79, MakeItLast $36."
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-02.png",
+        "visually_inspected": true,
+        "finding": "Ahrefs overview: DR73; 2.8K referring domains; 61 organic keywords; 285 estimated organic traffic; 34 sampled AI responses, including 0 ChatGPT."
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-03.png",
+        "visually_inspected": true,
+        "finding": "GSC three-month Web report: 5.1K clicks, 528K impressions, 1% CTR, average position 32; graph July–October 2026."
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-04.png",
+        "visually_inspected": true,
+        "finding": "Different Ahrefs dashboard: DR72; 2.9K referring domains; 63 organic keywords; 315 estimated organic traffic; 86.8K total visitors from its separate analytics integration; Basic badge."
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-05.png",
+        "visually_inspected": true,
+        "finding": "Topin product detail: 33 upvotes, three reviews; public listing example, no revenue attribution."
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-06.png",
+        "visually_inspected": true,
+        "finding": "Track My Subscriptions Markdown page with product facts and $4/mo starting price; representation evidence, no measured citation gain."
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-07.png",
+        "visually_inspected": true,
+        "finding": "Programmatic archive inventory: 1.1K best combinations, 841 comparison pairs, 73 tools and several other archive families; inventory, not verified indexing."
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-08.png",
+        "visually_inspected": true,
+        "finding": "Maker profile: six live products and 162 upvotes in historical image; no customer revenue data."
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-09.png",
+        "visually_inspected": true,
+        "finding": "Tools hub advertises 73 tools and no signup; no proof each tool works."
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/140-10.png",
+        "visually_inspected": true,
+        "finding": "Historical XML sitemap index with page/product/tool/archive child maps; no indexing-status evidence."
+      },
+      {
+        "path": "work/seo-library-audit-2026-12-05/batch-105-156/141-01.png",
+        "visually_inspected": true,
+        "finding": "Decorative pSEO playbook title image; no empirical result."
+      }
+    ],
+    "public_checks": [
+      {
+        "url": "https://www.scrolllaunch.com/robots.txt",
+        "checked_utc": "2026-12-05T19:11:48.486109+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/robots.txt",
+        "headers": {
+          "Accept-Ranges": "bytes",
+          "Access-Control-Allow-Origin": "*",
+          "Age": "276098",
+          "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+          "Content-Disposition": "inline; filename=\"robots.txt\"",
+          "Content-Length": "824",
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Sat, 05 Dec 2026 19:11:48 GMT",
+          "Etag": "\"eb1f85332ed7dd3bae12b43567354041\"",
+          "Last-Modified": "Wed, 02 Dec 2026 14:30:09 GMT",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Matched-Path": "/robots.txt",
+          "X-Vercel-Cache": "HIT",
+          "X-Vercel-Id": "bom1::lg9j2-1796497908707-2569cdd4a49a",
+          "X-Xss-Protection": "0",
+          "Connection": "close"
+        },
+        "sha256": "d927e16c29f79ce966c071ae86840a976790aac9f8ff0a2614db204992e54e8e",
+        "bytes": 824,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-00.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-00-visible.txt"
+      },
+      {
+        "url": "https://www.scrolllaunch.com/sitemap.xml",
+        "checked_utc": "2026-12-05T19:11:48.486641+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/sitemap.xml",
+        "headers": {
+          "Accept-Ranges": "bytes",
+          "Access-Control-Allow-Origin": "*",
+          "Age": "53638",
+          "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+          "Content-Disposition": "inline; filename=\"sitemap.xml\"",
+          "Content-Length": "2179",
+          "Content-Type": "application/xml",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Sat, 05 Dec 2026 19:11:48 GMT",
+          "Etag": "\"e44798693e0d531729c9ac54e3a404cc\"",
+          "Last-Modified": "Sat, 05 Dec 2026 04:17:49 GMT",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Matched-Path": "/sitemap.xml",
+          "X-Vercel-Cache": "HIT",
+          "X-Vercel-Id": "bom1::nm2qv-1796497908707-6793f58512cd",
+          "X-Xss-Protection": "0",
+          "Connection": "close"
+        },
+        "sha256": "ce99cc75dcaf4e60118ead34f28d95ab2a0932fbd6b790bb629ab1daffe3ec5f",
+        "bytes": 2179,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-01.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-01-visible.txt"
+      },
+      {
+        "url": "https://www.scrolllaunch.com/sitemap/products.xml",
+        "checked_utc": "2026-12-05T19:11:48.486706+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/sitemap/products.xml",
+        "headers": {
+          "Age": "294",
+          "Cache-Control": "public",
+          "Content-Type": "application/xml; charset=utf-8",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Sat, 05 Dec 2026 19:06:53 GMT",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Matched-Path": "/sitemap/[section]",
+          "X-Vercel-Cache": "HIT",
+          "X-Vercel-Id": "bom1::iad1::lfnns-1796497908711-f2a3b36de6c0",
+          "X-Xss-Protection": "0",
+          "Connection": "close",
+          "Transfer-Encoding": "chunked"
+        },
+        "sha256": "e5cf146601447173c7c3bf172c0ea05a3a7ca82fc3127c0312005a2d1305dc60",
+        "bytes": 1660778,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-02.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-02-visible.txt"
+      },
+      {
+        "url": "https://www.scrolllaunch.com/sitemap/tools.xml",
+        "checked_utc": "2026-12-05T19:11:48.486756+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/sitemap/tools.xml",
+        "headers": {
+          "Age": "294",
+          "Cache-Control": "public",
+          "Content-Type": "application/xml; charset=utf-8",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Sat, 05 Dec 2026 19:06:54 GMT",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Matched-Path": "/sitemap/[section]",
+          "X-Vercel-Cache": "HIT",
+          "X-Vercel-Id": "bom1::iad1::bwkpd-1796497908710-91a168912a51",
+          "X-Xss-Protection": "0",
+          "Connection": "close",
+          "Transfer-Encoding": "chunked"
+        },
+        "sha256": "482710bc0c6f383c13507c88c9e45481a6dedc432fd6deba15e9ef965e76a6c2",
+        "bytes": 11328,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-03.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-03-visible.txt"
+      },
+      {
+        "url": "https://www.scrolllaunch.com/products/topin",
+        "checked_utc": "2026-12-05T19:11:48.717731+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/products/topin",
+        "headers": {
+          "Age": "94270",
+          "Cache-Control": "public, max-age=0, must-revalidate",
+          "Content-Length": "437818",
+          "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; script-src-elem 'self' 'unsafe-inline' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://res.cloudinary.com https://i.ytimg.com https://www.google.com https://*.googleusercontent.com https://*.gravatar.com https://avatars.githubusercontent.com https://api.producthunt.com https://dofollow.tools https://wired.business https://twelve.tools https://submitaitools.org https://findly.tools https://startupfa.st https://www.startupfa.st https://startupfa.me https://www.startupfa.me https://ufind.best https://serp.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://outrank.so https://*.outrank.so https://cdnimg.co https://images.unsplash.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; font-src 'self' data:; connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://datafa.st https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; media-src 'self' https://res.cloudinary.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com https://vercel.live; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self' https://rankinpublic.xyz; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
+          "Content-Type": "text/html; charset=utf-8",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Thu, 03 Dec 2026 16:44:27 GMT",
+          "Etag": "\"pytey80ujm9dpv\"",
+          "Link": "</openapi.json>; rel=\"service-desc\"; type=\"application/openapi+json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/api-catalog>; rel=\"service-desc\"; type=\"application/linkset+json\", </cli>; rel=\"service-doc\"; type=\"text/html\", </pricing>; rel=\"service-doc\"; type=\"text/html\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </llms-full.txt>; rel=\"describedby\"; type=\"text/markdown\", </ai.txt>; rel=\"describedby\"; type=\"text/plain\", </api/md/_catalog>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown content catalog\", </.well-known/agent-skills/index.json>; rel=\"https://agentskills.io/discovery\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"https://modelcontextprotocol.io/server-card\"; type=\"application/json\", </.well-known/mcp.json>; rel=\"https://modelcontextprotocol.io/mcp.json\"; type=\"application/json\", </.well-known/mcp>; rel=\"https://modelcontextprotocol.io/manifest\"; type=\"application/json\", </.well-known/oauth-protected-resource>; rel=\"https://datatracker.ietf.org/doc/html/rfc9728\"; type=\"application/json\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </launches/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"This week's launches\", </products/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"Recent products\", </blog/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\", </blog/atom.xml>; rel=\"alternate\"; type=\"application/atom+xml\", </blog/feed.json>; rel=\"alternate\"; type=\"application/feed+json\"",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Matched-Path": "/products/[slug]",
+          "X-Nextjs-Prerender": "1",
+          "X-Nextjs-Stale-Time": "300",
+          "X-Request-Id": "045ce6df-39b0-4553-ba52-5f61019824b7",
+          "X-Vercel-Cache": "STALE",
+          "X-Vercel-Id": "bom1::iad1::6vm2b-1796497908753-b148944f4dc6",
+          "X-Xss-Protection": "0",
+          "Connection": "close"
+        },
+        "sha256": "b48c71144b044f0c9e407e7c41aee51902bde1e2e39a497594a31c0662418cd0",
+        "bytes": 437818,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-04.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-04-visible.txt"
+      },
+      {
+        "url": "https://www.scrolllaunch.com/products/track-my-subscriptions.md",
+        "checked_utc": "2026-12-05T19:11:48.719910+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/products/track-my-subscriptions.md",
+        "headers": {
+          "Access-Control-Allow-Headers": "Accept, Content-Type, If-Modified-Since",
+          "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Expose-Headers": "X-Markdown-Tokens, X-AEO-Version, Last-Modified, Link, Content-Location",
+          "Age": "0",
+          "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
+          "Cdn-Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
+          "Content-Location": "https://www.scrolllaunch.com/products/track-my-subscriptions",
+          "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; script-src-elem 'self' 'unsafe-inline' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://res.cloudinary.com https://i.ytimg.com https://www.google.com https://*.googleusercontent.com https://*.gravatar.com https://avatars.githubusercontent.com https://api.producthunt.com https://dofollow.tools https://wired.business https://twelve.tools https://submitaitools.org https://findly.tools https://startupfa.st https://www.startupfa.st https://startupfa.me https://www.startupfa.me https://ufind.best https://serp.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://outrank.so https://*.outrank.so https://cdnimg.co https://images.unsplash.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; font-src 'self' data:; connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://datafa.st https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; media-src 'self' https://res.cloudinary.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com https://vercel.live; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self' https://rankinpublic.xyz; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
+          "Content-Type": "text/markdown; charset=utf-8",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Sat, 05 Dec 2026 19:11:50 GMT",
+          "Last-Modified": "Wed, 25 Nov 2026 10:54:08 GMT",
+          "Link": "</openapi.json>; rel=\"service-desc\"; type=\"application/openapi+json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/api-catalog>; rel=\"service-desc\"; type=\"application/linkset+json\", </cli>; rel=\"service-doc\"; type=\"text/html\", </pricing>; rel=\"service-doc\"; type=\"text/html\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </llms-full.txt>; rel=\"describedby\"; type=\"text/markdown\", </ai.txt>; rel=\"describedby\"; type=\"text/plain\", </api/md/_catalog>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown content catalog\", </.well-known/agent-skills/index.json>; rel=\"https://agentskills.io/discovery\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"https://modelcontextprotocol.io/server-card\"; type=\"application/json\", </.well-known/mcp.json>; rel=\"https://modelcontextprotocol.io/mcp.json\"; type=\"application/json\", </.well-known/mcp>; rel=\"https://modelcontextprotocol.io/manifest\"; type=\"application/json\", </.well-known/oauth-protected-resource>; rel=\"https://datatracker.ietf.org/doc/html/rfc9728\"; type=\"application/json\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </launches/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"This week's launches\", </products/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"Recent products\", </blog/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\", </blog/atom.xml>; rel=\"alternate\"; type=\"application/atom+xml\", </blog/feed.json>; rel=\"alternate\"; type=\"application/feed+json\"",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "Vary": "Accept, Origin",
+          "X-Aeo-Version": "1.0",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Markdown-Tokens": "1448",
+          "X-Matched-Path": "/api/md/[[...path]]",
+          "X-Robots-Tag": "noindex, follow",
+          "X-Vercel-Cache": "MISS",
+          "X-Vercel-Id": "bom1::iad1::wjgfm-1796497908761-052177cad165",
+          "X-Xss-Protection": "0",
+          "Connection": "close",
+          "Transfer-Encoding": "chunked"
+        },
+        "sha256": "377d935a712025c38303d3d0f4e580d386c881810a5b0b43be8ea6abda060e50",
+        "bytes": 5803,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-05.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-05-visible.txt"
+      },
+      {
+        "url": "https://www.scrolllaunch.com/makers/kalashvasaniya",
+        "checked_utc": "2026-12-05T19:11:48.726226+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/makers/kalashvasaniya",
+        "headers": {
+          "Age": "23496",
+          "Cache-Control": "public, max-age=0, must-revalidate",
+          "Content-Length": "364202",
+          "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; script-src-elem 'self' 'unsafe-inline' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://res.cloudinary.com https://i.ytimg.com https://www.google.com https://*.googleusercontent.com https://*.gravatar.com https://avatars.githubusercontent.com https://api.producthunt.com https://dofollow.tools https://wired.business https://twelve.tools https://submitaitools.org https://findly.tools https://startupfa.st https://www.startupfa.st https://startupfa.me https://www.startupfa.me https://ufind.best https://serp.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://outrank.so https://*.outrank.so https://cdnimg.co https://images.unsplash.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; font-src 'self' data:; connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://datafa.st https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; media-src 'self' https://res.cloudinary.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com https://vercel.live; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self' https://rankinpublic.xyz; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
+          "Content-Type": "text/html; charset=utf-8",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Wed, 02 Dec 2026 10:42:50 GMT",
+          "Etag": "\"yja49u752g7sym\"",
+          "Link": "</openapi.json>; rel=\"service-desc\"; type=\"application/openapi+json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/api-catalog>; rel=\"service-desc\"; type=\"application/linkset+json\", </cli>; rel=\"service-doc\"; type=\"text/html\", </pricing>; rel=\"service-doc\"; type=\"text/html\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </llms-full.txt>; rel=\"describedby\"; type=\"text/markdown\", </ai.txt>; rel=\"describedby\"; type=\"text/plain\", </api/md/_catalog>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown content catalog\", </.well-known/agent-skills/index.json>; rel=\"https://agentskills.io/discovery\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"https://modelcontextprotocol.io/server-card\"; type=\"application/json\", </.well-known/mcp.json>; rel=\"https://modelcontextprotocol.io/mcp.json\"; type=\"application/json\", </.well-known/mcp>; rel=\"https://modelcontextprotocol.io/manifest\"; type=\"application/json\", </.well-known/oauth-protected-resource>; rel=\"https://datatracker.ietf.org/doc/html/rfc9728\"; type=\"application/json\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </launches/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"This week's launches\", </products/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"Recent products\", </blog/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\", </blog/atom.xml>; rel=\"alternate\"; type=\"application/atom+xml\", </blog/feed.json>; rel=\"alternate\"; type=\"application/feed+json\"",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Matched-Path": "/makers/[slug]",
+          "X-Nextjs-Prerender": "1",
+          "X-Nextjs-Stale-Time": "300",
+          "X-Request-Id": "4aaa1426-8398-4d6d-b322-07557cf23d5a",
+          "X-Vercel-Cache": "HIT",
+          "X-Vercel-Id": "bom1::iad1::hg7z7-1796497908754-d13408c7506b",
+          "X-Xss-Protection": "0",
+          "Connection": "close"
+        },
+        "sha256": "c4c01d626a81cf3af23ad932c8b9509ee4f5ca2c26175d1952abc08bbff10523",
+        "bytes": 364202,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-06.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-06-visible.txt"
+      },
+      {
+        "url": "https://www.scrolllaunch.com/compare",
+        "checked_utc": "2026-12-05T19:11:48.884039+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/compare",
+        "headers": {
+          "Age": "30321",
+          "Cache-Control": "public, max-age=0, must-revalidate",
+          "Content-Length": "1507183",
+          "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; script-src-elem 'self' 'unsafe-inline' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://res.cloudinary.com https://i.ytimg.com https://www.google.com https://*.googleusercontent.com https://*.gravatar.com https://avatars.githubusercontent.com https://api.producthunt.com https://dofollow.tools https://wired.business https://twelve.tools https://submitaitools.org https://findly.tools https://startupfa.st https://www.startupfa.st https://startupfa.me https://www.startupfa.me https://ufind.best https://serp.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://outrank.so https://*.outrank.so https://cdnimg.co https://images.unsplash.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; font-src 'self' data:; connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://datafa.st https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; media-src 'self' https://res.cloudinary.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com https://vercel.live; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self' https://rankinpublic.xyz; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
+          "Content-Type": "text/html; charset=utf-8",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Sat, 05 Dec 2026 10:46:26 GMT",
+          "Etag": "\"160o8nknh5pwav5\"",
+          "Link": "</openapi.json>; rel=\"service-desc\"; type=\"application/openapi+json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/api-catalog>; rel=\"service-desc\"; type=\"application/linkset+json\", </cli>; rel=\"service-doc\"; type=\"text/html\", </pricing>; rel=\"service-doc\"; type=\"text/html\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </llms-full.txt>; rel=\"describedby\"; type=\"text/markdown\", </ai.txt>; rel=\"describedby\"; type=\"text/plain\", </api/md/_catalog>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown content catalog\", </.well-known/agent-skills/index.json>; rel=\"https://agentskills.io/discovery\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"https://modelcontextprotocol.io/server-card\"; type=\"application/json\", </.well-known/mcp.json>; rel=\"https://modelcontextprotocol.io/mcp.json\"; type=\"application/json\", </.well-known/mcp>; rel=\"https://modelcontextprotocol.io/manifest\"; type=\"application/json\", </.well-known/oauth-protected-resource>; rel=\"https://datatracker.ietf.org/doc/html/rfc9728\"; type=\"application/json\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </launches/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"This week's launches\", </products/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"Recent products\", </blog/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\", </blog/atom.xml>; rel=\"alternate\"; type=\"application/atom+xml\", </blog/feed.json>; rel=\"alternate\"; type=\"application/feed+json\"",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Matched-Path": "/compare",
+          "X-Nextjs-Prerender": "1",
+          "X-Nextjs-Stale-Time": "300",
+          "X-Request-Id": "259d2fd3-db1b-46d9-a913-b9385b3101f9",
+          "X-Vercel-Cache": "HIT",
+          "X-Vercel-Id": "bom1::iad1::k5nvb-1796497908919-3088a0b777ba",
+          "X-Xss-Protection": "0",
+          "Connection": "close"
+        },
+        "sha256": "ba1b28dfb3884714091025e2f391c9b85a03c755476ba4fe2a2366dd2bf36978",
+        "bytes": 1507183,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-07.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-07-visible.txt"
+      },
+      {
+        "url": "https://www.scrolllaunch.com/for",
+        "checked_utc": "2026-12-05T19:11:49.132824+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/for",
+        "headers": {
+          "Age": "90334",
+          "Cache-Control": "public, max-age=0, must-revalidate",
+          "Content-Length": "230564",
+          "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; script-src-elem 'self' 'unsafe-inline' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://res.cloudinary.com https://i.ytimg.com https://www.google.com https://*.googleusercontent.com https://*.gravatar.com https://avatars.githubusercontent.com https://api.producthunt.com https://dofollow.tools https://wired.business https://twelve.tools https://submitaitools.org https://findly.tools https://startupfa.st https://www.startupfa.st https://startupfa.me https://www.startupfa.me https://ufind.best https://serp.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://outrank.so https://*.outrank.so https://cdnimg.co https://images.unsplash.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; font-src 'self' data:; connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://datafa.st https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; media-src 'self' https://res.cloudinary.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com https://vercel.live; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self' https://rankinpublic.xyz; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
+          "Content-Type": "text/html; charset=utf-8",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Wed, 02 Dec 2026 17:50:54 GMT",
+          "Etag": "\"66qziyoo4h4xuy\"",
+          "Link": "</openapi.json>; rel=\"service-desc\"; type=\"application/openapi+json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/api-catalog>; rel=\"service-desc\"; type=\"application/linkset+json\", </cli>; rel=\"service-doc\"; type=\"text/html\", </pricing>; rel=\"service-doc\"; type=\"text/html\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </llms-full.txt>; rel=\"describedby\"; type=\"text/markdown\", </ai.txt>; rel=\"describedby\"; type=\"text/plain\", </api/md/_catalog>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown content catalog\", </.well-known/agent-skills/index.json>; rel=\"https://agentskills.io/discovery\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"https://modelcontextprotocol.io/server-card\"; type=\"application/json\", </.well-known/mcp.json>; rel=\"https://modelcontextprotocol.io/mcp.json\"; type=\"application/json\", </.well-known/mcp>; rel=\"https://modelcontextprotocol.io/manifest\"; type=\"application/json\", </.well-known/oauth-protected-resource>; rel=\"https://datatracker.ietf.org/doc/html/rfc9728\"; type=\"application/json\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </launches/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"This week's launches\", </products/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"Recent products\", </blog/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\", </blog/atom.xml>; rel=\"alternate\"; type=\"application/atom+xml\", </blog/feed.json>; rel=\"alternate\"; type=\"application/feed+json\"",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Matched-Path": "/for",
+          "X-Nextjs-Prerender": "1",
+          "X-Nextjs-Stale-Time": "300",
+          "X-Request-Id": "33612f7c-8152-428a-aa6d-e45e31db2de0",
+          "X-Vercel-Cache": "STALE",
+          "X-Vercel-Id": "bom1::iad1::62mvn-1796497909165-8f2beefca666",
+          "X-Xss-Protection": "0",
+          "Connection": "close"
+        },
+        "sha256": "739f6be4b7f009bd30b630b5ac664f0c56bfc7dac00c82756d8a5b99a7c1ef30",
+        "bytes": 230564,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-08.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-08-visible.txt"
+      },
+      {
+        "url": "https://www.scrolllaunch.com/glossary",
+        "checked_utc": "2026-12-05T19:11:49.155467+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/glossary",
+        "headers": {
+          "Age": "60363",
+          "Cache-Control": "public, max-age=0, must-revalidate",
+          "Content-Length": "300409",
+          "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; script-src-elem 'self' 'unsafe-inline' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://res.cloudinary.com https://i.ytimg.com https://www.google.com https://*.googleusercontent.com https://*.gravatar.com https://avatars.githubusercontent.com https://api.producthunt.com https://dofollow.tools https://wired.business https://twelve.tools https://submitaitools.org https://findly.tools https://startupfa.st https://www.startupfa.st https://startupfa.me https://www.startupfa.me https://ufind.best https://serp.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://outrank.so https://*.outrank.so https://cdnimg.co https://images.unsplash.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; font-src 'self' data:; connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://datafa.st https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; media-src 'self' https://res.cloudinary.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com https://vercel.live; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self' https://rankinpublic.xyz; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
+          "Content-Type": "text/html; charset=utf-8",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Sat, 05 Dec 2026 02:25:45 GMT",
+          "Etag": "\"7yg9n41mqs6fr3\"",
+          "Link": "</openapi.json>; rel=\"service-desc\"; type=\"application/openapi+json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/api-catalog>; rel=\"service-desc\"; type=\"application/linkset+json\", </cli>; rel=\"service-doc\"; type=\"text/html\", </pricing>; rel=\"service-doc\"; type=\"text/html\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </llms-full.txt>; rel=\"describedby\"; type=\"text/markdown\", </ai.txt>; rel=\"describedby\"; type=\"text/plain\", </api/md/_catalog>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown content catalog\", </.well-known/agent-skills/index.json>; rel=\"https://agentskills.io/discovery\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"https://modelcontextprotocol.io/server-card\"; type=\"application/json\", </.well-known/mcp.json>; rel=\"https://modelcontextprotocol.io/mcp.json\"; type=\"application/json\", </.well-known/mcp>; rel=\"https://modelcontextprotocol.io/manifest\"; type=\"application/json\", </.well-known/oauth-protected-resource>; rel=\"https://datatracker.ietf.org/doc/html/rfc9728\"; type=\"application/json\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </launches/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"This week's launches\", </products/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"Recent products\", </blog/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\", </blog/atom.xml>; rel=\"alternate\"; type=\"application/atom+xml\", </blog/feed.json>; rel=\"alternate\"; type=\"application/feed+json\"",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Matched-Path": "/glossary",
+          "X-Nextjs-Prerender": "1",
+          "X-Nextjs-Stale-Time": "300",
+          "X-Request-Id": "25077b12-394a-47dd-b6f8-7798895d2e34",
+          "X-Vercel-Cache": "HIT",
+          "X-Vercel-Id": "bom1::iad1::hs464-1796497909184-b572c0f99104",
+          "X-Xss-Protection": "0",
+          "Connection": "close"
+        },
+        "sha256": "9084e32af6d7c232757bad2c1a1b4cec5188274618d4ddd2864bf439d7fade90",
+        "bytes": 300409,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-09.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-09-visible.txt"
+      },
+      {
+        "url": "https://www.scrolllaunch.com/country",
+        "checked_utc": "2026-12-05T19:11:49.393682+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/country",
+        "headers": {
+          "Age": "30765",
+          "Cache-Control": "public, max-age=0, must-revalidate",
+          "Content-Length": "313650",
+          "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; script-src-elem 'self' 'unsafe-inline' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://res.cloudinary.com https://i.ytimg.com https://www.google.com https://*.googleusercontent.com https://*.gravatar.com https://avatars.githubusercontent.com https://api.producthunt.com https://dofollow.tools https://wired.business https://twelve.tools https://submitaitools.org https://findly.tools https://startupfa.st https://www.startupfa.st https://startupfa.me https://www.startupfa.me https://ufind.best https://serp.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://outrank.so https://*.outrank.so https://cdnimg.co https://images.unsplash.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; font-src 'self' data:; connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://datafa.st https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; media-src 'self' https://res.cloudinary.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com https://vercel.live; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self' https://rankinpublic.xyz; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
+          "Content-Type": "text/html; charset=utf-8",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Sat, 05 Dec 2026 10:39:02 GMT",
+          "Etag": "\"16kw4keigel6pmw\"",
+          "Link": "</openapi.json>; rel=\"service-desc\"; type=\"application/openapi+json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/api-catalog>; rel=\"service-desc\"; type=\"application/linkset+json\", </cli>; rel=\"service-doc\"; type=\"text/html\", </pricing>; rel=\"service-doc\"; type=\"text/html\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </llms-full.txt>; rel=\"describedby\"; type=\"text/markdown\", </ai.txt>; rel=\"describedby\"; type=\"text/plain\", </api/md/_catalog>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown content catalog\", </.well-known/agent-skills/index.json>; rel=\"https://agentskills.io/discovery\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"https://modelcontextprotocol.io/server-card\"; type=\"application/json\", </.well-known/mcp.json>; rel=\"https://modelcontextprotocol.io/mcp.json\"; type=\"application/json\", </.well-known/mcp>; rel=\"https://modelcontextprotocol.io/manifest\"; type=\"application/json\", </.well-known/oauth-protected-resource>; rel=\"https://datatracker.ietf.org/doc/html/rfc9728\"; type=\"application/json\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </launches/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"This week's launches\", </products/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"Recent products\", </blog/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\", </blog/atom.xml>; rel=\"alternate\"; type=\"application/atom+xml\", </blog/feed.json>; rel=\"alternate\"; type=\"application/feed+json\"",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Matched-Path": "/country",
+          "X-Nextjs-Prerender": "1",
+          "X-Nextjs-Stale-Time": "300",
+          "X-Request-Id": "746c26e5-303b-4bbc-a0e6-c728842aeb61",
+          "X-Vercel-Cache": "HIT",
+          "X-Vercel-Id": "bom1::iad1::nm2qv-1796497909423-979ca480baa4",
+          "X-Xss-Protection": "0",
+          "Connection": "close"
+        },
+        "sha256": "e43dacec8618ada35ea625aa8253d2e13323efde9fff17de1b0220f1b922a71e",
+        "bytes": 313650,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-10.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-10-visible.txt"
+      },
+      {
+        "url": "https://www.scrolllaunch.com/tools",
+        "checked_utc": "2026-12-05T19:11:49.535086+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/tools",
+        "headers": {
+          "Age": "30325",
+          "Cache-Control": "public, max-age=0, must-revalidate",
+          "Content-Length": "725413",
+          "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; script-src-elem 'self' 'unsafe-inline' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://res.cloudinary.com https://i.ytimg.com https://www.google.com https://*.googleusercontent.com https://*.gravatar.com https://avatars.githubusercontent.com https://api.producthunt.com https://dofollow.tools https://wired.business https://twelve.tools https://submitaitools.org https://findly.tools https://startupfa.st https://www.startupfa.st https://startupfa.me https://www.startupfa.me https://ufind.best https://serp.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://outrank.so https://*.outrank.so https://cdnimg.co https://images.unsplash.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; font-src 'self' data:; connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://datafa.st https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; media-src 'self' https://res.cloudinary.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com https://vercel.live; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self' https://rankinpublic.xyz; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
+          "Content-Type": "text/html; charset=utf-8",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Sat, 05 Dec 2026 10:46:23 GMT",
+          "Etag": "\"prss1n0ku1fjn7\"",
+          "Link": "</openapi.json>; rel=\"service-desc\"; type=\"application/openapi+json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/api-catalog>; rel=\"service-desc\"; type=\"application/linkset+json\", </cli>; rel=\"service-doc\"; type=\"text/html\", </pricing>; rel=\"service-doc\"; type=\"text/html\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </llms-full.txt>; rel=\"describedby\"; type=\"text/markdown\", </ai.txt>; rel=\"describedby\"; type=\"text/plain\", </api/md/_catalog>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown content catalog\", </.well-known/agent-skills/index.json>; rel=\"https://agentskills.io/discovery\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"https://modelcontextprotocol.io/server-card\"; type=\"application/json\", </.well-known/mcp.json>; rel=\"https://modelcontextprotocol.io/mcp.json\"; type=\"application/json\", </.well-known/mcp>; rel=\"https://modelcontextprotocol.io/manifest\"; type=\"application/json\", </.well-known/oauth-protected-resource>; rel=\"https://datatracker.ietf.org/doc/html/rfc9728\"; type=\"application/json\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </launches/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"This week's launches\", </products/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"Recent products\", </blog/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\", </blog/atom.xml>; rel=\"alternate\"; type=\"application/atom+xml\", </blog/feed.json>; rel=\"alternate\"; type=\"application/feed+json\"",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Matched-Path": "/tools",
+          "X-Nextjs-Prerender": "1",
+          "X-Nextjs-Stale-Time": "300",
+          "X-Request-Id": "eb79f8a3-7755-48b8-9d70-3168b238aaf8",
+          "X-Vercel-Cache": "HIT",
+          "X-Vercel-Id": "bom1::iad1::9h7zb-1796497909566-35b8d306d650",
+          "X-Xss-Protection": "0",
+          "Connection": "close"
+        },
+        "sha256": "a633964ac80b790bafd8055003c5ebdc0f946c5c78cbd418e9ecece867c03115",
+        "bytes": 725413,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-11.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-11-visible.txt"
+      },
+      {
+        "url": "https://www.scrolllaunch.com/directories",
+        "checked_utc": "2026-12-05T19:11:49.638186+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/directories",
+        "headers": {
+          "Age": "22532",
+          "Cache-Control": "public, max-age=0, must-revalidate",
+          "Content-Length": "640751",
+          "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; script-src-elem 'self' 'unsafe-inline' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://res.cloudinary.com https://i.ytimg.com https://www.google.com https://*.googleusercontent.com https://*.gravatar.com https://avatars.githubusercontent.com https://api.producthunt.com https://dofollow.tools https://wired.business https://twelve.tools https://submitaitools.org https://findly.tools https://startupfa.st https://www.startupfa.st https://startupfa.me https://www.startupfa.me https://ufind.best https://serp.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://outrank.so https://*.outrank.so https://cdnimg.co https://images.unsplash.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; font-src 'self' data:; connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://datafa.st https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; media-src 'self' https://res.cloudinary.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com https://vercel.live; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self' https://rankinpublic.xyz; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
+          "Content-Type": "text/html; charset=utf-8",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Thu, 03 Dec 2026 12:55:46 GMT",
+          "Etag": "\"we2htji59rdqag\"",
+          "Link": "</openapi.json>; rel=\"service-desc\"; type=\"application/openapi+json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/api-catalog>; rel=\"service-desc\"; type=\"application/linkset+json\", </cli>; rel=\"service-doc\"; type=\"text/html\", </pricing>; rel=\"service-doc\"; type=\"text/html\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </llms-full.txt>; rel=\"describedby\"; type=\"text/markdown\", </ai.txt>; rel=\"describedby\"; type=\"text/plain\", </api/md/_catalog>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown content catalog\", </.well-known/agent-skills/index.json>; rel=\"https://agentskills.io/discovery\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"https://modelcontextprotocol.io/server-card\"; type=\"application/json\", </.well-known/mcp.json>; rel=\"https://modelcontextprotocol.io/mcp.json\"; type=\"application/json\", </.well-known/mcp>; rel=\"https://modelcontextprotocol.io/manifest\"; type=\"application/json\", </.well-known/oauth-protected-resource>; rel=\"https://datatracker.ietf.org/doc/html/rfc9728\"; type=\"application/json\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </launches/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"This week's launches\", </products/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"Recent products\", </blog/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\", </blog/atom.xml>; rel=\"alternate\"; type=\"application/atom+xml\", </blog/feed.json>; rel=\"alternate\"; type=\"application/feed+json\"",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Matched-Path": "/directories",
+          "X-Nextjs-Prerender": "1",
+          "X-Nextjs-Stale-Time": "300",
+          "X-Request-Id": "68084640-d537-4124-bbfc-cd6663453cff",
+          "X-Vercel-Cache": "HIT",
+          "X-Vercel-Id": "bom1::iad1::44vdx-1796497909671-42044020049e",
+          "X-Xss-Protection": "0",
+          "Connection": "close"
+        },
+        "sha256": "25b8bde6df07445544962d2c00e38cd176e416a57a896a205c8e9c7a8de5b7a5",
+        "bytes": 640751,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-12.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-12-visible.txt"
+      },
+      {
+        "url": "https://www.scrolllaunch.com/pricing",
+        "checked_utc": "2026-12-05T19:11:49.810547+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/pricing",
+        "headers": {
+          "Age": "2946",
+          "Cache-Control": "public, max-age=0, must-revalidate",
+          "Content-Length": "332656",
+          "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; script-src-elem 'self' 'unsafe-inline' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://res.cloudinary.com https://i.ytimg.com https://www.google.com https://*.googleusercontent.com https://*.gravatar.com https://avatars.githubusercontent.com https://api.producthunt.com https://dofollow.tools https://wired.business https://twelve.tools https://submitaitools.org https://findly.tools https://startupfa.st https://www.startupfa.st https://startupfa.me https://www.startupfa.me https://ufind.best https://serp.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://outrank.so https://*.outrank.so https://cdnimg.co https://images.unsplash.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; font-src 'self' data:; connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://datafa.st https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; media-src 'self' https://res.cloudinary.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com https://vercel.live; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self' https://rankinpublic.xyz; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
+          "Content-Type": "text/html; charset=utf-8",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Sat, 05 Dec 2026 18:22:42 GMT",
+          "Etag": "\"9oobrtn02q74lm\"",
+          "Link": "</openapi.json>; rel=\"service-desc\"; type=\"application/openapi+json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/api-catalog>; rel=\"service-desc\"; type=\"application/linkset+json\", </cli>; rel=\"service-doc\"; type=\"text/html\", </pricing>; rel=\"service-doc\"; type=\"text/html\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </llms-full.txt>; rel=\"describedby\"; type=\"text/markdown\", </ai.txt>; rel=\"describedby\"; type=\"text/plain\", </api/md/_catalog>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown content catalog\", </.well-known/agent-skills/index.json>; rel=\"https://agentskills.io/discovery\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"https://modelcontextprotocol.io/server-card\"; type=\"application/json\", </.well-known/mcp.json>; rel=\"https://modelcontextprotocol.io/mcp.json\"; type=\"application/json\", </.well-known/mcp>; rel=\"https://modelcontextprotocol.io/manifest\"; type=\"application/json\", </.well-known/oauth-protected-resource>; rel=\"https://datatracker.ietf.org/doc/html/rfc9728\"; type=\"application/json\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </launches/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"This week's launches\", </products/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"Recent products\", </blog/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\", </blog/atom.xml>; rel=\"alternate\"; type=\"application/atom+xml\", </blog/feed.json>; rel=\"alternate\"; type=\"application/feed+json\"",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Matched-Path": "/pricing",
+          "X-Nextjs-Prerender": "1",
+          "X-Nextjs-Stale-Time": "300",
+          "X-Request-Id": "3ef17563-9a94-4084-8451-1b83e6071921",
+          "X-Vercel-Cache": "HIT",
+          "X-Vercel-Id": "bom1::iad1::qq6pl-1796497909850-ab434d3d0701",
+          "X-Xss-Protection": "0",
+          "Connection": "close"
+        },
+        "sha256": "f987928446bbc96f2a653dd0a8dc172b86279edb6593028c9b86f18b88373635",
+        "bytes": 332656,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-13.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-13-visible.txt"
+      },
+      {
+        "url": "https://www.scrolllaunch.com/llms.txt",
+        "checked_utc": "2026-12-05T19:11:49.860887+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/llms.txt",
+        "headers": {
+          "Access-Control-Allow-Origin": "*",
+          "Age": "275",
+          "Cache-Control": "public",
+          "Content-Length": "27268",
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Sat, 05 Dec 2026 19:07:14 GMT",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Matched-Path": "/llms.txt",
+          "X-Vercel-Cache": "HIT",
+          "X-Vercel-Id": "bom1::iad1::vtsrf-1796497909896-600f16b57e6a",
+          "X-Xss-Protection": "0",
+          "Connection": "close"
+        },
+        "sha256": "4e7ae710b6a80ca13ede95ae70a1c1b2a4e6483008b243887f11e239e74529d2",
+        "bytes": 27268,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-14.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-14-visible.txt"
+      },
+      {
+        "url": "https://www.scrolllaunch.com/compare/appthetics-vs-creadefy",
+        "checked_utc": "2026-12-05T19:13:44.055857+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/compare/appthetics-vs-creadefy",
+        "headers": {
+          "Age": "25533",
+          "Cache-Control": "public, max-age=0, must-revalidate",
+          "Content-Length": "278188",
+          "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; script-src-elem 'self' 'unsafe-inline' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://res.cloudinary.com https://i.ytimg.com https://www.google.com https://*.googleusercontent.com https://*.gravatar.com https://avatars.githubusercontent.com https://api.producthunt.com https://dofollow.tools https://wired.business https://twelve.tools https://submitaitools.org https://findly.tools https://startupfa.st https://www.startupfa.st https://startupfa.me https://www.startupfa.me https://ufind.best https://serp.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://outrank.so https://*.outrank.so https://cdnimg.co https://images.unsplash.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; font-src 'self' data:; connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://datafa.st https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; media-src 'self' https://res.cloudinary.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com https://vercel.live; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self' https://rankinpublic.xyz; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
+          "Content-Type": "text/html; charset=utf-8",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Sat, 05 Dec 2026 12:08:10 GMT",
+          "Etag": "\"fvukwfp4m65ylm\"",
+          "Link": "</openapi.json>; rel=\"service-desc\"; type=\"application/openapi+json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/api-catalog>; rel=\"service-desc\"; type=\"application/linkset+json\", </cli>; rel=\"service-doc\"; type=\"text/html\", </pricing>; rel=\"service-doc\"; type=\"text/html\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </llms-full.txt>; rel=\"describedby\"; type=\"text/markdown\", </ai.txt>; rel=\"describedby\"; type=\"text/plain\", </api/md/_catalog>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown content catalog\", </.well-known/agent-skills/index.json>; rel=\"https://agentskills.io/discovery\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"https://modelcontextprotocol.io/server-card\"; type=\"application/json\", </.well-known/mcp.json>; rel=\"https://modelcontextprotocol.io/mcp.json\"; type=\"application/json\", </.well-known/mcp>; rel=\"https://modelcontextprotocol.io/manifest\"; type=\"application/json\", </.well-known/oauth-protected-resource>; rel=\"https://datatracker.ietf.org/doc/html/rfc9728\"; type=\"application/json\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </launches/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"This week's launches\", </products/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"Recent products\", </blog/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\", </blog/atom.xml>; rel=\"alternate\"; type=\"application/atom+xml\", </blog/feed.json>; rel=\"alternate\"; type=\"application/feed+json\"",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Matched-Path": "/compare/[slug]",
+          "X-Nextjs-Prerender": "1",
+          "X-Nextjs-Stale-Time": "300",
+          "X-Request-Id": "6786b049-d2e0-401a-949a-042390c05053",
+          "X-Vercel-Cache": "HIT",
+          "X-Vercel-Id": "bom1::iad1::hg7z7-1796498024135-5628aad450fb",
+          "X-Xss-Protection": "0",
+          "Connection": "close"
+        },
+        "sha256": "85edb8f10d3b7d2a67b9b8cee380e018f3398fec7988152a92b0c7c4bcc2ddcf",
+        "bytes": 278188,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-15.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-15-visible.txt"
+      },
+      {
+        "url": "https://www.scrolllaunch.com/for/startups",
+        "checked_utc": "2026-12-05T19:13:44.056385+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/for/startups",
+        "headers": {
+          "Age": "25309",
+          "Cache-Control": "public, max-age=0, must-revalidate",
+          "Content-Length": "954225",
+          "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; script-src-elem 'self' 'unsafe-inline' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://res.cloudinary.com https://i.ytimg.com https://www.google.com https://*.googleusercontent.com https://*.gravatar.com https://avatars.githubusercontent.com https://api.producthunt.com https://dofollow.tools https://wired.business https://twelve.tools https://submitaitools.org https://findly.tools https://startupfa.st https://www.startupfa.st https://startupfa.me https://www.startupfa.me https://ufind.best https://serp.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://outrank.so https://*.outrank.so https://cdnimg.co https://images.unsplash.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; font-src 'self' data:; connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://datafa.st https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; media-src 'self' https://res.cloudinary.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com https://vercel.live; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self' https://rankinpublic.xyz; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
+          "Content-Type": "text/html; charset=utf-8",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Sat, 05 Dec 2026 12:11:54 GMT",
+          "Etag": "\"nhx3yw8bdgkg8l\"",
+          "Link": "</openapi.json>; rel=\"service-desc\"; type=\"application/openapi+json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/api-catalog>; rel=\"service-desc\"; type=\"application/linkset+json\", </cli>; rel=\"service-doc\"; type=\"text/html\", </pricing>; rel=\"service-doc\"; type=\"text/html\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </llms-full.txt>; rel=\"describedby\"; type=\"text/markdown\", </ai.txt>; rel=\"describedby\"; type=\"text/plain\", </api/md/_catalog>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown content catalog\", </.well-known/agent-skills/index.json>; rel=\"https://agentskills.io/discovery\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"https://modelcontextprotocol.io/server-card\"; type=\"application/json\", </.well-known/mcp.json>; rel=\"https://modelcontextprotocol.io/mcp.json\"; type=\"application/json\", </.well-known/mcp>; rel=\"https://modelcontextprotocol.io/manifest\"; type=\"application/json\", </.well-known/oauth-protected-resource>; rel=\"https://datatracker.ietf.org/doc/html/rfc9728\"; type=\"application/json\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </launches/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"This week's launches\", </products/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"Recent products\", </blog/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\", </blog/atom.xml>; rel=\"alternate\"; type=\"application/atom+xml\", </blog/feed.json>; rel=\"alternate\"; type=\"application/feed+json\"",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Matched-Path": "/for/[audience]",
+          "X-Nextjs-Prerender": "1",
+          "X-Nextjs-Stale-Time": "300",
+          "X-Request-Id": "d8ad6b80-a3c9-44d3-95cf-64c13db05de5",
+          "X-Vercel-Cache": "HIT",
+          "X-Vercel-Id": "bom1::iad1::2nz9k-1796498024135-8a94afc8735c",
+          "X-Xss-Protection": "0",
+          "Connection": "close"
+        },
+        "sha256": "5f4bb54aca91f2f97fd8245457bbad2d5810c43611c484006a73dc0d1afed84a",
+        "bytes": 954225,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-16.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-16-visible.txt"
+      },
+      {
+        "url": "https://www.scrolllaunch.com/glossary/domain-rating",
+        "checked_utc": "2026-12-05T19:13:44.056476+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/glossary/domain-rating",
+        "headers": {
+          "Age": "44156",
+          "Cache-Control": "public, max-age=0, must-revalidate",
+          "Content-Length": "235087",
+          "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; script-src-elem 'self' 'unsafe-inline' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://res.cloudinary.com https://i.ytimg.com https://www.google.com https://*.googleusercontent.com https://*.gravatar.com https://avatars.githubusercontent.com https://api.producthunt.com https://dofollow.tools https://wired.business https://twelve.tools https://submitaitools.org https://findly.tools https://startupfa.st https://www.startupfa.st https://startupfa.me https://www.startupfa.me https://ufind.best https://serp.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://outrank.so https://*.outrank.so https://cdnimg.co https://images.unsplash.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; font-src 'self' data:; connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://datafa.st https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; media-src 'self' https://res.cloudinary.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com https://vercel.live; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self' https://rankinpublic.xyz; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
+          "Content-Type": "text/html; charset=utf-8",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Sat, 05 Dec 2026 06:57:47 GMT",
+          "Etag": "\"yp97focsb651c5\"",
+          "Link": "</openapi.json>; rel=\"service-desc\"; type=\"application/openapi+json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/api-catalog>; rel=\"service-desc\"; type=\"application/linkset+json\", </cli>; rel=\"service-doc\"; type=\"text/html\", </pricing>; rel=\"service-doc\"; type=\"text/html\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </llms-full.txt>; rel=\"describedby\"; type=\"text/markdown\", </ai.txt>; rel=\"describedby\"; type=\"text/plain\", </api/md/_catalog>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown content catalog\", </.well-known/agent-skills/index.json>; rel=\"https://agentskills.io/discovery\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"https://modelcontextprotocol.io/server-card\"; type=\"application/json\", </.well-known/mcp.json>; rel=\"https://modelcontextprotocol.io/mcp.json\"; type=\"application/json\", </.well-known/mcp>; rel=\"https://modelcontextprotocol.io/manifest\"; type=\"application/json\", </.well-known/oauth-protected-resource>; rel=\"https://datatracker.ietf.org/doc/html/rfc9728\"; type=\"application/json\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </launches/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"This week's launches\", </products/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"Recent products\", </blog/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\", </blog/atom.xml>; rel=\"alternate\"; type=\"application/atom+xml\", </blog/feed.json>; rel=\"alternate\"; type=\"application/feed+json\"",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Matched-Path": "/glossary/[slug]",
+          "X-Nextjs-Prerender": "1",
+          "X-Nextjs-Stale-Time": "300",
+          "X-Request-Id": "90c277ac-4458-41dc-81e6-005ef236ba8c",
+          "X-Vercel-Cache": "HIT",
+          "X-Vercel-Id": "bom1::iad1::mpcm2-1796498024135-2e156a2a87d5",
+          "X-Xss-Protection": "0",
+          "Connection": "close"
+        },
+        "sha256": "07cb4aa0e18a71d9459d2315ed4d86fbfac3b37279dff352ce4ed82a3a8539eb",
+        "bytes": 235087,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-17.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-17-visible.txt"
+      },
+      {
+        "url": "https://www.scrolllaunch.com/tools/word-counter",
+        "checked_utc": "2026-12-05T19:13:44.514458+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/tools/word-counter",
+        "headers": {
+          "Age": "78546",
+          "Cache-Control": "public, max-age=0, must-revalidate",
+          "Content-Length": "257456",
+          "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; script-src-elem 'self' 'unsafe-inline' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://res.cloudinary.com https://i.ytimg.com https://www.google.com https://*.googleusercontent.com https://*.gravatar.com https://avatars.githubusercontent.com https://api.producthunt.com https://dofollow.tools https://wired.business https://twelve.tools https://submitaitools.org https://findly.tools https://startupfa.st https://www.startupfa.st https://startupfa.me https://www.startupfa.me https://ufind.best https://serp.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://outrank.so https://*.outrank.so https://cdnimg.co https://images.unsplash.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; font-src 'self' data:; connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://datafa.st https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; media-src 'self' https://res.cloudinary.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com https://vercel.live; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self' https://rankinpublic.xyz; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
+          "Content-Type": "text/html; charset=utf-8",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Thu, 03 Dec 2026 17:40:48 GMT",
+          "Etag": "\"v44vkt32o85ilw\"",
+          "Link": "</openapi.json>; rel=\"service-desc\"; type=\"application/openapi+json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/api-catalog>; rel=\"service-desc\"; type=\"application/linkset+json\", </cli>; rel=\"service-doc\"; type=\"text/html\", </pricing>; rel=\"service-doc\"; type=\"text/html\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </llms-full.txt>; rel=\"describedby\"; type=\"text/markdown\", </ai.txt>; rel=\"describedby\"; type=\"text/plain\", </api/md/_catalog>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown content catalog\", </.well-known/agent-skills/index.json>; rel=\"https://agentskills.io/discovery\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"https://modelcontextprotocol.io/server-card\"; type=\"application/json\", </.well-known/mcp.json>; rel=\"https://modelcontextprotocol.io/mcp.json\"; type=\"application/json\", </.well-known/mcp>; rel=\"https://modelcontextprotocol.io/manifest\"; type=\"application/json\", </.well-known/oauth-protected-resource>; rel=\"https://datatracker.ietf.org/doc/html/rfc9728\"; type=\"application/json\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </launches/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"This week's launches\", </products/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"Recent products\", </blog/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\", </blog/atom.xml>; rel=\"alternate\"; type=\"application/atom+xml\", </blog/feed.json>; rel=\"alternate\"; type=\"application/feed+json\"",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Matched-Path": "/tools/word-counter",
+          "X-Nextjs-Prerender": "1",
+          "X-Nextjs-Stale-Time": "300",
+          "X-Request-Id": "ebdb3a13-11b3-4e0d-8843-8eb94c4005cc",
+          "X-Vercel-Cache": "HIT",
+          "X-Vercel-Id": "bom1::iad1::vtsrf-1796498024567-c6f690dd753a",
+          "X-Xss-Protection": "0",
+          "Connection": "close"
+        },
+        "sha256": "e7883c0c4bf9ae3ccc17f5b08e9a3eac7603b4c3246613945d950c8f3528a60c",
+        "bytes": 257456,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-18.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-18-visible.txt"
+      },
+      {
+        "url": "https://www.scrolllaunch.com/products/track-my-subscriptions",
+        "checked_utc": "2026-12-05T19:13:44.523433+00:00",
+        "status": 200,
+        "final_url": "https://www.scrolllaunch.com/products/track-my-subscriptions",
+        "headers": {
+          "Age": "66609",
+          "Cache-Control": "public, max-age=0, must-revalidate",
+          "Content-Length": "392034",
+          "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; script-src-elem 'self' 'unsafe-inline' https://vercel.live https://datafa.st https://www.googletagmanager.com https://analytics.ahrefs.com https://cdn.affonso.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://res.cloudinary.com https://i.ytimg.com https://www.google.com https://*.googleusercontent.com https://*.gravatar.com https://avatars.githubusercontent.com https://api.producthunt.com https://dofollow.tools https://wired.business https://twelve.tools https://submitaitools.org https://findly.tools https://startupfa.st https://www.startupfa.st https://startupfa.me https://www.startupfa.me https://ufind.best https://serp.co https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://outrank.so https://*.outrank.so https://cdnimg.co https://images.unsplash.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; font-src 'self' data:; connect-src 'self' https://vercel.live wss://ws-us3.pusher.com https://datafa.st https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.ahrefs.com https://cdn.affonso.io https://api.affonso.io https://affonso.io; media-src 'self' https://res.cloudinary.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.loom.com https://vercel.live; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self' https://rankinpublic.xyz; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
+          "Content-Type": "text/html; charset=utf-8",
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "Date": "Sat, 05 Dec 2026 00:43:35 GMT",
+          "Etag": "\"f6wi11jqyc8eev\"",
+          "Link": "</openapi.json>; rel=\"service-desc\"; type=\"application/openapi+json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/api-catalog>; rel=\"service-desc\"; type=\"application/linkset+json\", </cli>; rel=\"service-doc\"; type=\"text/html\", </pricing>; rel=\"service-doc\"; type=\"text/html\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </llms-full.txt>; rel=\"describedby\"; type=\"text/markdown\", </ai.txt>; rel=\"describedby\"; type=\"text/plain\", </api/md/_catalog>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown content catalog\", </.well-known/agent-skills/index.json>; rel=\"https://agentskills.io/discovery\"; type=\"application/json\", </.well-known/mcp/server-card.json>; rel=\"https://modelcontextprotocol.io/server-card\"; type=\"application/json\", </.well-known/mcp.json>; rel=\"https://modelcontextprotocol.io/mcp.json\"; type=\"application/json\", </.well-known/mcp>; rel=\"https://modelcontextprotocol.io/manifest\"; type=\"application/json\", </.well-known/oauth-protected-resource>; rel=\"https://datatracker.ietf.org/doc/html/rfc9728\"; type=\"application/json\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </launches/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"This week's launches\", </products/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"Recent products\", </blog/rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\", </blog/atom.xml>; rel=\"alternate\"; type=\"application/atom+xml\", </blog/feed.json>; rel=\"alternate\"; type=\"application/feed+json\"",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), clipboard-write=(self), interest-cohort=()",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Server": "Vercel",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+          "X-Content-Type-Options": "nosniff",
+          "X-Dns-Prefetch-Control": "on",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Matched-Path": "/products/[slug]",
+          "X-Nextjs-Prerender": "1",
+          "X-Nextjs-Stale-Time": "300",
+          "X-Request-Id": "b958ebf1-6e5b-48dc-9d8b-6a246aa4f1eb",
+          "X-Vercel-Cache": "HIT",
+          "X-Vercel-Id": "bom1::iad1::hg7z7-1796498024581-7cd59f58e607",
+          "X-Xss-Protection": "0",
+          "Connection": "close"
+        },
+        "sha256": "1984ff30f698dde996fc30e94be1f9172c31425eff0e417a508c73912428f693",
+        "bytes": 392034,
+        "file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-19.txt",
+        "visible_file": "/Users/karthiknadar/Documents/Codex/2026-11-15/from-now-on-my-goal-is/work/seo-article-verification-2026-12-06/stack-and-pseo/live-19-visible.txt"
+      }
+    ],
+    "public_check_summary": {
+      "request_count": 20,
+      "successful_status_200": 20,
+      "sitemap_children": 23,
+      "sampled_products_loc_entries": 1770,
+      "tools_loc_entries_including_hub": 74,
+      "full_sitemap_crawl": false,
+      "tools_functionally_executed": false
+    },
+    "workflow_comparison": "Installed launch-app-seo already preserves both sources, all 12 families and four combinations, quality-gated pilots, GSC/Ahrefs metric distinctions, HTML/Markdown checks, current Google AI reporting/inclusion, attribution limits, and manual-before-recurring review. No skill modification requested or performed.",
+    "limitations": [
+      "Author screenshots and financial reports were not independently authenticated.",
+      "No private GSC/Ahrefs/analytics/payment access, new account, or credentials used.",
+      "Public samples establish current availability and visible contents, not whole-corpus quality, Google indexing, runtime correctness of all tools, conversion lift, or SEO causality.",
+      "Current provider terms were checked against primary docs and may differ from article-publication terms.",
+      "No page-family benefit or income claim should be treated as universally false or universally proven."
+    ]
+  },
+  "reddit": {
+    "schema_version": 1,
+    "checked_date": "2026-12-06",
+    "article_source": "article",
+    "overall_verdict": "Useful audience research and contribution process; sponsored agency cases do not demonstrate repeatable or causal AI ranking gains",
+    "steps": [
+      {
+        "number": 1,
+        "exact_heading": "find the prompts that matter",
+        "article_method": "20–30 actual customer questions; baseline brands/citations in ChatGPT, Perplexity and Google; repeat every few weeks",
+        "decision": "retain_with_measurement_controls",
+        "limits": [
+          "Count and interval are not validated statistical choices",
+          "Separate branded checks",
+          "Specify product/surface/search/model/context",
+          "Freeze prompts and preserve repeated raw runs and failures"
+        ]
+      },
+      {
+        "number": 2,
+        "exact_heading": "map the communities where those questions get answered",
+        "article_method": "Relevant active subreddits, permitted product discussion, Google-visible threads, community rules",
+        "decision": "retain",
+        "limits": [
+          "Exact cited threads preferable to generic subreddit size",
+          "Rules and buyer fit checked before any separately authorized action"
+        ]
+      },
+      {
+        "number": 3,
+        "exact_heading": "learn the language before you post",
+        "article_method": "Read recurring problems, ordinary wording and competitor comparisons",
+        "decision": "retain",
+        "limits": [
+          "Audience research is not proof of a recommendation factor"
+        ]
+      },
+      {
+        "number": 4,
+        "exact_heading": "contribute in ways that are actually useful",
+        "article_method": "Complete answers, actual workflows and product examples; disclose affiliation",
+        "decision": "retain_with_current_rules",
+        "limits": [
+          "Helpfulness does not override no-promotion rules",
+          "No bulk/unsolicited engagement, invented experience, hidden endorsements or vote coordination",
+          "Check current AI-content disclosure rules",
+          "No proved years-long payoff"
+        ]
+      },
+      {
+        "number": 5,
+        "exact_heading": "watch your reputation",
+        "article_method": "Resolve real complaints and explain the resolution",
+        "decision": "retain_as_support_and_corrections",
+        "limits": [
+          "Do not suppress legitimate complaints or fabricate consensus",
+          "No demonstrated causal AI sentiment effect"
+        ]
+      },
+      {
+        "number": 6,
+        "exact_heading": "measure and repeat",
+        "article_method": "Repeat prompts; compare answer positions, AI Overviews, Reddit views, referrals and inbound leads",
+        "decision": "retain_with_distinct_outcomes",
+        "limits": [
+          "Mention, citation, recommendation, visit and customer are different metrics",
+          "List position applies only where an ordered list exists",
+          "Repeated equivalent panels and explicit denominators required",
+          "Before/after alone does not establish causation"
+        ]
+      }
+    ],
+    "campaigns": [
+      {
+        "brand": "WillowVoice",
+        "source": "willow-case",
+        "reported_metrics": {
+          "ChatGPT_position": 1,
+          "Google_AI_Overview": "featured, type unspecified",
+          "communities": "8+",
+          "duration": "8 weeks"
+        },
+        "status": "vendor_report_confirmed_as_public_claim_not_independent_result",
+        "missing": [
+          "exact neutral prompt/query set",
+          "prompt-panel denominator",
+          "baseline and raw dated answers",
+          "repeated run count and success/failure denominator",
+          "consumer/API distinction",
+          "model/search setting",
+          "market/language/account personalization context",
+          "exact cited source URLs",
+          "definition of recommendation and ordering",
+          "control or credible comparison",
+          "other concurrent changes",
+          "attributable AI referrals and business outcomes",
+          "AIO query/date/citation vs brand mention definition",
+          "public before-period to substantiate unknown-to-first headline"
+        ]
+      },
+      {
+        "brand": "Cluely",
+        "source": "cluely-case",
+        "reported_metrics": {
+          "ChatGPT_position": 5,
+          "Reddit_views": "5M+",
+          "communities": "15+",
+          "duration": "3 months"
+        },
+        "status": "vendor_report_confirmed_as_public_claim_not_independent_result",
+        "missing": [
+          "exact neutral prompt/query set",
+          "prompt-panel denominator",
+          "baseline and raw dated answers",
+          "repeated run count and success/failure denominator",
+          "consumer/API distinction",
+          "model/search setting",
+          "market/language/account personalization context",
+          "exact cited source URLs",
+          "definition of recommendation and ordering",
+          "control or credible comparison",
+          "other concurrent changes",
+          "attributable AI referrals and business outcomes",
+          "post-level view export",
+          "view vs unique-person definition",
+          "deduplication and reach denominator"
+        ],
+        "additional_report": {
+          "source": "cluely-linkedin",
+          "reported_views": "10M+",
+          "duration": "60 days",
+          "sample_question": "what is the best productivity or meetings note copilot?",
+          "other_surface": "Google position #1 for cluely review claimed",
+          "reconciliation": "unknown; different reported metrics and window, not merged"
+        }
+      },
+      {
+        "brand": "Affogato",
+        "source": "affogato-case",
+        "reported_metrics": {
+          "ChatGPT_position": 4,
+          "inbound_DMs": "65+",
+          "duration": "4 weeks"
+        },
+        "status": "vendor_report_confirmed_as_public_claim_not_independent_result",
+        "missing": [
+          "exact neutral prompt/query set",
+          "prompt-panel denominator",
+          "baseline and raw dated answers",
+          "repeated run count and success/failure denominator",
+          "consumer/API distinction",
+          "model/search setting",
+          "market/language/account personalization context",
+          "exact cited source URLs",
+          "definition of recommendation and ordering",
+          "control or credible comparison",
+          "other concurrent changes",
+          "attributable AI referrals and business outcomes",
+          "number of distinct DM senders",
+          "lead qualification/deduplication rules",
+          "baseline inbound volume",
+          "DM-to-signup/purchase denominator and outcome"
+        ],
+        "metric_boundary": "Inbound Reddit DM is not an AI referral"
+      }
+    ],
+    "claims": [
+      {
+        "claim": "Google and OpenAI have Reddit data partnerships",
+        "verdict": "supported",
+        "sources": [
+          "reddit-openai",
+          "reddit-google"
+        ],
+        "boundary": "Does not prove campaign treatment, recommendation weights or guaranteed use"
+      },
+      {
+        "claim": "frequency, context and sentiment determine brand inclusion",
+        "verdict": "unverified_mechanistic_simplification",
+        "sources": [
+          "article",
+          "openai-bots",
+          "openai-search",
+          "google-ai"
+        ],
+        "boundary": "No published cross-engine formula verified; source usefulness and public discussion do not establish sufficient factors"
+      },
+      {
+        "claim": "new Reddit discussions can improve AI recommendations within 4–12 weeks",
+        "verdict": "selected_vendor_anecdotes_not_validated_expectation",
+        "sources": [
+          "willow-case",
+          "cluely-case",
+          "affogato-case"
+        ],
+        "boundary": "No population denominator or causal design"
+      },
+      {
+        "claim": "ranked Reddit thread implies AI reads it and recommends the brand",
+        "verdict": "possible_path_not_established_causal_chain",
+        "sources": [
+          "cluely-linkedin",
+          "openai-search",
+          "google-ai"
+        ],
+        "boundary": "Retrieval, reading, citation, recommendation and referral differ"
+      },
+      {
+        "claim": "buying votes/fake activity risks Reddit sanctions",
+        "verdict": "supported_for_manipulation_and_deception",
+        "sources": [
+          "reddit-rules",
+          "reddit-disruption",
+          "reddit-spam"
+        ],
+        "boundary": "Pseudonyms or multiple accounts alone are not blanket violations"
+      },
+      {
+        "claim": "useful transparent relevant participation is a viable workflow",
+        "verdict": "retain_with_community_permission_and_current_rules",
+        "sources": [
+          "reddit-rules",
+          "reddit-spam",
+          "reddit-ai-disclosure"
+        ],
+        "boundary": "No permission for this review to publish or contact anyone"
+      }
+    ],
+    "sources": [
+      {
+        "id": "article",
+        "title": "how to get your brand recommended by chatgpt",
+        "author": "Kalash Vasaniya",
+        "date": "2026-11-03",
+        "url": "https://kalashvasaniya.medium.com/how-to-get-your-brand-recommended-by-chatgpt-3cfd749c7d31",
+        "type": "sponsored article",
+        "access": "Full user attachment read; live URL inaccessible via web tool",
+        "local_path": "/Users/karthiknadar/.codex/attachments/f0379f82-da0b-4638-ae56-1e3922fedc03/Pasted text.txt",
+        "disclosure": "Sponsored by OrganicReach; case numbers attributed to agency summaries",
+        "checked_date": "2026-12-06"
+      },
+      {
+        "id": "willow-case",
+        "title": "WillowVoice case study",
+        "url": "https://organicreach.ai/case-studies/willowvoice/",
+        "type": "agency primary self-report",
+        "access": "full public page read",
+        "supports": "Agency reports #1 ChatGPT, Google AI Overview appearance, 8+ communities, 8 weeks",
+        "does_not_establish": "Prompt panel, baseline, raw responses, repeat rate, AI citation/referral, or causal contribution",
+        "checked_date": "2026-12-06"
+      },
+      {
+        "id": "cluely-case",
+        "title": "Cluely case study",
+        "url": "https://organicreach.ai/case-studies/cluely/",
+        "type": "agency primary self-report",
+        "access": "full public page read",
+        "supports": "Agency reports 5M+ Reddit views, 15+ communities, #5 ChatGPT, 3 months",
+        "does_not_establish": "Views definition, unique reach, prompt protocol, AI referrals, sales, or causality",
+        "checked_date": "2026-12-06"
+      },
+      {
+        "id": "affogato-case",
+        "title": "Affogato case study",
+        "url": "https://organicreach.ai/case-studies/affogato/",
+        "type": "agency primary self-report",
+        "access": "full public page read",
+        "supports": "Agency reports 65+ inbound DMs, #4 ChatGPT, 4 weeks",
+        "does_not_establish": "Distinct qualified leads, DM-to-customer conversion, AI referral, prompt protocol, causality",
+        "checked_date": "2026-12-06"
+      },
+      {
+        "id": "cluely-linkedin",
+        "title": "How We Helped Cluely Rank on ChatGPT With Reddit: 10M+ Views in 60 Days",
+        "author": "Devesh Paliwal",
+        "date": "2026-09-27",
+        "url": "https://www.linkedin.com/pulse/how-we-helped-cluely-rank-chatgpt-reddit-10m-views-60-devesh-paliwal-powsf",
+        "type": "agency-associated primary promotional report",
+        "access": "public article read",
+        "supports": "A different 10M+/60-day claim; one supplied buying question; claimed Google review-query position; proposed sequential mechanism",
+        "does_not_establish": "Reconciliation to current case, permanent recommendation, repeated protocol, or isolation of Reddit effect",
+        "checked_date": "2026-12-06"
+      },
+      {
+        "id": "reddit-openai",
+        "title": "OpenAI and Reddit Partnership",
+        "date": "2024-05-16",
+        "url": "https://openai.com/index/openai-and-reddit-partnership/",
+        "type": "official announcement",
+        "access": "relevant full announcement read",
+        "supports": "Structured real-time Reddit API access for ChatGPT and other OpenAI products",
+        "does_not_establish": "Recommendation weights, guaranteed coverage or impact of any campaign",
+        "checked_date": "2026-12-06"
+      },
+      {
+        "id": "reddit-google",
+        "title": "An expanded partnership with Reddit",
+        "date": "2024-02-22",
+        "url": "https://blog.google/company-news/inside-google/company-announcements/expanded-reddit-partnership/",
+        "type": "official announcement",
+        "access": "relevant full announcement read; old URL redirects here",
+        "supports": "Reddit API access, including display and model-training uses",
+        "does_not_establish": "Every thread is used, a universal trust factor, or campaign causality",
+        "checked_date": "2026-12-06"
+      },
+      {
+        "id": "openai-bots",
+        "title": "Overview of OpenAI Crawlers",
+        "url": "https://developers.openai.com/api/docs/bots",
+        "type": "official technical documentation",
+        "access": "crawler definitions read",
+        "supports": "Search OAI-SearchBot and training GPTBot are independent controls",
+        "checked_date": "2026-12-06"
+      },
+      {
+        "id": "openai-search",
+        "title": "Searching the web with ChatGPT",
+        "url": "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt",
+        "type": "official product documentation",
+        "access": "relevant search/citations/query rewriting/location/memory sections read; old slug redirects here",
+        "supports": "Search can be automatic; query rewriting, memory and location can affect search; sources can be incomplete or incorrect",
+        "note": "No match for rank in current fetched page; old quoted ranking sentence not relied on",
+        "checked_date": "2026-12-06"
+      },
+      {
+        "id": "google-ai",
+        "title": "Google's Guide to Optimizing for Generative AI Features on Google Search",
+        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+        "type": "official technical documentation",
+        "access": "relevant query fan-out, content/technical, mythbusting, reporting sections read; old ai-features URL redirects here",
+        "supports": "Ordinary content/technical foundations remain; inauthentic mentions discouraged; query fan-out; current report descriptions",
+        "checked_date": "2026-12-06"
+      },
+      {
+        "id": "reddit-rules",
+        "title": "Reddit Rules",
+        "url": "https://redditinc.com/policies/reddit-rules",
+        "type": "official current platform rules",
+        "access": "rules 2 and 5 and surrounding rule context read",
+        "supports": "Community rules, authentic participation, no spam/manipulation, no intentional deception",
+        "checked_date": "2026-12-06"
+      },
+      {
+        "id": "reddit-spam",
+        "title": "Spam",
+        "updated": "2026-10-30",
+        "url": "https://support.reddithelp.com/hc/en-us/articles/360043504051-Spam",
+        "type": "official current platform rules",
+        "access": "full policy read",
+        "supports": "Repeated/unsolicited mass engagement may be manual or automated; no universal self-promotion quota; community moderators decide unwanted promotion",
+        "checked_date": "2026-12-06"
+      },
+      {
+        "id": "reddit-disruption",
+        "title": "Disrupting Communities",
+        "updated": "2026-10-30",
+        "url": "https://support.reddithelp.com/hc/en-us/articles/360043066412-Disrupting-Communities",
+        "type": "official current platform rules",
+        "access": "full policy text read",
+        "supports": "No bought/coordinated/automated/multi-account vote manipulation or enforcement evasion",
+        "checked_date": "2026-12-06"
+      },
+      {
+        "id": "reddit-ai-disclosure",
+        "title": "Manipulated Content and Misleading Behavior",
+        "updated": "2026-10-30",
+        "url": "https://support.reddithelp.com/hc/en-us/articles/41180423371156-Manipulated-Content-and-Misleading-Behavior",
+        "type": "official current platform rules",
+        "access": "policy and AI-content section read",
+        "supports": "Permissible AI-generated or modified content needs a tag or other indication; AI content presenting itself as human-generated prohibited; community rules apply",
+        "checked_date": "2026-12-06"
+      },
+      {
+        "id": "old-publishers-faq",
+        "title": "Old Publishers and Developers FAQ URL",
+        "url": "https://help.openai.com/en/articles/12677856-publishers-and-developers-faq",
+        "type": "attempted official documentation",
+        "access": "inaccessible via web tool",
+        "supports": null,
+        "checked_date": "2026-12-06"
+      },
+      {
+        "id": "agency-reddit-service",
+        "title": "Reddit marketing agency service page",
+        "url": "https://organicreach.ai/reddit-marketing-agency/",
+        "type": "agency service marketing",
+        "access": "search result found; repeated full-page opens inaccessible",
+        "supports": "Not used as full-read evidence",
+        "checked_date": "2026-12-06"
+      }
+    ],
+    "installed_workflow_comparison": {
+      "changed_or_installed": false,
+      "launch_app_seo": {
+        "skill": "/Users/karthiknadar/.codex/skills/launch-app-seo/SKILL.md",
+        "references": [
+          "/Users/karthiknadar/.codex/skills/launch-app-seo/references/ai-discovery-and-investigation.md",
+          "/Users/karthiknadar/.codex/skills/launch-app-seo/references/backlinks-and-distribution.md"
+        ],
+        "already_covers": [
+          "article preserved as sponsored source 137",
+          "stable buyer questions and branded checks",
+          "clean contexts and surface metadata",
+          "raw answers, repeats and failed runs",
+          "mention/citation/recommendation/referral/customer distinctions",
+          "denominators",
+          "before-after not causality",
+          "exact-page targets and genuine independent reviews",
+          "helpful disclosed community answers"
+        ],
+        "execution_note": "Before any future separately authorized Reddit publishing, check current platform policy and community rules, including AI-generated/modified content disclosure. No posting-volume, ranking or timeline promise warranted."
+      },
+      "openseo": {
+        "references": [
+          "/Users/karthiknadar/.codex/plugins/cache/openai-curated-remote/openseo/1.0.32/skills/ai-visibility-audit/SKILL.md",
+          "/Users/karthiknadar/.codex/plugins/cache/openai-curated-remote/openseo/1.0.32/skills/link-prospecting/SKILL.md"
+        ],
+        "already_covers": [
+          "raw-answer and cited-page reads",
+          "mention/citation denominators",
+          "recommendations as uncertain hypotheses",
+          "community-permitted opportunities",
+          "API sample separate from consumer tracker outcomes"
+        ],
+        "private_account_tools_used": false
+      }
+    },
+    "unresolved": [
+      "No client-controlled public analytics report or independent campaign audit found in targeted searches",
+      "No reconciliation between Cluely 5M+/3-month and 10M+/60-day claims",
+      "AI-overview appearance not classified as mention/recommendation/citation",
+      "Exact collection protocol absent",
+      "No campaign causal effect established"
+    ],
+    "actions_taken": {
+      "public_source_reads": true,
+      "local_report_files": true,
+      "reddit_actions": false,
+      "external_messages": false,
+      "gated_resources": false,
+      "private_account_data": false,
+      "skill_changes": false,
+      "installs": false
+    }
+  },
+  "llmstxt": {
+    "checked_date": "2026-12-06",
+    "article": {
+      "url": "https://ahrefs.com/blog/llmstxt-study/",
+      "title": "We Analyzed 137K Sites: 97% of llms.txt Files Never Get Read",
+      "author": "Louise Linehan",
+      "contributor": "Xibeijia Guan",
+      "displayed_publication_date": "2026-06-15",
+      "html_date_published": "2026-06-15T10:27:40+00:00",
+      "html_date_modified": "2026-12-03T15:12:49+00:00",
+      "history_limit": "Metadata records timestamps, not the content of changes; no revision log observed in page. Current page does not link older 300k correlation study."
+    },
+    "design": {
+      "type": "observational request-log analysis, no controlled intervention or citation outcome comparison",
+      "window": "May 2026",
+      "selection": "137,210 domains with Ahrefs Web Analytics traffic during the month",
+      "presence_screen": "root llms.txt HTTP 200; Markdown rather than HTML; obvious error-content exclusion",
+      "specification_validation": false,
+      "domains_with_files_chart": 38360,
+      "domains_with_any_requests_approximate": 1100,
+      "request_analysis_population": "requests to files in roughly 3% of detected-file domains, about 22,000 requests",
+      "zero_404_ai_requests": "Reported zero; no 404 total/denominator disclosed"
+    },
+    "methodology_unknowns": [
+      "Date presence was checked and whether each file existed for the full observation month",
+      "Completeness and duration of log coverage for every selected domain",
+      "Per-domain instrumentation, CDN/cache coverage, exclusions, redirects and host handling",
+      "Exact bot identity validation and manual purpose classification used for May data",
+      "Domain-level distribution and repeated request concentration",
+      "Raw logs, code, domain-level results and reproducible classification mapping are not supplied on article page"
+    ],
+    "inferences": {
+      "supported": "Low recorded direct root-file fetching within the selected customer cohort and month; real named AI fetches do occur.",
+      "not_established": [
+        "Causal effect of adding/removing llms.txt on citations, rankings, answers, conversions or task success",
+        "Universal absence of agent discovery probes",
+        "Lifetime never-read status or a future 97% probability for a newly published file",
+        "Fetched content was consumed, used for training, followed or cited",
+        "No indirect consumption through caches, mirrors or other sources",
+        "Every unclassified requester is non-AI",
+        "Malicious intent or exploitability from a research user agent alone",
+        "28% is a mathematical upper bound for web-wide adoption"
+      ]
+    },
+    "arithmetic": {
+      "table_entries": [
+        {
+          "category": "SEO audit toolsCrawl sites for traditional SEO health checks, with no specific interest in llms.txte.g. SiteAuditBot, WebPageTest",
+          "type": "Auditing",
+          "requests": 4776,
+          "published_percent": 21.7
+        },
+        {
+          "category": "Other and unidentifiedAnonymous SDK defaults and bots whose purpose or operator we could not determinee.g. node, satoric-indexer",
+          "type": "Unknown",
+          "requests": 3278,
+          "published_percent": 14.9
+        },
+        {
+          "category": "General web crawlersIndex the web for search and product discovery, with no stated AI-agent use casee.g. Googlebot, Amazonbot",
+          "type": "Crawling",
+          "requests": 2871,
+          "published_percent": 13.1
+        },
+        {
+          "category": "Tech profiling toolsCrawl sites to identify technology stacks and business intelligence datae.g. BuiltWith, Dataprovider",
+          "type": "Profiling",
+          "requests": 2546,
+          "published_percent": 11.6
+        },
+        {
+          "category": "AI agents & agentic infrastructureAI agents acting on a user's behalf, plus the crawlers and tooling built to serve theme.g. Claude-Code, IbouBot",
+          "type": "AI",
+          "requests": 2302,
+          "published_percent": 10.5
+        },
+        {
+          "category": "GEO/AEO toolsScan websites and score their readiness for AI search and agent discoverye.g. CairrotReadinessBot, AuditMetricBot",
+          "type": "Studying llms.txt",
+          "requests": 1278,
+          "published_percent": 5.8
+        },
+        {
+          "category": "AI training crawlersCollect data for model buildinge.g. GPTBot, ClaudeBot",
+          "type": "AI",
+          "requests": 1179,
+          "published_percent": 5.3
+        },
+        {
+          "category": "llms.txt discoverability botsSpecifically scan, validate, or catalogue llms.txt filese.g. LLMS-Txt-Scanner, txtfeed-bot",
+          "type": "Studying llms.txt",
+          "requests": 793,
+          "published_percent": 3.6
+        },
+        {
+          "category": "Service and social botsFetch URLs to generate link previews in messaging apps and social platformse.g. Slackbot, Skype URI Preview",
+          "type": "Social",
+          "requests": 645,
+          "published_percent": 2.9
+        },
+        {
+          "category": "Research botsCrawl for academic or investigative purposes, including security researche.g. prompt-injection-survey, ResearchProject",
+          "type": "Studying llms.txt",
+          "requests": 585,
+          "published_percent": 2.7
+        },
+        {
+          "category": "AI assistantsBrowse the web on behalf of a user in response to a single querye.g. ChatGPT-User, Claude-User",
+          "type": "AI",
+          "requests": 559,
+          "published_percent": 2.5
+        },
+        {
+          "category": "AI retrieval botsFetch pages to answer live user queries in AI search productse.g. OAI-SearchBot, PerplexityBot",
+          "type": "AI",
+          "requests": 233,
+          "published_percent": 1.1
+        }
+      ],
+      "bot_total": 21045,
+      "human_count_from_footnote": 930,
+      "implied_total_requests": 21975,
+      "named_ai_requests": 4273,
+      "named_ai_percent_of_all_requests": 19.444823663253697,
+      "named_ai_percent_of_bot_requests": 20.304110239961986,
+      "non_ai_percent_of_bot_requests": 79.69588976003801,
+      "retrieval_percent_of_all_requests": 1.0602957906712174,
+      "retrieval_percent_of_named_ai_requests": 5.452843435525391,
+      "bots_percent_of_all_requests": 95.7679180887372,
+      "studying_llmstxt_requests": 2656,
+      "studying_llmstxt_percent_of_all_requests": 12.08646188850967,
+      "training_percent_of_all_requests": 5.36518771331058,
+      "training_to_retrieval_request_ratio": 5.060085836909871,
+      "adoption_chart_total_domains": 137000,
+      "adoption_percent_using_methodology_total": 27.957145980613657,
+      "lighthouse_percent_of_all_requests": 0.10011376564277588,
+      "rounded_published_percent_sum": 95.7,
+      "recalculated_percentages_use": "sum of public table counts plus 930 humans, not raw logs"
+    },
+    "internal_issues": [
+      {
+        "id": "population_chart",
+        "severity": "minor_reconciliation",
+        "finding": "Adoption chart component counts total 137,000, not methodology 137,210. Percentage still rounds to 28%."
+      },
+      {
+        "id": "non_ai_bots",
+        "severity": "material_denominator",
+        "finding": "Reported 77% non-AI bots does not reconcile with table counts: about 79.70% of bot requests are outside named AI categories."
+      },
+      {
+        "id": "retrieval_denominator",
+        "severity": "material_wording",
+        "finding": "233 requests are about 1.06% of all requests, but about 5.45% of named AI requests; prose labels 1.1% as AI-request share."
+      },
+      {
+        "id": "bot_axes",
+        "severity": "material_denominator",
+        "finding": "Bot charts label all verified bot requests, while percentages mostly align with all requests including humans."
+      },
+      {
+        "id": "training_rounding",
+        "severity": "minor_reconciliation",
+        "finding": "1,179/21,975=5.365%, normally 5.4% to one decimal rather than 5.3%."
+      },
+      {
+        "id": "ai_total_rounding",
+        "severity": "minor_reconciliation",
+        "finding": "4,273/21,975=19.4448%, normally 19.4% to one decimal rather than 19.5%."
+      },
+      {
+        "id": "claude_rank",
+        "severity": "minor_reconciliation",
+        "finding": "Intro says second; chart makes Claude-Code third behind GPTBot and statespace-indexer. Later prose acknowledges both."
+      },
+      {
+        "id": "no_shared_denominator",
+        "severity": "material_reconciliation",
+        "finding": "Ordinary one-decimal rounding cannot reconcile all table rows with a single denominator: training row requires >22,037, general crawler row <=22,000."
+      }
+    ],
+    "external_first_party_checks": [
+      {
+        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+        "updated": "2026-12-02",
+        "finding": "Google Search ignores special files for visibility/rankings including generative features; statement does not cover every AI service."
+      },
+      {
+        "url": "https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt",
+        "updated": "2026-05-05",
+        "finding": "Agent navigation audit flags server errors; 404 is N/A because publication is optional. Documentation date alone does not verify late-May rollout."
+      },
+      {
+        "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+        "finding": "Google-Extended has no separate HTTP user-agent; control token for Gemini training/grounding. Google-CloudVertexBot is owner-requested crawling for Vertex AI agents."
+      },
+      {
+        "url": "https://llmstxt.org/",
+        "version": "v2.1",
+        "finding": "Open proposal for agent context, on-demand navigation and links, with root or subpath coverage; not access control or guaranteed citation benefit. Web tool read succeeded; direct download was HTTP 403."
+      },
+      {
+        "url": "https://llmstxt.org/changes.html",
+        "finding": "v2 August 2026; v2.1 November 2026. Discovery links and clarified subpath coverage postdate May traffic month. Web tool read succeeded; direct download was HTTP 403."
+      },
+      {
+        "url": "https://help.ahrefs.com/en/articles/14297049-about-bot-analytics",
+        "date": "2026-10-01",
+        "finding": "Current setup uses server/CDN logs. Bot IP verification and Cloudflare fallback exist; unverifiable bots retain claimed name. Does not prove May instrumentation or verification coverage."
+      }
+    ],
+    "images_reviewed": [
+      {
+        "file": "work/seo-article-verification-2026-12-06/ahrefs-study/images/adoption.png",
+        "kind": "adoption chart",
+        "visually_reviewed": true,
+        "notes": "137,000 total from displayed component counts; 38,360 with and 98,640 without"
+      },
+      {
+        "file": "work/seo-article-verification-2026-12-06/ahrefs-study/images/no-requests.png",
+        "kind": "request coverage chart",
+        "visually_reviewed": true,
+        "notes": "137K overall, 38K with files, 1.1K with requests; global never phrasing exceeds May window"
+      },
+      {
+        "file": "work/seo-article-verification-2026-12-06/ahrefs-study/images/ai-types.png",
+        "kind": "all AI user agents chart",
+        "visually_reviewed": true,
+        "notes": "axis denominator inconsistent with table; statespace-indexer outranks Claude-Code"
+      },
+      {
+        "file": "work/seo-article-verification-2026-12-06/ahrefs-study/images/agents.png",
+        "kind": "agent user agents chart",
+        "visually_reviewed": true,
+        "notes": "statespace-indexer 3.52%, Claude-Code 3.03%; classification includes infrastructure and validators"
+      },
+      {
+        "file": "work/seo-article-verification-2026-12-06/ahrefs-study/images/training.png",
+        "kind": "training user agents chart",
+        "visually_reviewed": true,
+        "notes": "GPTBot 4.51%; Google-CloudVertexBot included, although Google defines owner-requested Vertex agent crawling"
+      },
+      {
+        "file": "work/seo-article-verification-2026-12-06/ahrefs-study/images/retrieval.png",
+        "kind": "retrieval user agents chart",
+        "visually_reviewed": true,
+        "notes": "OAI-SearchBot 0.74%, PerplexityBot 0.23%; axis denominator wording questioned"
+      },
+      {
+        "file": "work/seo-article-verification-2026-12-06/ahrefs-study/images/studying.png",
+        "kind": "auditing/research requests chart",
+        "visually_reviewed": true,
+        "notes": "2,656 combined; shares shown are shares of all requests, pie covers only these three categories"
+      },
+      {
+        "file": "work/seo-article-verification-2026-12-06/ahrefs-study/images/google-search-excerpt.jpg",
+        "kind": "Google Search excerpt",
+        "visually_reviewed": true,
+        "notes": "dated snapshot in article; current official guide checked separately"
+      },
+      {
+        "file": "work/seo-article-verification-2026-12-06/ahrefs-study/images/chrome-excerpt.png",
+        "kind": "Chrome audit excerpt",
+        "visually_reviewed": true,
+        "notes": "says 404 is N/A and optional"
+      },
+      {
+        "file": "work/seo-article-verification-2026-12-06/ahrefs-study/images/mueller-thread.jpg",
+        "kind": "social excerpt",
+        "visually_reviewed": true,
+        "notes": "visually checked; independently authenticating original post was outside this check"
+      },
+      {
+        "file": "work/seo-article-verification-2026-12-06/ahrefs-study/images/chris-long.png",
+        "kind": "social excerpt",
+        "visually_reviewed": true,
+        "notes": "opinion about possible agent utility; not outcome evidence"
+      },
+      {
+        "file": "work/seo-article-verification-2026-12-06/ahrefs-study/images/analytics-example.png",
+        "kind": "product how-to screenshot",
+        "visually_reviewed": true,
+        "notes": "14 May–12 June 2026, contains filter; not study methodology evidence"
+      }
+    ],
+    "artifacts": {
+      "markdown": "outputs/seo-article-verification-2026-12-06/ahrefs-study.md",
+      "arithmetic_script": "work/seo-article-verification-2026-12-06/ahrefs-study/check-arithmetic.py",
+      "downloads_manifest": "work/seo-article-verification-2026-12-06/ahrefs-study/download-manifest.json",
+      "article_html": "work/seo-article-verification-2026-12-06/ahrefs-study/article.html"
+    },
+    "review_boundaries": "Public article, its table and images, its linked Google/proposal sources and current Ahrefs logging documentation. No paid API, account, submission or recursive marketing-link expansion."
+  }
+}

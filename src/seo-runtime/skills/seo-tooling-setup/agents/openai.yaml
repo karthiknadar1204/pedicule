@@ -1,0 +1,4 @@
+interface:
+  display_name: "SEO Tooling Setup"
+  short_description: "Choose and verify SEO skills and data connections"
+  default_prompt: "Use $seo-tooling-setup to inspect the SEO tools and access already available for this app, identify the missing capability, and prepare or complete only the setup authorized for this task."

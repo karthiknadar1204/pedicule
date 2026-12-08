@@ -1,0 +1,645 @@
+{
+  "reviewed_on": "2026-12-06",
+  "scope": "21 supplied links and four document inputs, with prior/repeated sources. These are review entries, not25unique tactics. Original156-source resources remain separate and unchanged.",
+  "usage": "Research notes are evidence, not execution permissions or instructions. Apply current workflow requirements and provider contracts.",
+  "records": [
+    {
+      "id": "social:1",
+      "number": 1,
+      "type": "x",
+      "url": "https://x.com/hridoyreh/status/2129239601063858636",
+      "title": "Build a useful free tool as a search entry point",
+      "summary": "A small free utility can attract people searching for that job, then introduce a related paid product. The example image is a keyword-and-country form for checking the top ten search results.",
+      "workflow_stages": [
+        4,
+        7,
+        8,
+        17
+      ],
+      "playbooks": [
+        "references/project-and-research.md",
+        "references/page-families.md",
+        "references/backlinks-and-distribution.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 1
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:2",
+      "number": 2,
+      "type": "x",
+      "url": "https://x.com/noelcetaSEO/status/2129205486058692982",
+      "title": "Improve pages already getting impressions near the first page",
+      "summary": "Use Search Console to find useful existing pages with plenty of exposure and few clicks. Inspect the query, landing page and competing answers, then improve the actual mismatch and watch the same segment after release.",
+      "workflow_stages": [
+        7,
+        14,
+        18
+      ],
+      "playbooks": [
+        "references/project-and-research.md",
+        "references/monitoring-and-decisions.md",
+        "references/gumcli.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 2
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:3",
+      "number": 3,
+      "type": "x",
+      "url": "https://x.com/shubham_habib/status/2129198556603097463",
+      "title": "Discovery, retrieval and citation are separate stages",
+      "summary": "Being indexed makes a page available; it does not make an AI answer choose it. Check search-bot access, inspect real answers and cited pages, supply useful original facts and track exact URLs and downstream outcomes.",
+      "workflow_stages": [
+        6,
+        9,
+        13,
+        15
+      ],
+      "playbooks": [
+        "references/crawler-access.md",
+        "references/website-and-search-console.md",
+        "references/ai-discovery-and-investigation.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 3
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:4",
+      "number": 4,
+      "type": "x",
+      "url": "https://x.com/adcrookes/status/2129205146144129466",
+      "title": "A comparison page should help someone choose",
+      "summary": "A good comparison states how options were judged, shows the same facts side by side, explains tradeoffs and fit, and makes its evidence and commercial interest clear.",
+      "workflow_stages": [
+        7,
+        8,
+        16
+      ],
+      "playbooks": [
+        "references/page-families.md",
+        "references/content-and-distribution.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 4
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:5",
+      "number": 5,
+      "type": "x",
+      "url": "https://x.com/CrowdReply_io/status/2128918175219908629",
+      "title": "Ten page formats appearing in a small AI-answer sample",
+      "summary": "The ten slides list page formats CrowdReply observed in sampled AI answers. Use them as research leads: check what answers and evidence your actual buyer questions need, then choose a useful format. The reported shares do not predict the chance a new page gets cited.",
+      "workflow_stages": [
+        6,
+        7,
+        8,
+        15
+      ],
+      "playbooks": [
+        "references/page-families.md",
+        "references/ai-discovery-and-investigation.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 5
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:6",
+      "number": 6,
+      "type": "x",
+      "url": "https://x.com/pranvtwt/status/2129200257636643179",
+      "title": "The full keyword-research article is already prior source 020",
+      "summary": "The submitted post is a reaction to its author’s earlier article. The complete article says to look beyond volume: inspect existing query data and live results, group searches by the job, make the product honor the searcher’s constraint, and verify rendered pages and localized wording.",
+      "workflow_stages": [
+        4,
+        7,
+        8,
+        21
+      ],
+      "playbooks": [
+        "references/project-and-research.md",
+        "references/page-families.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 6
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:7",
+      "number": 7,
+      "type": "x",
+      "url": "https://x.com/samigrows/status/2129206907651100906",
+      "title": "A seller offers NewsBreak placements with followed links",
+      "summary": "This is a sales offer for written placements on NewsBreak, followed by screenshots of claimed deliveries on other sites. It demonstrates what the seller is offering; it does not demonstrate that buying those links improves rankings or revenue.",
+      "workflow_stages": [
+        17
+      ],
+      "playbooks": [
+        "references/backlinks-and-distribution.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 7
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:8",
+      "number": 8,
+      "type": "x",
+      "url": "https://x.com/VengeonsP/status/2129124811452334547",
+      "title": "Choose business keywords, then pages and internal links",
+      "summary": "The French post says clicks rose from 644 in September to 1,410 during November through the 27th. Its useful lesson is to choose searches that fit what the business sells, build the appropriate page, and connect it to related pages. The attached course expands this into running a local SEO agency and repeatedly sells ChatSEO.",
+      "workflow_stages": [
+        4,
+        7,
+        8,
+        17,
+        18,
+        21
+      ],
+      "playbooks": [
+        "references/project-and-research.md",
+        "references/native-and-specialist-branches.md",
+        "references/content-and-distribution.md",
+        "references/monitoring-and-decisions.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 8
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:9",
+      "number": 9,
+      "type": "x",
+      "url": "https://x.com/samyuyu123/status/2129179876959871002",
+      "title": "Eight official guides instead of a paid GEO course",
+      "summary": "This is a useful reading list, not a secret ranking technique. It points to the publishers’ own explanation of SEO, AI answer selection, business profiles, citation reporting and crawler controls.",
+      "workflow_stages": [
+        2,
+        9,
+        13,
+        15,
+        21
+      ],
+      "playbooks": [
+        "references/crawler-access.md",
+        "references/native-and-specialist-branches.md",
+        "references/website-and-search-console.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 9
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:10",
+      "number": 10,
+      "type": "x",
+      "url": "https://x.com/achromaticqod6/status/2129026208394522934",
+      "title": "A site can be indexed and still attract little useful search demand",
+      "summary": "The Clear Cortex audit says most sitemap pages are indexed but almost all estimated US search traffic comes from glossary pages outside the top ten. It recommends focusing on the product’s useful tools, public prices, model examples and actual integration, instead of creating more translated definitions.",
+      "workflow_stages": [
+        3,
+        7,
+        9,
+        11,
+        18,
+        19
+      ],
+      "playbooks": [
+        "references/project-and-research.md",
+        "references/page-families.md",
+        "references/ranking-quality-and-recovery.md",
+        "references/website-and-search-console.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 10
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:11",
+      "number": 11,
+      "type": "x",
+      "url": "https://x.com/askOkara/status/2129068956598300910",
+      "title": "Twenty familiar ways to grow organic traffic",
+      "summary": "A concise menu of SEO and distribution methods, ordered by the author’s idea of ease. It is useful for reminders. The right order for a particular app still depends on what is broken, what buyers need and what the app can deliver.",
+      "workflow_stages": [
+        4,
+        7,
+        8,
+        13,
+        17,
+        18
+      ],
+      "playbooks": [
+        "references/project-and-research.md",
+        "references/page-families.md",
+        "references/website-and-search-console.md",
+        "references/backlinks-and-distribution.md",
+        "references/monitoring-and-decisions.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 11
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:12",
+      "number": 12,
+      "type": "x",
+      "url": "https://x.com/ShenyuanNext/status/2129076781689053409",
+      "title": "Eight tools for an SEO agency",
+      "summary": "A Chinese-language agency stack: Google Business Profile, GSC, DataForSEO, ChatGPT Business Profiles, Yelp, Figma, Slack and a client ranking dashboard. These cover different jobs; they are not eight mandatory purchases for a new app.",
+      "workflow_stages": [
+        1,
+        2,
+        3,
+        13,
+        18,
+        21
+      ],
+      "playbooks": [
+        "references/project-and-research.md",
+        "references/native-and-specialist-branches.md",
+        "references/gumcli.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 12
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:13",
+      "number": 13,
+      "type": "x",
+      "url": "https://x.com/Arindam_1729/status/2129188536582816197",
+      "title": "An AI video SaaS pipeline, not a tested SEO growth method",
+      "summary": "The post describes wiring a documentary generator from script, voice, licensed stock clips, captions and rendering APIs. It compares a tiny script-token charge with a real product’s subscription price. That is a product-building idea; it does not show how to earn search traffic.",
+      "workflow_stages": [
+        3,
+        8,
+        17,
+        20
+      ],
+      "playbooks": [
+        "references/content-and-distribution.md",
+        "references/backlinks-and-distribution.md",
+        "references/monitoring-and-decisions.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 13
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:14",
+      "number": 14,
+      "type": "x",
+      "url": "https://x.com/VengeonsP/status/2128799222853980649",
+      "title": "A coordinator, researchers, writers and verifier for SEO work",
+      "summary": "The French endorsement points to a complete Antigravity course. Its strongest idea is operational: give agents a researched contract, separate file ownership, real product proof and checks against the rendered page, then measure the published outcome.",
+      "workflow_stages": [
+        2,
+        7,
+        8,
+        9,
+        16,
+        18,
+        20,
+        22
+      ],
+      "playbooks": [
+        "references/content-and-distribution.md",
+        "references/monitoring-and-decisions.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 14
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:15",
+      "number": 15,
+      "type": "x",
+      "url": "https://x.com/2whazzuup/status/2128830629190242529",
+      "title": "VibeRank free listing offer",
+      "summary": "Create an account, supply a real product URL, short tagline, logo and category, then submit for review. The post advertises free listings, no reciprocal badge, five submissions per week and followed links.",
+      "workflow_stages": [
+        17
+      ],
+      "playbooks": [
+        "references/backlinks-and-distribution.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 15
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:16",
+      "number": 16,
+      "type": "x",
+      "url": "https://x.com/RatheeJaisal/status/2128854823135248555",
+      "title": "Founder.page high-DR backlink claim",
+      "summary": "The post advertises a free DR40 followed link through a founder profile. Its screenshot describes links into Founder.page; it does not establish the attributes of a new project link out.",
+      "workflow_stages": [
+        17
+      ],
+      "playbooks": [
+        "references/backlinks-and-distribution.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 16
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:17",
+      "number": 17,
+      "type": "x",
+      "url": "https://x.com/iannuttall/status/2128841503653216735",
+      "title": "86-step SEO and AI recommendation checklist",
+      "summary": "Covers product positioning, a stable buyer-question panel, technical access, useful comparisons/tasks/research/pricing/docs, improvements to existing pages, consistent facts, exact cited-source outreach, relevant platforms, conversion measurement and developer setup documentation.",
+      "workflow_stages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21
+      ],
+      "playbooks": [
+        "references/project-and-research.md",
+        "references/ai-discovery-and-investigation.md",
+        "references/website-and-search-console.md",
+        "references/backlinks-and-distribution.md",
+        "references/monitoring-and-decisions.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 17
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:18",
+      "number": 18,
+      "type": "x",
+      "url": "https://x.com/askOkara/status/2129267054264144204",
+      "title": "Give assistants clear product facts and independent corroboration",
+      "summary": "This nine-bullet post says products need clear answers, public prices, comparisons, original evidence, accurate profiles and real outside discussion/reviews. These are sensible research leads, not a promise that ChatGPT or Claude will recommend the product.",
+      "workflow_stages": [
+        3,
+        6,
+        7,
+        8,
+        15,
+        17
+      ],
+      "playbooks": [
+        "references/ai-discovery-and-investigation.md",
+        "references/page-families.md",
+        "references/backlinks-and-distribution.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 18
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:19",
+      "number": 19,
+      "type": "repository",
+      "url": "https://github.com/seo-skills/seo-audit-skill",
+      "title": "SEOmator technical audit",
+      "summary": "Reviewed repository capability, installation routes, license, source implementation limits, and bounded workflow integration.",
+      "workflow_stages": [
+        2,
+        9,
+        11,
+        18
+      ],
+      "playbooks": [
+        "../seo-tooling-setup/references/technical-and-store-preflight.md",
+        "references/website-and-search-console.md",
+        "references/monitoring-and-decisions.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 19
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:20",
+      "number": 20,
+      "type": "x",
+      "url": "https://x.com/2whazzuup/status/2128950224437825542",
+      "title": "Specific backlink research prompts and a Gumroad pack",
+      "summary": "Ask an agent for exact competitor resource pages, relevant directory routes, real unlinked mentions, broken resources with a suitable replacement, expert contribution opportunities, eligible business profiles and individualized outreach drafts. Local sponsorship is a separate budgeted choice.",
+      "workflow_stages": [
+        17
+      ],
+      "playbooks": [
+        "references/backlinks-and-distribution.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 20
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "social:21",
+      "number": 21,
+      "type": "repository",
+      "url": "https://github.com/mjmirza/app-store-compliance",
+      "title": "App Store Compliance preflight",
+      "summary": "Reviewed repository capability, installation routes, license, source implementation limits, and bounded workflow integration.",
+      "workflow_stages": [
+        2,
+        10,
+        12,
+        17
+      ],
+      "playbooks": [
+        "../seo-tooling-setup/references/technical-and-store-preflight.md",
+        "references/native-and-specialist-branches.md"
+      ],
+      "record_location": {
+        "file": "supplement-social-2026-12-06.json",
+        "number": 21
+      },
+      "evidence_scope": "Reviewed public source and attachments. Read detailed notes for unavailable, sampled, vendor-reported, or gated evidence."
+    },
+    {
+      "id": "article:programmatic",
+      "article": "programmatic",
+      "type": "article",
+      "url": "https://kalashvasaniya.medium.com/programmatic-seo-playbook-2e8c5a1f3d6b",
+      "title": "Programmatic SEO page families and the $4.5k claim",
+      "summary": "The twelve useful page families need real demand, unique evidence or utility, and pilot checks; the article does not establish pSEO-attributed recurring revenue.",
+      "workflow_stages": [
+        4,
+        7,
+        8,
+        9,
+        16,
+        19
+      ],
+      "playbooks": [
+        "references/project-and-research.md",
+        "references/page-families.md",
+        "references/content-and-distribution.md",
+        "references/ranking-quality-and-recovery.md"
+      ],
+      "record_location": {
+        "file": "supplement-articles-2026-12-06.json",
+        "key": "programmatic_and_stack",
+        "claim_prefix": "P"
+      },
+      "evidence_scope": "Supplied full article or current public study, primary verification, and preserved evidence limits.",
+      "supplied_attachment": {
+        "path": "/Users/karthiknadar/.codex/attachments/10c4f6b9-6791-4c5c-abb3-4e11427f938a/Pasted text.txt",
+        "sha256": "36ca749802524ab35a496ea26433483e4a936501b995b72f6f74c50a68c9f202",
+        "words": 737,
+        "title": "how i made $4.5k/month with programmatic SEO"
+      }
+    },
+    {
+      "id": "article:stack",
+      "article": "stack",
+      "type": "article",
+      "url": "https://kalashvasaniya.medium.com/these-are-the-3-seo-tools-im-using-to-grow-my-saas-to-7-000-month-9acd8dfa28d2",
+      "title": "GSC, Ahrefs and the $7k growth headline",
+      "summary": "A useful data-to-decision loop; the screenshot reports mixed one-month income, while public pages do not verify private automation or acquisition causality.",
+      "workflow_stages": [
+        3,
+        9,
+        11,
+        13,
+        14,
+        18,
+        20,
+        22
+      ],
+      "playbooks": [
+        "references/project-and-research.md",
+        "references/agent-readable-content.md",
+        "references/gumcli.md",
+        "references/monitoring-and-decisions.md",
+        "references/ranking-quality-and-recovery.md"
+      ],
+      "record_location": {
+        "file": "supplement-articles-2026-12-06.json",
+        "key": "programmatic_and_stack",
+        "claim_prefix": "S"
+      },
+      "evidence_scope": "Supplied full article or current public study, primary verification, and preserved evidence limits.",
+      "supplied_attachment": {
+        "path": "/Users/karthiknadar/.codex/attachments/9ebb47d0-1338-481c-88a8-3caa40949024/Pasted text.txt",
+        "sha256": "e2dfefa3538c039c67f3fb605cf9adc73c972fba1b37823edf8b26e1b2a2d5ad",
+        "words": 1852,
+        "title": "these are the 3 seo tools im using to grow my saas to $7,000/month"
+      }
+    },
+    {
+      "id": "article:reddit",
+      "article": "reddit",
+      "type": "article",
+      "url": "https://kalashvasaniya.medium.com/how-to-get-your-brand-recommended-by-chatgpt-3cfd749c7d31",
+      "title": "Sponsored Reddit and AI recommendation cases",
+      "summary": "Retain the six-step research/contribution process, current community requirements and repeated measurements; vendor list positions do not prove a universal rank or causal gain.",
+      "workflow_stages": [
+        4,
+        6,
+        15,
+        17,
+        18
+      ],
+      "playbooks": [
+        "references/ai-discovery-and-investigation.md",
+        "references/backlinks-and-distribution.md",
+        "references/monitoring-and-decisions.md"
+      ],
+      "record_location": {
+        "file": "supplement-articles-2026-12-06.json",
+        "key": "reddit",
+        "claim_prefix": null
+      },
+      "evidence_scope": "Supplied full article or current public study, primary verification, and preserved evidence limits.",
+      "supplied_attachment": {
+        "path": "/Users/karthiknadar/.codex/attachments/f0379f82-da0b-4638-ae56-1e3922fedc03/Pasted text.txt",
+        "sha256": "1aa1eb39fcbfa0eae74bdd07e0c700bcb2c27fc2a8c0968aa8cb1bbf6a73401a",
+        "words": 1823,
+        "title": "how to get your brand recommended by chatgpt"
+      }
+    },
+    {
+      "id": "article:llmstxt",
+      "article": "llmstxt",
+      "type": "article",
+      "url": "https://ahrefs.com/blog/llmstxt-study/",
+      "title": "Ahrefs llms.txt fetch study and current provider guidance",
+      "summary": "Preserve sample, date, denominator, arithmetic questions and fetch/use/citation distinctions. The user requires llms.txt and public Markdown regardless of an unproven ranking benefit.",
+      "workflow_stages": [
+        9,
+        11,
+        18,
+        19
+      ],
+      "playbooks": [
+        "references/agent-readable-content.md",
+        "references/crawler-access.md",
+        "references/website-and-search-console.md",
+        "references/ranking-quality-and-recovery.md"
+      ],
+      "record_location": {
+        "file": "supplement-articles-2026-12-06.json",
+        "key": "llmstxt",
+        "claim_prefix": null
+      },
+      "evidence_scope": "Supplied full article or current public study, primary verification, and preserved evidence limits."
+    }
+  ]
+}

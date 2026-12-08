@@ -1,0 +1,762 @@
+{
+  "reviewed_on": "2026-12-06",
+  "source_logical_lines": 485,
+  "source_family_body_lines_including_offer": 402,
+  "family_count": 62,
+  "tier_counts": {
+    "S": 12,
+    "A": 14,
+    "B": 15,
+    "C": 11,
+    "D": 10
+  },
+  "families": [
+    {
+      "id": 1,
+      "tier": "S",
+      "family": "Check if AI recommends you (Polar Rank MCP)",
+      "source_lines": [
+        8,
+        18
+      ],
+      "assessed_title": "Check if AI recommends you",
+      "assessment": "**Adopt / Test / Offer.** Real buyer questions, separate brand/citation fields, exact cited-page inspection and unchanged retests are useful. Twenty questions/five engines/weekly cadence are selected scope; Polar Rank `check_ai_visibility` implementation and surface equivalence remain unverified.",
+      "source_body_sha256": "05ca3a8ccfbdcfdfb66bb9c9ad3e297e9b9e2b1ea2b25dfe8ff729757715c7fa"
+    },
+    {
+      "id": 2,
+      "tier": "S",
+      "family": "Find keywords from fresh releases",
+      "source_lines": [
+        19,
+        27
+      ],
+      "assessed_title": "Fresh releases",
+      "assessment": "**Adopt / Refine.** Read original release notes and buyer reactions, then verify product fit/demand. Autocomplete is a candidate source, not validation. Reject universal bans on versions/navigation and a mandatory 48-hour publication clock.",
+      "source_body_sha256": "87f09a10a355493828039b18f042bac9daed3de5c3950a367cc3c05c676834fd"
+    },
+    {
+      "id": 3,
+      "tier": "S",
+      "family": "Mine Search Console for free wins",
+      "source_lines": [
+        28,
+        36
+      ],
+      "assessed_title": "Search Console wins",
+      "assessment": "**Adopt / Refine.** Preserve 28/90-day query/page evidence and improve a fitting existing URL. Zero-click impressions do not mean “Google wants an unbuilt page.” Preserve raw terms when grouping plural variants; position 8–20 is triage, not cheap guaranteed growth.",
+      "source_body_sha256": "090fdf4785eb5a31172ae69de628012a2e2cdcccab625a0365609d7be3e0561b"
+    },
+    {
+      "id": 4,
+      "tier": "S",
+      "family": "One main site per keyword",
+      "source_lines": [
+        37,
+        44
+      ],
+      "assessed_title": "One main site per keyword",
+      "assessment": "**Refine / Reject.** Map intent to the appropriate product/site and inspect duplication. Reject deleting position-7–35 pages for low clicks alone, automatically pausing hit sites, and a universal prohibition on useful links between owned sites.",
+      "source_body_sha256": "ec1a2ae9c65cdaabe8f1ebc320102d6dce46c8cb6143841dba5d63d4201a87ba"
+    },
+    {
+      "id": 5,
+      "tier": "S",
+      "family": "\"Best X\" pages that put you #1",
+      "source_lines": [
+        45,
+        54
+      ],
+      "assessed_title": "Best-X with own brand first",
+      "assessment": "**Refine / Reject.** Keep fair criteria, proof, comparable rows, honest competitors and actual update dates. Reject predetermined self-first rankings and mandatory exact phrase/bold/H2 repetition. Disclose the publisher's commercial interest.",
+      "source_body_sha256": "8f60fac6565a434e707475c38aa72e4d3dcef7127fc8b9056578130fd537a42e"
+    },
+    {
+      "id": 6,
+      "tier": "S",
+      "family": "Write for AI answers first",
+      "source_lines": [
+        55,
+        64
+      ],
+      "assessed_title": "AI-answer writing",
+      "assessment": "**Adopt / Refine.** Direct answers, understandable sections, sourced numbers, follow-ups and no fabricated results help readers. Two sentences, one idea per sentence, 1–3 lines and third-grade wording are editorial options, not engine eligibility rules.",
+      "source_body_sha256": "149776a41ec3c99ff09b4f6e3e3b283ac89a18014b99c7d61df6670e39c96632"
+    },
+    {
+      "id": 7,
+      "tier": "S",
+      "family": "Ship pages every day with Polar Rank",
+      "source_lines": [
+        65,
+        73
+      ],
+      "assessed_title": "Daily Polar Rank pages",
+      "assessment": "**Offer / Test.** Public product advertises keyword research, CMS publishing, internal links and 30/60-article plans. Review a useful pilot, facts and costs first. A quota, automatic approval or matching “voice” does not establish quality or return.",
+      "source_body_sha256": "420b0c080db12f7e30fca74284a536de8a8ee307285c79c418cf95ed1bc05218"
+    },
+    {
+      "id": 8,
+      "tier": "S",
+      "family": "Backlinks that move rankings",
+      "source_lines": [
+        74,
+        83
+      ],
+      "assessed_title": "Backlinks",
+      "assessment": "**Adopt / Refine / Reject / Offer.** Inspect real referring pages and relevance. The source excludes PBNs and asks for real traffic; those caveats do not justify buying ranking links because traffic/DR look good. Reject manufacturing natural-looking anchor ratios and time-spreading as a policy workaround. The Gameplan CTA is a commercial service.",
+      "source_body_sha256": "c2acaf74e6e52b535fa1053d609886f415746d46193c0ada9440c8479e27b93b"
+    },
+    {
+      "id": 9,
+      "tier": "S",
+      "family": "Get indexed fast",
+      "source_lines": [
+        84,
+        91
+      ],
+      "assessed_title": "Fast indexing",
+      "assessment": "**Adopt / Refine / Reject.** Verify live response, internal discovery, sitemap and later index state. IndexNow is an optional change notification. Reject blanket paid indexing-service use, guaranteed same-day ChatGPT/Copilot discovery and weekly resubmission of unchanged URLs.",
+      "source_body_sha256": "3c0037fd93bd501562a4fbaeb69f0b17c8fde8e1637278c03a2716b657db47bc"
+    },
+    {
+      "id": 10,
+      "tier": "S",
+      "family": "Refresh pages before they slip",
+      "source_lines": [
+        92,
+        100
+      ],
+      "assessed_title": "Refresh slipping pages",
+      "assessment": "**Adopt / Refine.** Diagnose finalized comparable periods, updates, facts and actual missing answers. Twenty-percent drops are a selectable alert, not automatic rewrite/merge instructions. Redirect only genuinely equivalent old destinations.",
+      "source_body_sha256": "c86b3963d5b185ebfcabae80dbc3dd4467df7a7a13486f02a40b13966356262f"
+    },
+    {
+      "id": 11,
+      "tier": "S",
+      "family": "Make a video for every keyword",
+      "source_lines": [
+        101,
+        110
+      ],
+      "assessed_title": "Video for every keyword",
+      "assessment": "**Test / Refine.** Check video intent and demonstrate the task. Reject mandatory five-minute videos, first-ten-second recitation and fixed embed/H2 placement as ranking rules. Useful varied execution matters more than visual novelty quotas.",
+      "source_body_sha256": "4aa8e7c1caada6ae9162a5a236237ce860ec5119e23363cdde63128631d99c22"
+    },
+    {
+      "id": 12,
+      "tier": "S",
+      "family": "Make your money page the best answer",
+      "source_lines": [
+        111,
+        119
+      ],
+      "assessed_title": "Money page",
+      "assessment": "**Adopt / Refine.** Answer buying questions, show true price/terms/results, demonstrate the action and test mobile. Repeat a CTA only when useful; a guarantee must describe an actual supported offer and conditions.",
+      "source_body_sha256": "f9a9f61a13881163733adb5b1ee748fceb836dcbf4825fcce45c587bb4869a6f"
+    },
+    {
+      "id": 13,
+      "tier": "A",
+      "family": "Get named in the roundups AI reads",
+      "source_lines": [
+        121,
+        129
+      ],
+      "assessed_title": "Roundups AI reads",
+      "assessment": "**Adopt.** Find exact cited lists, genuine inclusion gaps and a supported contribution; prepare a specific draft and permitted assets. Editorial acceptance is independent. A single follow-up is an operating choice, not an automatic message action.",
+      "source_body_sha256": "54b3d5680274ee1f7b131e6cfdf6212f76be51f9e5ac36e7b785b6e066e5eb33"
+    },
+    {
+      "id": 14,
+      "tier": "A",
+      "family": "Comparison + alternative pages",
+      "source_lines": [
+        130,
+        138
+      ],
+      "assessed_title": "Comparisons/alternatives",
+      "assessment": "**Adopt / Refine.** Build for real buyer questions, consistent criteria, rival strengths, current prices and a tested migration. “Every rival” is not a page quota; reuse a suitable existing answer.",
+      "source_body_sha256": "374926bb1ee37f6303bcb863627804d926aeb0aec889ec3b6a7e8fac94968443"
+    },
+    {
+      "id": 15,
+      "tier": "A",
+      "family": "Reverse engineer your competitors",
+      "source_lines": [
+        139,
+        146
+      ],
+      "assessed_title": "Competitor research",
+      "assessment": "**Adopt / Refine.** Read relevant result/citation sources and why links exist. Word count and format are descriptive observations, not a requirement to copy the structure or reach a fixed length.",
+      "source_body_sha256": "bdb6da4418f166f188e4bb3b50e095fb85eda2c0a90f51de612fc1e08afb73a0"
+    },
+    {
+      "id": 16,
+      "tier": "A",
+      "family": "Ride the news in the first 48 hours",
+      "source_lines": [
+        147,
+        155
+      ],
+      "assessed_title": "News within 48 hours",
+      "assessment": "**Test / Refine.** Use primary announcements and a real useful workflow. A video's 3× outlier signal can trigger research, not prove demand. Treat same-day cross-channel output and continuous news production as optional capacity choices.",
+      "source_body_sha256": "b0393462cce5a3e579b744eb434eb0d128901fe38545abe77dc57ab2bcf4d8e2"
+    },
+    {
+      "id": 17,
+      "tier": "A",
+      "family": "Put proof on every page",
+      "source_lines": [
+        156,
+        163
+      ],
+      "assessed_title": "Proof everywhere",
+      "assessment": "**Adopt.** Real dated numbers, authorized screenshots/reviews, firsthand demos and accurate authorship. Permission/privacy still apply to faces and analytics; an author box is not a credential substitute.",
+      "source_body_sha256": "020bb940fbee9fbeefdc2ae9f571f0ee42508c6504d89f76224fba068d338ffc"
+    },
+    {
+      "id": 18,
+      "tier": "A",
+      "family": "Internal links that pass power",
+      "source_lines": [
+        164,
+        171
+      ],
+      "assessed_title": "Internal links",
+      "assessment": "**Adopt / Refine.** Contextual descriptive links and orphan repair are useful. Two-to-four additions, page-two targeting and menu/footer placement are not universal requirements. Choose destination usefulness before a link quota.",
+      "source_body_sha256": "cdf2a2b40236387acf62824add8b70d554a5a205713b497e6cdab52ed9d795d9"
+    },
+    {
+      "id": 19,
+      "tier": "A",
+      "family": "Turn rankings into sales",
+      "source_lines": [
+        172,
+        180
+      ],
+      "assessed_title": "Rankings to sales",
+      "assessment": "**Adopt / Refine.** Relevant offers and measured useful actions matter. CTA thirds/button preference are test ideas. Track external campaigns consistently; do not wrap ordinary internal navigation in short links/UTMs and contaminate attribution.",
+      "source_body_sha256": "fd346cd717d501f86832bc215d5f873490030b3985fcd76f7b4580cafb6afce7"
+    },
+    {
+      "id": 20,
+      "tier": "A",
+      "family": "YouTube that ranks + gets cited",
+      "source_lines": [
+        181,
+        189
+      ],
+      "assessed_title": "YouTube ranking/citation",
+      "assessment": "**Test / Refine.** Honest title/thumbnail, relevant description, captions/chapters and a useful destination. “NEW,” exact-first wording, two/three-word thumbnails and a pinned link are formats to test, not citation guarantees.",
+      "source_body_sha256": "235ba1acbfc37d270fb610a49ad7c384557c12116b3737410523d024efe14f4b"
+    },
+    {
+      "id": 21,
+      "tier": "A",
+      "family": "Reddit answers AI quotes",
+      "source_lines": [
+        190,
+        197
+      ],
+      "assessed_title": "Reddit",
+      "assessment": "**Adopt / Refine.** Full helpful answers, real evidence, actual citation-source research and no repeated spam. Read community/platform/AI-disclosure rules and disclose affiliation. Owning a subreddit does not guarantee audience, indexing or citations.",
+      "source_body_sha256": "8e0deb5b0031018e11ec84d1644b9fbb474371edbd0ccd26f7bcb86fd12dd08a"
+    },
+    {
+      "id": 22,
+      "tier": "A",
+      "family": "X articles that rank + get cited",
+      "source_lines": [
+        198,
+        206
+      ],
+      "assessed_title": "X articles",
+      "assessment": "**Test / Refine.** Useful native articles, proof and maintained versions can be worthwhile. Two-to-three promotional quote posts daily, fast-reply reach and moving-video effects need account evidence; no automatic repetition or invented outcomes.",
+      "source_body_sha256": "4068de38b33aaf0a7d08800eb7e2cf2ebfff220c456c08fe7b81d77ff3377641"
+    },
+    {
+      "id": 23,
+      "tier": "A",
+      "family": "LinkedIn that shows up in search",
+      "source_lines": [
+        207,
+        214
+      ],
+      "assessed_title": "LinkedIn",
+      "assessment": "**Test / Refine.** Choose the actual audience, helpful format and honest sourced example. A format from 100-comment posts or a keyword-first headline is inspiration, not reproducible ranking evidence.",
+      "source_body_sha256": "d4bb2cc721f9d5d72a85ea04125c5ad4d8d4dfa5dfee4cd3b85601f15e04cef8"
+    },
+    {
+      "id": 24,
+      "tier": "A",
+      "family": "Track rankings like a hawk",
+      "source_lines": [
+        215,
+        223
+      ],
+      "assessed_title": "Rank tracking",
+      "assessment": "**Adopt / Refine.** Record dated launches and finalized data; verify the actual surface behind ranking claims. Three same-time checks/median/two-of-three agreement are not statistical validation. Use authorized providers rather than automated unpermitted Google queries.",
+      "source_body_sha256": "511c1688f5b63d240690dd0d4fa078b20ae3184247fd4fa801656713d3c8bccf"
+    },
+    {
+      "id": 25,
+      "tier": "A",
+      "family": "Authority listicles",
+      "source_lines": [
+        224,
+        231
+      ],
+      "assessed_title": "Authority listicles",
+      "assessment": "**Refine / Reject.** Explicit criteria, useful specialty comparisons and current facts can help. Reject fixed 1,500–2,000-word targets and predetermined number-one verdicts; review evidence and commercial relationships.",
+      "source_body_sha256": "d2a68ccb1849698e2015d4ec0033ab0ed135daa70ac7520648065fcdb8ef988a"
+    },
+    {
+      "id": 26,
+      "tier": "A",
+      "family": "Use your community as a brand signal",
+      "source_lines": [
+        232,
+        238
+      ],
+      "assessed_title": "Community signal",
+      "assessment": "**Adopt / Test.** A real useful community, genuine member evidence and accurate identity have user value. “Brand signal” causality and a link from every asset are not established. Measure useful conversations and downstream actions.",
+      "source_body_sha256": "4b0288cb260fa1e94b42f328038603e3b619b45e989f0c70e6a1512e0d2e0da6"
+    },
+    {
+      "id": 27,
+      "tier": "B",
+      "family": "Earn links from mentions",
+      "source_lines": [
+        240,
+        247
+      ],
+      "assessed_title": "Mentions/recovery",
+      "assessment": "**Adopt / Refine.** Verify unlinked attribution, relevant lost resources, real vendor experience and podcast notes. Restore useful resources or use equivalent redirects. Add profiles only where the actual entity qualifies; avoid indiscriminate placements.",
+      "source_body_sha256": "2ffea519b2d5cf1d873dafad5891be60595ef8a8c2c97a65a987aafa02d5c5d8"
+    },
+    {
+      "id": 28,
+      "tier": "B",
+      "family": "Broken link replacement",
+      "source_lines": [
+        248,
+        254
+      ],
+      "assessed_title": "Broken references",
+      "assessment": "**Adopt / Refine.** Inspect the dead resource/archival context, produce a genuinely matching replacement and draft a specific correction. “Email every linking site” does not override relevance, contact rights or the user's messaging authorization.",
+      "source_body_sha256": "455d336390362e1ad6dc23dc55c02370407d1039b5385f98f04df95d325b836f"
+    },
+    {
+      "id": 29,
+      "tier": "B",
+      "family": "Guest posts on real sites",
+      "source_lines": [
+        255,
+        262
+      ],
+      "assessed_title": "Guest posts",
+      "assessment": "**Adopt / Refine.** Actual audience, editorial standards, original contribution and live-link maintenance. Traffic estimates alone are insufficient; paid placements are sponsorship, not automatically earned ranking credit.",
+      "source_body_sha256": "a0e4eefb0721c66ed404ae185c2da8fe430856692316baac3fef740edba2f97b"
+    },
+    {
+      "id": 30,
+      "tier": "B",
+      "family": "Short-form everywhere",
+      "source_lines": [
+        263,
+        271
+      ],
+      "assessed_title": "Short-form distribution",
+      "assessment": "**Test / Refine.** Original clear hooks, legible assets, accurate captions and qualified leads. Daily cross-platform publication and 3–5 clips per video are workload choices; each clip must remain independently useful.",
+      "source_body_sha256": "9ff35eaa76975a14bd360e3513724ef1a585992c21906eb21e58fd5477a0d509"
+    },
+    {
+      "id": 31,
+      "tier": "B",
+      "family": "Carousels",
+      "source_lines": [
+        272,
+        278
+      ],
+      "assessed_title": "Carousels",
+      "assessment": "**Test.** One useful step per slide, real screenshots and legibility are good creative tests. Three caption lines, unique account versions and comment CTAs are not SEO requirements.",
+      "source_body_sha256": "4ce8b64d148a2fff7247d69361384f79862d557fbd83324479784f64b7bb34db"
+    },
+    {
+      "id": 32,
+      "tier": "B",
+      "family": "Comment-keyword DM funnels",
+      "source_lines": [
+        279,
+        285
+      ],
+      "assessed_title": "Comment-to-DM funnel",
+      "assessment": "**Test / Refine.** Deliver a genuinely requested useful resource with clear email/offer expectations through the platform's supported API/permissions. Four-letter keywords and daily checks are not acquisition guarantees; comments do not authorize arbitrary follow-up marketing.",
+      "source_body_sha256": "c64095d6097fbb3debf8f3a94e8142bdb5b7106ea659d9fcf62809c80a0d945b"
+    },
+    {
+      "id": 33,
+      "tier": "B",
+      "family": "Free guides that rank",
+      "source_lines": [
+        286,
+        293
+      ],
+      "assessed_title": "Guides for videos",
+      "assessment": "**Adopt / Refine.** A substantive corresponding task page, demo, correct discovery and signup measurement. Create a page only when useful; every video does not require a thin keyword duplicate.",
+      "source_body_sha256": "52caa2608d77ca517f629634068b3af625fb00480b8608500193d462391ed389"
+    },
+    {
+      "id": 34,
+      "tier": "B",
+      "family": "Email every piece of content",
+      "source_lines": [
+        294,
+        300
+      ],
+      "assessed_title": "Email content",
+      "assessment": "**Test / Refine.** Useful adaptation to an opted-in audience, working links and outcome tracking. Same-day sending, curiosity subjects, first-two-line links and one-sentence lines are optional styles, not rules. Sending requires scope and a real delivery contract.",
+      "source_body_sha256": "91c9d0e83639d982203eded3ca5d2a70f0d1691338716648777c5930182c4de7"
+    },
+    {
+      "id": 35,
+      "tier": "B",
+      "family": "Podcasts",
+      "source_lines": [
+        301,
+        307
+      ],
+      "assessed_title": "Podcasts",
+      "assessment": "**Adopt / Test.** Audience fit, useful expertise, show notes, rights-cleared transcripts/clips and observed referrals. Clearly saying a brand does not prove AI training or future recommendation impact.",
+      "source_body_sha256": "14f2b3caf2d70cedb3457e4b7c399369ab1e6326f5f3b30b8465f9e88b3731a6"
+    },
+    {
+      "id": 36,
+      "tier": "B",
+      "family": "Make your brand easy to recognise",
+      "source_lines": [
+        308,
+        315
+      ],
+      "assessed_title": "Recognizable identity",
+      "assessment": "**Adopt / Refine.** Accurate names, facts, real experience, plain About page and permitted photos. Do not fabricate an address for an online app or force the same personal image onto every corporate/support page.",
+      "source_body_sha256": "2fe09d26deba3afb848a1b316f50f0ce4e891f2bffdaa82df33a6e6acc6e7343"
+    },
+    {
+      "id": 37,
+      "tier": "B",
+      "family": "Technical basics",
+      "source_lines": [
+        316,
+        324
+      ],
+      "assessed_title": "Technical basics",
+      "assessment": "**Adopt / Refine.** Intended access/index controls, canonical, response checks and real rendering. A normal browser baseline is useful but separate bot/WAF checks can still be needed. “Never change a slug” is too absolute; use a justified mapped migration when necessary.",
+      "source_body_sha256": "70b1c9186d465ef0f504dcc069d63c61f6229bed50e6841bd5dc10966c2b2a7f"
+    },
+    {
+      "id": 38,
+      "tier": "B",
+      "family": "Run multiple sites the right way",
+      "source_lines": [
+        325,
+        332
+      ],
+      "assessed_title": "Multiple sites",
+      "assessment": "**Refine / Reject.** Clear purpose, separate evidence, gentle inspection and access records. Reject hand-written-only/no-template doctrine and blanket bans on owned-site links. Useful maintained templates and genuine cross-references are not automatically spam.",
+      "source_body_sha256": "51433c6a4a376196bd39a8f27ca7023006ed4f0226f9a5b1ce259440af269220"
+    },
+    {
+      "id": 39,
+      "tier": "B",
+      "family": "Substack + Medium",
+      "source_lines": [
+        333,
+        338
+      ],
+      "assessed_title": "Substack/Medium",
+      "assessment": "**Adopt / Refine.** Suitable reader-specific notes or authorized republication with supported canonical/source handling. Comment participation should help readers; a link home alone is not a canonical or independent endorsement.",
+      "source_body_sha256": "0293d3b3371e975c0a0244155674e3b8fa2c3977c0bc763d68078020969e1fd1"
+    },
+    {
+      "id": 40,
+      "tier": "B",
+      "family": "Use other platforms' rankings (parasite SEO)",
+      "source_lines": [
+        339,
+        345
+      ],
+      "assessed_title": "Platform/“parasite” publishing",
+      "assessment": "**Refine / Reject.** Genuine contributions on suitable platforms can reach users. Reject using a host's reputation as a substitute for helpful original work or buying undisclosed ranking placements; observe that host's actual editorial terms.",
+      "source_body_sha256": "d322544b66e204589257caefc48b34478381a6370b3c76de246be371f2824246"
+    },
+    {
+      "id": 41,
+      "tier": "B",
+      "family": "Let Claude run your SEO",
+      "source_lines": [
+        346,
+        355
+      ],
+      "assessed_title": "Claude runs SEO",
+      "assessment": "**Adopt / Refine / Offer.** Shared facts, tested repeatable jobs, corrections, scoped tools and actual live checks are sound. A model/MCP is not autonomy permission. Daily schedules/parallel agents require justified scope, verified credentials, ownership and costs.",
+      "source_body_sha256": "f0bd819f1002ddb99c6d4325a622112d4ee39ed82fc0d24fe1f83d912c4bce06"
+    },
+    {
+      "id": 42,
+      "tier": "C",
+      "family": "X replies + threads for reach",
+      "source_lines": [
+        357,
+        365
+      ],
+      "assessed_title": "X replies/threads",
+      "assessment": "**Test / Refine / Reject.** Relevant useful native participation and true tracking. Reject follow-back-everyone, ten-post quotas and 45–60-second spacing as a safe growth recipe. Platform rules are not evaded by a timer.",
+      "source_body_sha256": "ee8adb9b7f41406575d7f53dead18b2a608a249d99a28d8188549f2874d22de9"
+    },
+    {
+      "id": 43,
+      "tier": "C",
+      "family": "Pricing page",
+      "source_lines": [
+        366,
+        372
+      ],
+      "assessed_title": "Pricing",
+      "assessment": "**Adopt.** Clear plans, limits, trial/renewal terms, supported billing answers, relevant comparison links and measured offer progression. Real results cannot be replaced by promotional claims.",
+      "source_body_sha256": "5ce84da8b2a4b79c0bc23f0d8fa9235fdb52e90d1049cd31e42dd01b30fee2c5"
+    },
+    {
+      "id": 44,
+      "tier": "C",
+      "family": "Skool + community posts",
+      "source_lines": [
+        373,
+        379
+      ],
+      "assessed_title": "Skool/community",
+      "assessment": "**Test / Refine.** Genuine useful updates and responsive participation if that audience fits. Daily wins, a GIF every time and three/four guide links are formats, not established ranking requirements.",
+      "source_body_sha256": "4e61338eef2598fa52da53d87c4b0b1accab59fe8c99032c211ad409f98ac8bf"
+    },
+    {
+      "id": 45,
+      "tier": "C",
+      "family": "Google Trends",
+      "source_lines": [
+        380,
+        384
+      ],
+      "assessed_title": "Google Trends",
+      "assessment": "**Adopt.** Save market/category/time/surface, distinguish seasonality and verify original announcements. Relative interest and rising queries are research inputs, not absolute volume or guaranteed opportunity.",
+      "source_body_sha256": "04776081928ab7e7dca5bab36fa255d0bf1030df732826314440dc3ed2edac0a"
+    },
+    {
+      "id": 46,
+      "tier": "C",
+      "family": "Reviews",
+      "source_lines": [
+        385,
+        390
+      ],
+      "assessed_title": "Reviews",
+      "assessment": "**Adopt / Refine / Reject.** Invite genuine neutral feedback, reply appropriately and get permission for reuse. Reject happy-customer-only solicitation where it selectively suppresses negative experiences; real faces are not mandatory.",
+      "source_body_sha256": "f0ad30843aaecfe24be81bcb3060d3c006b404809bfd5e92c88809c7309ce357"
+    },
+    {
+      "id": 47,
+      "tier": "C",
+      "family": "Listings + directories",
+      "source_lines": [
+        391,
+        395
+      ],
+      "assessed_title": "Listings/directories",
+      "assessment": "**Adopt / Refine.** Real eligibility, ownership, useful destinations and current terms. GBP is conditional on an eligible business; online SaaS must not manufacture a location.",
+      "source_body_sha256": "e5dcb557723af5ce50a731ddf6176ee055d3fb8e71414b161a091656213a0237"
+    },
+    {
+      "id": 48,
+      "tier": "C",
+      "family": "Facebook groups",
+      "source_lines": [
+        396,
+        400
+      ],
+      "assessed_title": "Facebook groups",
+      "assessment": "**Test.** Real audience and permitted helpful complete answers. A founder-owned group or links from articles do not establish organic distribution without actual participation.",
+      "source_body_sha256": "96fa7c4a165b917ca8687b3589bc793cae01496be34571fa861f30c5ad315df3"
+    },
+    {
+      "id": 49,
+      "tier": "C",
+      "family": "Instagram stories",
+      "source_lines": [
+        401,
+        405
+      ],
+      "assessed_title": "Instagram Stories",
+      "assessment": "**Test / Refine.** Useful proof with rights, truthful replies and measured joins. Daily activity on every account or reply keywords instead of links are optional creative tests.",
+      "source_body_sha256": "5ab9e558d692a0634465e28030f4730c31970db24ec0bd4d782e5b4e21b294ba"
+    },
+    {
+      "id": 50,
+      "tier": "C",
+      "family": "TikTok search",
+      "source_lines": [
+        406,
+        410
+      ],
+      "assessed_title": "TikTok search",
+      "assessment": "**Test / Refine.** Useful single-task demonstration, legible accurate wording and actual platform outcomes. Caption/on-screen keywords and first-second results are hypotheses; Google's result selection is a separate surface.",
+      "source_body_sha256": "73dc1eab1884011580713d1af53925baea8968fb54eaf53220585e693ec1a2b2"
+    },
+    {
+      "id": 51,
+      "tier": "C",
+      "family": "Free tools + quizzes",
+      "source_lines": [
+        411,
+        416
+      ],
+      "assessed_title": "Tools/quizzes",
+      "assessment": "**Adopt / Test.** Build a working useful calculation/assessment with clear assumptions, rights/privacy, stable destination and sensible optional continuation. A fabricated arbitrary score is not proof or a valuable lead magnet.",
+      "source_body_sha256": "68b9f5fef629ecde28013736f8a5c1d70c8e4b2f2a5dd918a6e14cee6656f190"
+    },
+    {
+      "id": 52,
+      "tier": "C",
+      "family": "Original data",
+      "source_lines": [
+        417,
+        421
+      ],
+      "assessed_title": "Original data",
+      "assessment": "**Adopt.** Actual authorized data, transparent method, dates, limits and stable updates. GSC describes that property's observed exposure, not the whole market; preserve privacy/omitted-query limitations.",
+      "source_body_sha256": "32bfdbfec81bfa4411123727ce175ea779c2ec8c0b3e593010c6dcfc4d6a7715"
+    },
+    {
+      "id": 53,
+      "tier": "D",
+      "family": "Quora + forums",
+      "source_lines": [
+        423,
+        428
+      ],
+      "assessed_title": "Quora/forums",
+      "assessment": "**Adopt / Test.** Relevant existing questions, complete factual contribution, affiliation and maintained answers within community rules. Do not manufacture endorsements or treat a profile link as an audience.",
+      "source_body_sha256": "adfd71c3902d4087ac9ad07c8ddb735af6b10a889d2554890cce9639ee120452"
+    },
+    {
+      "id": 54,
+      "tier": "D",
+      "family": "Webinars",
+      "source_lines": [
+        429,
+        435
+      ],
+      "assessed_title": "Webinars",
+      "assessment": "**Test.** Genuine training, replay/transcript rights, useful adaptations and attributed signup outcomes. Topic repetition and a final pitch are formats, not a mandatory SEO step.",
+      "source_body_sha256": "918913055427f2e6a636e378f969235452f96dedc2de1900b11b431f801a8710"
+    },
+    {
+      "id": 55,
+      "tier": "D",
+      "family": "Use ad data to pick keywords",
+      "source_lines": [
+        436,
+        442
+      ],
+      "assessed_title": "Ad/customer data",
+      "assessment": "**Adopt existing evidence / Refine.** Reuse legitimately available sales calls, objections and compatible acquisition cohorts. Current workflow has zero ad budget; this section does not justify buying ads. Do not make a separate thin page for every near-identical sales wording.",
+      "source_body_sha256": "90d54aefbf8689fd3b4fd6da640994f544dfeb8df76739e050e695f24a7046e6"
+    },
+    {
+      "id": 56,
+      "tier": "D",
+      "family": "Thumbnails + covers",
+      "source_lines": [
+        443,
+        449
+      ],
+      "assessed_title": "Thumbnails/covers",
+      "assessment": "**Test.** Truthful legible creative, real assets and comparable CTR/outcome review. Bright color, face, 2–3 words or five-design rotation are creative options, not universal requirements.",
+      "source_body_sha256": "74e0423f45b1b67d84e8d24918b5e4ffb460a6c9d51a19969b92bf35619ff406"
+    },
+    {
+      "id": 57,
+      "tier": "D",
+      "family": "Titles + previews",
+      "source_lines": [
+        450,
+        454
+      ],
+      "assessed_title": "Titles/previews",
+      "assessment": "**Adopt / Refine.** Coherent title/heading promise, distinct useful description and accurate share image. Google may select a different title/snippet; exact title/H1 identity is unnecessary.",
+      "source_body_sha256": "168973bffa0f2fd557ed01458879b17a653891cd682b0911dc91239e3aa7c3d6"
+    },
+    {
+      "id": 58,
+      "tier": "D",
+      "family": "Structured data",
+      "source_lines": [
+        455,
+        458
+      ],
+      "assessed_title": "Structured data",
+      "assessment": "**Adopt applicable types / Reject blanket recipe.** Use truthful supported markup for the actual content and validate it. FAQ rich results are retired; Article and Organization do not belong indiscriminately on every page or guarantee AI inclusion.",
+      "source_body_sha256": "a621d7fdea41160caca12b7d595fd88a1d21dd0cc746c88050e1c082708d4856"
+    },
+    {
+      "id": 59,
+      "tier": "D",
+      "family": "Speed",
+      "source_lines": [
+        459,
+        462
+      ],
+      "assessed_title": "Speed",
+      "assessment": "**Adopt.** Optimize actual oversized assets, unnecessary scripts and broken mobile actions; retain measured before/after conditions. Speed matters to usability, but no isolated guaranteed ranking gain was supplied.",
+      "source_body_sha256": "bf9dd9822f0a035f81f7d34f09a2f5b4bbd16c549fa6e2a68634efe500d97184"
+    },
+    {
+      "id": 60,
+      "tier": "D",
+      "family": "llms.txt",
+      "source_lines": [
+        463,
+        465
+      ],
+      "assessed_title": "llms.txt",
+      "assessment": "**Adopt as our requirement / Test consumption.** Keep the required file and synchronized public Markdown. It is not a proven Google/AEO ranking lever; monitor parity and actual usage where visible. Its D-tier label does not waive the user's requirement.",
+      "source_body_sha256": "1027b6349e5674e708b58621c5e4d98704e7b74105e85932116e7228a65bf722"
+    },
+    {
+      "id": 61,
+      "tier": "D",
+      "family": "Sitemaps",
+      "source_lines": [
+        466,
+        470
+      ],
+      "assessed_title": "Sitemaps",
+      "assessment": "**Adopt / Refine.** Keep intended canonical public URLs current, remove obsolete entries and split large files by real scope/limits. A valid submission is distinct from crawling, indexing, citation and conversion.",
+      "source_body_sha256": "a40e19a3ea81e4ee615aaedc86a0dfc616c55b543ea90f24b0ae4c96110675bc"
+    },
+    {
+      "id": 62,
+      "tier": "D",
+      "family": "Image SEO",
+      "source_lines": [
+        471,
+        475
+      ],
+      "assessed_title": "Image SEO",
+      "assessment": "**Adopt / Refine.** Descriptive useful names/alt text, efficient supported formats and original evidence. WebP is an option, not the only valid format; decorative images may need empty alt text, and every image need not be a chart.",
+      "source_body_sha256": "00866a73b391714c53087689e103abddb18f1897e66f833dfbd67d7afbf2a695"
+    }
+  ],
+  "stopped_doing_assessment": "ai-everywhere.md#all-five-stopped-doing-items-and-all-offers",
+  "commercial_offers_assessment": "ai-everywhere.md#what-polar-rank-publicly-demonstrates-and-what-is-still-a-claim",
+  "coverage_is_not_validated_strategy_count": true
+}

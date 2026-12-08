@@ -1,0 +1,2118 @@
+{
+  "scope": "Public homepages and relevant official pricing, submission, help and sample listing pages, checked through public web tools, authorized read-only Chrome and ordinary HTTP. No accounts, sign-ins, votes, submissions, outreach or purchases were made. Free offers and sampled link attributes do not prove acceptance, indexing, rankings or referrals for the user's app.",
+  "targets": [
+    {
+      "source_number": 13,
+      "url": "https://fivetaco.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Software discovery",
+      "public_findings": "Catalog for solopreneur software; listing submission price and approval terms not established.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 13,
+      "url": "https://websitehunt.co",
+      "checked_date": "2026-12-05",
+      "access_status": "Recovered live official pages",
+      "mechanism": "Website discovery catalog",
+      "public_findings": "The root redirects to the www directory, which has a live website catalog. Post Website redirects to the login page. Website discovery is confirmed; submission acceptance and cost were not established.",
+      "price_or_free_condition": "Not verified. The observed login gate is not evidence of either free or paid submission.",
+      "outgoing_link_attributes": "Actual other-company sample https://www.websitehunt.co/websites/micromorts: Visit website anchor href=/go/26893/?source=detail_page_text, rel=\"noopener noreferrer\". This is an internal tracking route; its downstream HTTP redirect was not checked. No nofollow/ugc/sponsored token appears on that sampled anchor. This does not establish treatment of a future listing.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "A real relevant website and authenticated account are required by the visible posting route. Full review criteria were not exposed.",
+      "source_urls": [
+        "https://www.websitehunt.co/",
+        "https://www.websitehunt.co/websites/submit/create",
+        "https://www.websitehunt.co/websites/micromorts"
+      ],
+      "remaining_unknowns": [
+        "Acceptance of the user's app",
+        "Search indexing and ranking outcomes",
+        "Actual referral visits or conversions",
+        "Current submission price and moderation criteria",
+        "Tracking-route destination and redirect behavior"
+      ],
+      "next_step": "Check the authenticated posting price and review criteria before deciding whether to submit a relevant website.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 13,
+          "url": "https://websitehunt.co",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "Website discovery",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://websitehunt.co",
+        "recheck_attempts": [
+          {
+            "url": "https://websitehunt.co",
+            "method": "Public homepage opened with web tool",
+            "result": "Web tool reported the URL inaccessible."
+          },
+          {
+            "url": "https://www.websitehunt.co/",
+            "method": "Authorized Chrome read and network-enabled public HTTP GET",
+            "result": "Readable live catalog."
+          },
+          {
+            "url": "https://www.websitehunt.co/websites/submit/create",
+            "method": "Authorized Chrome read and public HTTP GET",
+            "result": "Redirects to /accounts/login/?next=/websites/submit/create."
+          },
+          {
+            "url": "https://websitehunt.co",
+            "method": "Network-enabled public HTTP GET",
+            "result": "HTTP 200; final URL https://www.websitehunt.co/; 72715 bytes saved."
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 13,
+      "url": "https://resource.fyi",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Curated resource/product launch",
+      "public_findings": "Public route says launch your own product free; Google/GitHub sign-in and curation.",
+      "price_or_free_condition": "Free launch stated; account/review required",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 13,
+      "url": "https://indielogs.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Recovered live official pages",
+      "mechanism": "Founder portfolio, project shelf and public journal",
+      "public_findings": "The root redirects to www.indielogs.com. Its current mechanism is a founder portfolio, project shelf and public journal. The claim/start links lead to an authentication page; it is not an automatic one-off directory placement.",
+      "price_or_free_condition": "Not verified from the homepage and authentication page. The footer link named Free tools is not a free-profile pricing statement.",
+      "outgoing_link_attributes": "Not checked on an actual published listing.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "Independent people publishing their own real projects and progress. Sign-in or account creation is required to start a founder portfolio.",
+      "source_urls": [
+        "https://www.indielogs.com/",
+        "https://www.indielogs.com/auth"
+      ],
+      "remaining_unknowns": [
+        "Acceptance of the user's app",
+        "Search indexing and ranking outcomes",
+        "Actual referral visits or conversions",
+        "Current profile/project costs",
+        "Moderation and published project link attributes"
+      ],
+      "next_step": "Check account and project costs. Use a founder portfolio only for real projects and useful progress notes.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 13,
+          "url": "https://indielogs.com",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "Founder community claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://indielogs.com",
+        "recheck_attempts": [
+          {
+            "url": "https://indielogs.com",
+            "method": "Public homepage opened with web tool",
+            "result": "Web tool reported the URL inaccessible."
+          },
+          {
+            "url": "https://www.indielogs.com/",
+            "method": "Authorized Chrome read and public HTTP GET",
+            "result": "Readable founder portfolio and project/journal homepage."
+          },
+          {
+            "url": "https://www.indielogs.com/auth",
+            "method": "Public HTTP GET of observed homepage link",
+            "result": "Sign in or create account page; no sign-in attempted."
+          },
+          {
+            "url": "https://indielogs.com",
+            "method": "Network-enabled public HTTP GET",
+            "result": "HTTP 200; final URL https://www.indielogs.com/; 27342 bytes saved."
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 13,
+      "url": "https://launched.io",
+      "checked_date": "2026-12-05",
+      "access_status": "Certificate failure; current service unverified",
+      "mechanism": "Startup directory claimed",
+      "public_findings": "Chrome reports a certificate common-name error; standard public HTTP independently reports a hostname mismatch for launched.io. No certificate warning was bypassed. The www fallback timed out. These observations do not prove the service is dead.",
+      "price_or_free_condition": "Not verified.",
+      "outgoing_link_attributes": "Not checked on an actual published listing.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "Not verified.",
+      "source_urls": [],
+      "remaining_unknowns": [
+        "Current official service status",
+        "Valid official submission destination",
+        "Eligibility, price, published links and outcomes"
+      ],
+      "next_step": "Wait for a valid official HTTPS destination, then verify current service and submission terms.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 13,
+          "url": "https://launched.io",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "Startup directory claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://launched.io",
+        "recheck_attempts": [
+          {
+            "url": "https://launched.io",
+            "method": "Public homepage opened with web tool",
+            "result": "Web tool reported the URL inaccessible."
+          },
+          {
+            "url": "https://launched.io/",
+            "method": "Authorized Chrome direct navigation",
+            "result": "Browser certificate common-name error; stopped without bypass."
+          },
+          {
+            "url": "https://launched.io/",
+            "method": "Network-enabled public HTTP GET with certificate validation",
+            "result": "Certificate hostname mismatch."
+          },
+          {
+            "url": "https://www.launched.io/",
+            "method": "Official www fallback web open and public HTTP GET",
+            "result": "Web tool inaccessible; HTTP request timed out."
+          },
+          {
+            "url": "https://launched.io",
+            "method": "Network-enabled public HTTP GET",
+            "result": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'launched.io'. (_ssl.c:1032)>"
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 13,
+      "url": "https://saasgrow.app",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "SaaS/build-in-public discovery",
+      "public_findings": "Public startup posts and submit route; review/fee not established.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 13,
+      "url": "https://firstusers.tech",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Early-adopter product discovery",
+      "public_findings": "Redirects to www; public startup/early-adopter offer and join route; submission fee not established.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 13,
+      "url": "https://indiehackerstacks.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Builder technology stacks",
+      "public_findings": "Real builder stack-sharing mechanism, requiring meaningful authentic stack information rather than an arbitrary app backlink.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 13,
+      "url": "https://insanelycooltools.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Parking shell observed",
+      "mechanism": "Parking shell; former tool-directory target",
+      "public_findings": "The root returns only a script redirect to /lander. That path returns a GoDaddy-hosted parking application shell (parking-lander assets and ap:parking marker), with no readable directory or submission content. This supports a parking-shell classification, not a verified current listing route or a conclusion that the domain cannot resolve.",
+      "price_or_free_condition": "Not verified; no directory submission price exposed.",
+      "outgoing_link_attributes": "Not checked on an actual published listing.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "No current tool-directory eligibility established.",
+      "source_urls": [
+        "https://insanelycooltools.com/",
+        "https://insanelycooltools.com/lander"
+      ],
+      "remaining_unknowns": [
+        "Rendered parking-page details",
+        "Whether there is an official successor",
+        "Any future directory relaunch"
+      ],
+      "next_step": "Hold this target outside the current submission queue until an official directory relaunch is verified.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 13,
+          "url": "https://insanelycooltools.com",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "Tool discovery claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://insanelycooltools.com",
+        "recheck_attempts": [
+          {
+            "url": "https://insanelycooltools.com",
+            "method": "Public homepage opened with web tool",
+            "result": "Web tool reported the URL inaccessible."
+          },
+          {
+            "url": "https://www.insanelycooltools.com/",
+            "method": "Alternate www homepage opened with web tool",
+            "result": "Web tool inaccessible."
+          },
+          {
+            "url": "https://insanelycooltools.com/",
+            "method": "Network-enabled public HTTP GET",
+            "result": "HTTP 200, 114-byte script redirect to /lander; no directory text."
+          },
+          {
+            "url": "https://insanelycooltools.com/lander",
+            "method": "Public HTTP GET of exact redirect path found in returned HTML",
+            "result": "HTTP 200 parking application shell referencing img1.wsimg.com/parking-lander assets."
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 13,
+      "url": "https://fastlaunch.io",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Product launches",
+      "public_findings": "Public tech/product launch and submit route; current fees not established.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 13,
+      "url": "https://internetisbeautiful.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Editorial website newsletter",
+      "public_findings": "Editorial Tally submission and separate Passionfroot advertising route. Publisher claims 21,400 subscribers, not independently verified.",
+      "price_or_free_condition": "Editorial selection; ad pricing not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 13,
+      "url": "https://producthubx.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Product/AI catalog",
+      "public_findings": "Public category and product submit route; current fees not established.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 13,
+      "url": "https://endors.me",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Product endorsements",
+      "public_findings": "Public product/endorsement and review route; current fees not established.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 13,
+      "url": "https://justgotfound.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Repurposed unrelated destination",
+      "public_findings": "Current fetched content was unrelated Indonesian casino/Samsung-style promotion. Exclude from app-directory prospects.",
+      "price_or_free_condition": "Not a suitable current app listing",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 13,
+      "url": "https://sites-plus.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Recovered live official pages",
+      "mechanism": "Human-edited general website directory",
+      "public_findings": "The root redirects to the www human-edited general directory. Its public category-specific submission page offers Regular, Premium and Featured listing types; rules distinguish priority review from ordinary review.",
+      "price_or_free_condition": "Regular is free. Premium is $5 and Featured is $12; the page labels each paid listing Unlimited with no monthly or yearly fee. Paid types receive priority review. Publication is not proven.",
+      "outgoing_link_attributes": "Not checked on an actual published listing.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "Family-friendly sites with quality content; made-for-ads sites are excluded. Appropriate category, spelling and grammar matter. Human review applies.",
+      "source_urls": [
+        "https://www.sites-plus.com/",
+        "https://www.sites-plus.com/submit?c=12",
+        "https://www.sites-plus.com/rules"
+      ],
+      "remaining_unknowns": [
+        "Acceptance of the user's app",
+        "Search indexing and ranking outcomes",
+        "Actual referral visits or conversions",
+        "Appropriate category and approval timing",
+        "Actual listing link rel attributes"
+      ],
+      "next_step": "Choose a relevant category and review its Regular free route. Record approval and inspect the published website link.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 13,
+          "url": "https://sites-plus.com",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "Website directory claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://sites-plus.com",
+        "recheck_attempts": [
+          {
+            "url": "https://sites-plus.com",
+            "method": "Public homepage opened with web tool",
+            "result": "Web tool reported the URL inaccessible."
+          },
+          {
+            "url": "https://www.sites-plus.com/submit?c=12",
+            "method": "Official search discovery followed by direct web page read",
+            "result": "Readable listing prices and conditions."
+          },
+          {
+            "url": "https://www.sites-plus.com/rules",
+            "method": "Direct official web page read",
+            "result": "Readable family-friendly, quality-content and review rules."
+          },
+          {
+            "url": "https://sites-plus.com",
+            "method": "Network-enabled public HTTP GET",
+            "result": "HTTP 200; final URL https://www.sites-plus.com/; 38999 bytes saved."
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 13,
+      "url": "https://racetoship.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Unresolved public access gap",
+      "mechanism": "Maker community claimed",
+      "public_findings": "No usable current official submission/pricing page recovered. Public HTTP timed out. This is an access/transport observation, not proof that the domain is dead, wrong or closed to submissions.",
+      "price_or_free_condition": "Not verified.",
+      "outgoing_link_attributes": "Not checked on an actual published listing.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "Not verified from current readable official content.",
+      "source_urls": [],
+      "remaining_unknowns": [
+        "Current service and official submission route",
+        "Eligibility and moderation",
+        "Free or paid listing conditions",
+        "Published sample link attributes",
+        "Acceptance, indexing and referral outcomes"
+      ],
+      "next_step": "Recheck the official site after the timeout and read current submission terms before selecting it.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 13,
+          "url": "https://racetoship.com",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "Maker community claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://racetoship.com",
+        "recheck_attempts": [
+          {
+            "url": "https://racetoship.com",
+            "method": "Public homepage opened with web tool",
+            "result": "Web tool reported the URL inaccessible."
+          },
+          {
+            "url": "https://racetoship.com/products/agensi-1777888280558",
+            "method": "Official sample discovered in search then opened directly",
+            "result": "Search exposed a public product entry, but direct web opening was inaccessible; its content is not treated as verified current submission terms."
+          },
+          {
+            "url": "https://racetoship.com",
+            "method": "Network-enabled public HTTP GET",
+            "result": "Public HTTP timed out."
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 13,
+      "url": "https://bulletin.so",
+      "checked_date": "2026-12-05",
+      "access_status": "DNS failure; current service unverified",
+      "mechanism": "Product discovery claimed",
+      "public_findings": "Root and www web opens were inaccessible. Network-enabled public HTTP could not resolve bulletin.so while many other target domains fetched successfully. No current official content was recovered. This is a measured DNS failure from this environment, not a global dead-domain finding.",
+      "price_or_free_condition": "Not verified.",
+      "outgoing_link_attributes": "Not checked on an actual published listing.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "Not verified.",
+      "source_urls": [],
+      "remaining_unknowns": [
+        "Current DNS and ownership status",
+        "Possible official successor",
+        "Submission terms, listing links and outcomes"
+      ],
+      "next_step": "Recheck public DNS and an official destination before considering this target.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 13,
+          "url": "https://bulletin.so",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "Product discovery claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://bulletin.so",
+        "recheck_attempts": [
+          {
+            "url": "https://bulletin.so",
+            "method": "Public homepage opened with web tool",
+            "result": "Web tool reported the URL inaccessible."
+          },
+          {
+            "url": "https://www.bulletin.so/",
+            "method": "Alternate www homepage opened with web tool",
+            "result": "Inaccessible."
+          },
+          {
+            "url": "https://bulletin.so/",
+            "method": "Network-enabled public HTTP GET",
+            "result": "Name resolution failed."
+          },
+          {
+            "url": "https://bulletin.so/",
+            "method": "Official-domain and exact-domain web search fallback",
+            "result": "No readable official submission or pricing page found; third-party directory claims were not used as current terms."
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 13,
+      "url": "https://coolpot.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Unresolved public access gap",
+      "mechanism": "Website discovery claimed",
+      "public_findings": "No usable current official submission/pricing page recovered. HTTP 406 Not Acceptable. This is an access/transport observation, not proof that the domain is dead, wrong or closed to submissions.",
+      "price_or_free_condition": "Not verified.",
+      "outgoing_link_attributes": "Not checked on an actual published listing.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "Not verified from current readable official content.",
+      "source_urls": [],
+      "remaining_unknowns": [
+        "Current service and official submission route",
+        "Eligibility and moderation",
+        "Free or paid listing conditions",
+        "Published sample link attributes",
+        "Acceptance, indexing and referral outcomes"
+      ],
+      "next_step": "Recheck through an ordinary public route if access becomes available. Eligibility and listing terms remain unverified.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 13,
+          "url": "https://coolpot.com",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "Website discovery claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://coolpot.com",
+        "recheck_attempts": [
+          {
+            "url": "https://coolpot.com",
+            "method": "Public homepage opened with web tool",
+            "result": "Web tool reported the URL inaccessible."
+          },
+          {
+            "url": "https://www.coolpot.com/",
+            "method": "Alternate www homepage opened with web tool",
+            "result": "Inaccessible."
+          },
+          {
+            "url": "https://coolpot.com/",
+            "method": "Official-domain and exact-domain web search fallback",
+            "result": "No usable current official terms page found; backlink spreadsheets were not used as evidence."
+          },
+          {
+            "url": "https://coolpot.com",
+            "method": "Network-enabled public HTTP GET",
+            "result": "HTTP 406 Not Acceptable."
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 13,
+      "url": "https://toolai.io",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "AI tool/article directory",
+      "public_findings": "Redirects to www; public submit AI tool/article route. Only relevant AI products; fees not established.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 13,
+      "url": "https://payoncealternatives.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Redirected to domain sale",
+      "mechanism": "Domain-sale redirect; former directory target",
+      "public_findings": "Network-enabled public HTTP follows the target to expireddomains.com/domain/payoncealternatives.com?utm_source=redi. The resulting page sells PayOnceAlternatives.com as a domain, rather than operating the software directory. An older indexed official homepage is not evidence of a current submission route.",
+      "price_or_free_condition": "No current listing price. Domain purchase pricing is unrelated to a software listing.",
+      "outgoing_link_attributes": "Not checked on an actual published listing.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "No current directory submission eligibility established.",
+      "source_urls": [
+        "https://payoncealternatives.com/",
+        "https://expireddomains.com/domain/payoncealternatives.com?utm_source=redi"
+      ],
+      "remaining_unknowns": [
+        "Whether the directory has an official successor",
+        "Any future relaunch; no current submission route verified"
+      ],
+      "next_step": "Remove this domain from the current directory submission queue. Reconsider only after a verified official directory relaunch or successor.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 13,
+          "url": "https://payoncealternatives.com",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "One-time-payment software discovery claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://payoncealternatives.com",
+        "recheck_attempts": [
+          {
+            "url": "https://payoncealternatives.com",
+            "method": "Public homepage opened with web tool",
+            "result": "Web tool reported the URL inaccessible."
+          },
+          {
+            "url": "https://payoncealternatives.com/",
+            "method": "Network-enabled public HTTP GET with normal redirects",
+            "result": "HTTP 200 at expired-domain sale page; saved body identifies this domain as for sale."
+          },
+          {
+            "url": "https://payoncealternatives.com",
+            "method": "Network-enabled public HTTP GET",
+            "result": "HTTP 200; final URL https://expireddomains.com/domain/payoncealternatives.com?utm_source=redi; 41847 bytes saved."
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 19,
+      "url": "https://crunchbase.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Company database",
+      "public_findings": "Company data and profile surface; business identity must be accurate; free claim/listing terms not established.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://stackshare.io",
+      "checked_date": "2026-12-05",
+      "access_status": "Unresolved public access gap",
+      "mechanism": "Technology-stack community claimed",
+      "public_findings": "No usable current official submission/pricing page recovered. HTTP 429 Too Many Requests. This is an access/transport observation, not proof that the domain is dead, wrong or closed to submissions.",
+      "price_or_free_condition": "Not verified.",
+      "outgoing_link_attributes": "Not checked on an actual published listing.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "Not verified from current readable official content.",
+      "source_urls": [],
+      "remaining_unknowns": [
+        "Current service and official submission route",
+        "Eligibility and moderation",
+        "Free or paid listing conditions",
+        "Published sample link attributes",
+        "Acceptance, indexing and referral outcomes"
+      ],
+      "next_step": "Recheck after the rate limit and verify current tool eligibility, submission route and listing terms.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 19,
+          "url": "https://stackshare.io",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "Technology-stack community claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://stackshare.io",
+        "recheck_attempts": [
+          {
+            "url": "https://stackshare.io",
+            "method": "Public homepage opened with web tool",
+            "result": "Web tool reported the URL inaccessible."
+          },
+          {
+            "url": "https://www.stackshare.io/",
+            "method": "Alternate www homepage opened with web tool",
+            "result": "Tool reports URL not accessible."
+          },
+          {
+            "url": "https://stackshare.io/add-tool",
+            "method": "Possible submission route opened with web tool; route not established from a readable page",
+            "result": "Tool reports URL not accessible."
+          },
+          {
+            "url": "https://stackshare.io",
+            "method": "Official-domain search for add a tool, tool submit, and pricing",
+            "result": "No usable official StackShare result returned."
+          },
+          {
+            "url": "https://stackshare.io",
+            "method": "Network-enabled public HTTP GET",
+            "result": "HTTP 429 Too Many Requests."
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 19,
+      "url": "https://g2.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Business software reviews",
+      "public_findings": "B2B software review/catalog mechanism, with product/vendor eligibility; no automatic free followed-link promise verified.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://f6s.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Recovered live official pages",
+      "mechanism": "Founder community and company profiles",
+      "public_findings": "F6S supports startup and company profiles in its founder community. Public membership is described as free. A sample IcarusTech profile displays a company website link and overview, while additional details prompt sign-in. These observations establish a profile mechanism, not acceptance of our product, indexing or referrals.",
+      "price_or_free_condition": "Homepage says joining is free; sample company profile says it is all free. Paid or specialized services and exact profile feature limits were not established.",
+      "outgoing_link_attributes": "Sample https://www.f6s.com/company/icarustech visibly links to icarusteam.space in the text extraction. The actual HTML/DOM rel attributes were not inspected, so follow/nofollow/ugc/sponsored is unknown. This is another company's profile.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "Terms require age 18 or older, real person and organization names, truthful information, and authority to represent an organization. An account is required to contribute content; current product-specific creation and moderation workflow was not tested.",
+      "source_urls": [
+        "https://www.f6s.com/",
+        "https://www.f6s.com/terms",
+        "https://www.f6s.com/company/icarustech"
+      ],
+      "remaining_unknowns": [
+        "Current company profile creation and moderation steps",
+        "Profile link rel attributes",
+        "Acceptance of the user's app",
+        "Indexing and actual referral outcomes"
+      ],
+      "next_step": "Check company-profile creation and moderation for a real startup represented by its authorized founder.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 19,
+          "url": "https://f6s.com",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "Startup community claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://f6s.com",
+        "recheck_attempts": [
+          {
+            "url": "https://www.f6s.com/",
+            "method": "Official www homepage opened with web tool",
+            "result": "Readable public homepage; free membership stated."
+          },
+          {
+            "url": "https://www.f6s.com/terms",
+            "method": "Official terms opened with web tool",
+            "result": "Readable terms updated May 14, 2026."
+          },
+          {
+            "url": "https://www.f6s.com/company/icarustech",
+            "method": "Sample public company profile opened with web tool",
+            "result": "Readable company overview and visible icarusteam.space website link; full page prompts remain."
+          },
+          {
+            "url": "https://f6s.com",
+            "method": "Network-enabled public HTTP GET",
+            "result": "HTTP Error 405: Not Allowed"
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 19,
+      "url": "https://whatlaunched.today",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Product launch directory",
+      "public_findings": "Public launch catalog and submission service. Separate paid bulk submission service checked.",
+      "price_or_free_condition": "Directory fee unverified; service 30+ $64,60+ $119.20,100+ $159.20 one-time discounted offers",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://alternativeto.net",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Community software alternatives",
+      "public_findings": "Crowdsourced app alternatives with community rules and product fit; not automatic editorial endorsement.",
+      "price_or_free_condition": "Free discovery surface; exact submission conditions unverified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://producthunt.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Product-launch community",
+      "public_findings": "Launch/discovery community; real product and authentic participation required. No guarantee of audience, acceptance or followed link.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://capterra.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "B2B software reviews",
+      "public_findings": "Eligible B2B product listing and review mechanism; exact vendor terms/prices unverified.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://topsaas.space",
+      "checked_date": "2026-12-05",
+      "access_status": "Recovered live official pages",
+      "mechanism": "Curated software directory and product launches",
+      "public_findings": "The www submission and pricing pages describe curated software launches. Current pricing qualifies a conflicting official blog search result that described free/dofollow generally: the current free plan explicitly uses nofollow. AI visibility and ranking claims are the operator's marketing claims, not outcome evidence.",
+      "price_or_free_condition": "Free: $0, manual review in 7–14 days, permanent listing and standard nofollow link. Verified Launch: $9 one-time promotional price, normally $15, stated review within 24 hours and claimed permanent followed link. Optional paid advertising is separate.",
+      "outgoing_link_attributes": "Actual other-company sample https://www.topsaas.space/products/cvarchitect identifies a Verified listing. Its Website anchor href=https://Cvarchitect.app has rel=\"noopener\" and no nofollow/ugc/sponsored token. The sampled product's own Free pricing label describes that product, not its TopSAAS listing plan. Payment history was not checked.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "SaaS, AI tools and open-source products with accurate URL, description, logo, screenshots and founder details; manual review. The indexed interactive form also stated Google sign-in before submitting; no sign-in was attempted.",
+      "source_urls": [
+        "https://www.topsaas.space/submit",
+        "https://www.topsaas.space/pricing",
+        "https://www.topsaas.space/products/cvarchitect"
+      ],
+      "remaining_unknowns": [
+        "Acceptance of the user's app",
+        "Search indexing and ranking outcomes",
+        "Actual referral visits or conversions",
+        "Final submission form and moderation",
+        "Free-plan sample HTML was not inspected"
+      ],
+      "next_step": "Assess the reviewed free listing as a nofollow discovery opportunity. Recheck terms before any launch or paid placement.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 19,
+          "url": "https://topsaas.space",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "SaaS directory claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://topsaas.space",
+        "recheck_attempts": [
+          {
+            "url": "https://topsaas.space",
+            "method": "Public homepage opened with web tool",
+            "result": "Web tool reported the URL inaccessible."
+          },
+          {
+            "url": "https://www.topsaas.space/submit",
+            "method": "Direct official web page read",
+            "result": "Readable requirements and launch options."
+          },
+          {
+            "url": "https://www.topsaas.space/pricing",
+            "method": "Followed official Pricing link and read page",
+            "result": "Explicit free nofollow and $9 Verified plan conditions."
+          },
+          {
+            "url": "https://topsaas.space",
+            "method": "Network-enabled public HTTP GET",
+            "result": "HTTP 200; final URL https://www.topsaas.space/; 55768 bytes saved."
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 19,
+      "url": "https://trustradius.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Verified business software reviews",
+      "public_findings": "Review/vendor catalog mechanism; product eligibility and review authenticity matter; free listing terms unverified.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://getapp.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Business software reviews",
+      "public_findings": "Software catalog/reviews; exact product eligibility and current vendor terms unverified.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://goodfirms.co",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Service/provider reviews",
+      "public_findings": "Mostly business service-provider reviews; appropriate only to a matching actual business, not a generic app profile.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://softwaresuggest.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Software/vendor catalog",
+      "public_findings": "Public Register Free/List Software route visible; full submission and editorial conditions not entered.",
+      "price_or_free_condition": "Free registration/list route stated; final terms unverified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://aidirectori.es",
+      "checked_date": "2026-12-05",
+      "access_status": "Recovered live official pages",
+      "mechanism": "AI tool catalog, directory database and separate paid submission service",
+      "public_findings": "The site combines its own AI tool catalog, a directory database, and a separate paid manual submission service. The linked Submit AI Tool page explicitly says the catalog listing itself is free. Paid package prices must not be mistaken for the price of this one catalog entry. The service's ranking, traffic and AI visibility promises are unverified marketing claims.",
+      "price_or_free_condition": "Own AI tool catalog: free listing stated. Separate manual submission packages currently display Starter $99 (30+ directories, no paid-directory fees), Pro $149 (60+, includes about $59 paid fees) and Premium $199 (100+, includes about $173 paid fees); one-time promotions from $149/$199/$249. No purchase was made.",
+      "outgoing_link_attributes": "Actual other-company sample https://www.aidirectori.es/ai-tools/postferry: Visit Postferry website anchor href=https://postferry.com/?ref=aidirectori.es&utm_source=aidirectori.es&utm_medium=referral&utm_campaign=directory_listing has no rel attribute in saved public HTML. No nofollow/ugc/sponsored token was present on that sampled anchor; listing plan and future treatment are unknown.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "Its own submission page asks for an AI tool website URL, then review/edit of extracted details. The paid submission service says it can also work for non-AI products. Final authentication and moderation were not tested.",
+      "source_urls": [
+        "https://www.aidirectori.es/",
+        "https://www.aidirectori.es/submit-ai-tool",
+        "https://www.aidirectori.es/pricing",
+        "https://www.aidirectori.es/ai-tools/postferry"
+      ],
+      "remaining_unknowns": [
+        "Acceptance of the user's app",
+        "Search indexing and ranking outcomes",
+        "Actual referral visits or conversions",
+        "Final catalog moderation and authenticated workflow",
+        "Sample listing provenance and plan",
+        "Third-party directory acceptance for service packages"
+      ],
+      "next_step": "Use the free own-catalog submission page when the product fits. Assess the paid multi-directory service separately.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 19,
+          "url": "https://aidirectori.es",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "AI directory claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://aidirectori.es",
+        "recheck_attempts": [
+          {
+            "url": "https://aidirectori.es",
+            "method": "Public homepage opened with web tool",
+            "result": "Web tool reported the URL inaccessible."
+          },
+          {
+            "url": "https://www.aidirectori.es/",
+            "method": "Public HTTP GET following official root redirect",
+            "result": "Readable homepage, service packages and tool catalog."
+          },
+          {
+            "url": "https://www.aidirectori.es/submit-ai-tool",
+            "method": "Direct web read and public HTTP GET of homepage-linked page",
+            "result": "Catalog listing explicitly free; distinct manual submission service."
+          },
+          {
+            "url": "https://www.aidirectori.es/pricing",
+            "method": "Public HTTP GET of homepage-linked pricing page",
+            "result": "Readable paid manual submission packages."
+          },
+          {
+            "url": "https://aidirectori.es",
+            "method": "Network-enabled public HTTP GET",
+            "result": "HTTP 200; final URL https://www.aidirectori.es/; 482270 bytes saved."
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 19,
+      "url": "https://saashub.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Software alternative catalog",
+      "public_findings": "Public free-submit-tool route and startup directory; actual product fit and review remain necessary.",
+      "price_or_free_condition": "Free submit stated; exact final terms unverified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://softwareadvice.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Recovered live official pages",
+      "mechanism": "Reviewed business software catalog and vendor programs",
+      "public_findings": "A free listing can be requested for a product that fits the site even without joining the Highly Qualified Leads program. Staff review category fit; the FAQ warns publication may take over six weeks. The current vendor CTA directs to a G2 add-product request, so the legacy FAQ and present route should be read together. Publication is reviewed, not guaranteed.",
+      "price_or_free_condition": "Official FAQ explicitly allows a free listing request for a good-fit product. Paid lead-generation programs are separate; no current public fee schedule for those was established.",
+      "outgoing_link_attributes": "Not checked on an actual published product listing.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "Real software product fitting site categories, truthful and verifiable product/vendor information, and product pricing information supplied for assessment. Exact current G2 submission form and final acceptance were not tested.",
+      "source_urls": [
+        "https://www.softwareadvice.com/vendor-listing-faq/",
+        "https://www.softwareadvice.com/vendors/",
+        "https://www.softwareadvice.com/product-listing-guidelines/",
+        "https://www.softwareadvice.com/community-guidelines"
+      ],
+      "remaining_unknowns": [
+        "Current G2 add-product form requirements and exact cross-marketplace publication behavior",
+        "Approved listing link rel attributes",
+        "Acceptance of the user's app",
+        "Indexing and referral outcomes"
+      ],
+      "next_step": "Check category fit and the current G2-bound vendor request route against the free-listing FAQ before submitting.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 19,
+          "url": "https://softwareadvice.com",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "Business software catalog claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://softwareadvice.com",
+        "recheck_attempts": [
+          {
+            "url": "https://www.softwareadvice.com/vendor-listing-faq/",
+            "method": "Official FAQ opened with web tool",
+            "result": "Readable public listing conditions, free request option and review timing."
+          },
+          {
+            "url": "https://www.softwareadvice.com/vendors/",
+            "method": "Official vendor page opened with web tool",
+            "result": "Readable; Get Your Product Listed now points to G2 add-product request."
+          },
+          {
+            "url": "https://www.softwareadvice.com/product-listing-guidelines/",
+            "method": "Official guideline route opened with web tool",
+            "result": "Returns Community Guidelines content with source URL https://www.softwareadvice.com/community-guidelines."
+          },
+          {
+            "url": "https://softwareadvice.com",
+            "method": "Network-enabled public HTTP GET",
+            "result": "HTTP Error 403: Forbidden"
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 19,
+      "url": "https://selecthub.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Recovered live official pages",
+      "mechanism": "Software selection platform and vendor profiles",
+      "public_findings": "SelectHub is a software selection and analyst research platform. Its homepage invites software sellers to claim their product profile. The linked claim route was inaccessible to the web tool. The site describes its selection service as free for buyers; this does not establish a free vendor listing.",
+      "price_or_free_condition": "Vendor listing price not verified. The homepage's free language concerns software buyers and should not be converted into a vendor-free claim.",
+      "outgoing_link_attributes": "Not checked on an actual published product listing.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "A genuine software vendor and product profile are relevant to the mechanism. Exact listing eligibility, claim verification, review and paid vendor program terms remain unverified.",
+      "source_urls": [
+        "https://www.selecthub.com/",
+        "https://www.selecthub.com/about/",
+        "https://pmo.selecthub.com/claim-your-product/"
+      ],
+      "remaining_unknowns": [
+        "Current claim form and vendor eligibility",
+        "Free or paid vendor listing conditions",
+        "Profile verification and moderation",
+        "Published product link rel attributes",
+        "Acceptance, indexing and referral outcomes"
+      ],
+      "next_step": "Verify the product claim workflow, vendor eligibility and listing price before adding this to a submission queue.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 19,
+          "url": "https://selecthub.com",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "Software selection catalog claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://selecthub.com",
+        "recheck_attempts": [
+          {
+            "url": "https://www.selecthub.com/about/",
+            "method": "Official About page opened with web tool",
+            "result": "Readable public description of analyst research and software selection."
+          },
+          {
+            "url": "https://www.selecthub.com/",
+            "method": "Official www homepage opened with web tool",
+            "result": "Readable homepage includes Claim your SelectHub profile link."
+          },
+          {
+            "url": "https://pmo.selecthub.com/claim-your-product/",
+            "method": "Official homepage-linked claim route opened with web tool",
+            "result": "Tool reports URL not accessible."
+          },
+          {
+            "url": "https://www.selecthub.com/seller-programs/",
+            "method": "Possible vendor program route opened with web tool; route not established from readable page",
+            "result": "Tool reports URL not accessible."
+          },
+          {
+            "url": "https://selecthub.com",
+            "method": "Network-enabled public HTTP GET",
+            "result": "HTTP Error 403: Forbidden"
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 19,
+      "url": "https://saasworthy.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Software/vendor catalog",
+      "public_findings": "List Product and vendor portal visible; exact cost and approval not established.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://startupstash.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Curated tool resources",
+      "public_findings": "Curated startup tools and get-featured route; publisher selection rather than guaranteed free listing.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://startupslab.site",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Startup launch catalog",
+      "public_findings": "Public Get Free Listing; separate sponsored placement.",
+      "price_or_free_condition": "Free listing stated; sponsor $29/15 days",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://wellfound.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Startup recruiting",
+      "public_findings": "Recruiting/company profile and free job-post route; only use for genuine company recruiting, not an arbitrary directory listing.",
+      "price_or_free_condition": "Free job post stated; hiring/business eligibility applies",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://brownbook.net",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Business listing/claim",
+      "public_findings": "Public free business listing, claim and profile route; maintain accurate entity data.",
+      "price_or_free_condition": "Free business listing stated; final conditions unverified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://peerlist.io",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Professional builder profiles/launchpad",
+      "public_findings": "Real professional profiles and project launchpad; authentic identity and artifact required.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://dev.to",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Developer publishing community",
+      "public_findings": "Publish useful technical material under community rules. A generic promotional link without contribution is not the product.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://hashnode.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Developer blogging",
+      "public_findings": "Public free blog route; useful original technical content required.",
+      "price_or_free_condition": "Free blog stated; custom/paid features separate",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://github.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Code and documentation hosting",
+      "public_findings": "Use for real code, documentation or a useful project; do not create junk repositories for links.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://gravatar.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Identity/profile links",
+      "public_findings": "Public free profile and verified links; authentic identity and relevant project.",
+      "price_or_free_condition": "Free profile stated",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://randomsaas.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Recovered live official pages",
+      "mechanism": "Digital product discovery directory",
+      "public_findings": "The homepage, pricing and a product detail page are live through ordinary public HTTP although the web tool could not read them. Submission redirects to login. Pricing FAQ says only Premium receives followed links; promotional sales, traffic and AI-answer claims were not independently established.",
+      "price_or_free_condition": "Free $0; FAQ says typically 30 days or longer, despite the card saying within 30 days. Premium is $19 per product once, stated 12-hour publication and permanent followed links. The free plan does not receive followed links according to the FAQ.",
+      "outgoing_link_attributes": "Actual other-company sample https://randomsaas.com/reconveil: Visit and Visit ReconVeil anchors point to https://reconveil.com?utm_source=randomsaas.com with rel=\"noopener\", with no nofollow/ugc/sponsored token. The sampled listing's plan/payment history was not verified; do not generalize this to free listings.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "SaaS, AI tools, software and other digital products. Pricing FAQ excludes crypto products, adult content and illegal products. Account is required by the submit redirect.",
+      "source_urls": [
+        "https://randomsaas.com/",
+        "https://randomsaas.com/pricing",
+        "https://randomsaas.com/submit",
+        "https://randomsaas.com/reconveil"
+      ],
+      "remaining_unknowns": [
+        "Acceptance of the user's app",
+        "Search indexing and ranking outcomes",
+        "Actual referral visits or conversions",
+        "Authenticated terms and moderation",
+        "Whether the sampled listing was Premium",
+        "Free review timing conflict"
+      ],
+      "next_step": "Assess the free listing with its long queue and absence of followed links. Confirm authenticated review terms before submitting.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 19,
+          "url": "https://randomsaas.com",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "SaaS discovery claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://randomsaas.com",
+        "recheck_attempts": [
+          {
+            "url": "https://randomsaas.com",
+            "method": "Public homepage opened with web tool",
+            "result": "Web tool reported the URL inaccessible."
+          },
+          {
+            "url": "https://randomsaas.com/pricing",
+            "method": "Public HTTP GET of homepage-linked pricing page",
+            "result": "Readable plan details and FAQ."
+          },
+          {
+            "url": "https://randomsaas.com/submit",
+            "method": "Public HTTP GET of homepage-linked submit route",
+            "result": "Redirects to /auth/login?next=%2Fsubmit."
+          },
+          {
+            "url": "https://randomsaas.com",
+            "method": "Network-enabled public HTTP GET",
+            "result": "HTTP 200; final URL https://randomsaas.com; 719147 bytes saved."
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 19,
+      "url": "https://rapidapi.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Recovered live official pages",
+      "mechanism": "API marketplace",
+      "public_findings": "RapidAPI is relevant only for a real API. Official docs describe free API addition, public or private visibility, and a Product Website link in the About tab. New API projects start private; public visibility requires terms acceptance and may require team administrator approval. A generic SaaS homepage alone does not establish API eligibility. No listing was created.",
+      "price_or_free_condition": "Official current overview says adding an API is free. Monetization is optional. Current payout docs charge 25% of payments through the API Hub, plus any applicable PayPal payout fees; older 20% claims are stale. Operating the API and paid consumption can create separate costs.",
+      "outgoing_link_attributes": "Official documentation describes a Product Website link, but no actual published listing HTML/DOM was inspected. Its rel attributes are unknown.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "Have a real API with endpoints and accurate documentation, select an appropriate category, configure the listing and visibility, and accept applicable terms. Provider creation uses a signed-in account.",
+      "source_urls": [
+        "https://docs.rapidapi.com/docs/what-is-rapidapi",
+        "https://docs.rapidapi.com/docs/add-api-getting-started",
+        "https://docs.rapidapi.com/docs/hub-listing-general-tab",
+        "https://docs.rapidapi.com/docs/payouts-and-finance"
+      ],
+      "remaining_unknowns": [
+        "The user's actual API readiness and category fit",
+        "Current provider terms in the authenticated workflow",
+        "Published listing link rel attributes",
+        "Acceptance, indexing and actual referral outcomes"
+      ],
+      "next_step": "Confirm that the product has a usable documented API. Check provider terms and public visibility approval before listing.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 19,
+          "url": "https://rapidapi.com",
+          "checked_date": "2026-12-05",
+          "access_status": "Limited public shell",
+          "mechanism": "API marketplace",
+          "public_findings": "Fetched API Hub JavaScript shell only. Requires a genuine API if used; listing rules and cost unverified.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://rapidapi.com",
+        "recheck_attempts": [
+          {
+            "url": "https://docs.rapidapi.com/docs/what-is-rapidapi",
+            "method": "Official current documentation opened with web tool",
+            "result": "Readable; adding an API is described as free."
+          },
+          {
+            "url": "https://docs.rapidapi.com/docs/add-api-getting-started",
+            "method": "Official documentation followed from prior page",
+            "result": "Readable provider project and login workflow."
+          },
+          {
+            "url": "https://docs.rapidapi.com/docs/hub-listing-general-tab",
+            "method": "Official documentation followed from prior page",
+            "result": "Readable website field and public/private visibility details."
+          },
+          {
+            "url": "https://docs.rapidapi.com/docs/payouts-and-finance",
+            "method": "Official current documentation opened with web tool",
+            "result": "Readable; 25% marketplace payment fee from November 15, 2025. Older /v2 search result showed 20% and was not used as current pricing."
+          },
+          {
+            "url": "https://rapidapi.com",
+            "method": "Network-enabled public HTTP GET",
+            "result": "HTTP 200; final URL https://rapidapi.com; 213913 bytes saved."
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 19,
+      "url": "https://microlaunch.net",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Product launch community",
+      "public_findings": "Public launch catalog; homepage claims 154 products and 2,134 daily visitors, not independently audited. Pricing unverified.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://betterlaunch.co",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Product launches",
+      "public_findings": "Public product launch and pricing route; amount not established.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://stackboo.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Reviewed product directory",
+      "public_findings": "Public free human-reviewed submit; separate sponsorship.",
+      "price_or_free_condition": "Free reviewed submit stated; sponsor $19/week",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://peerpush.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Product launch/discovery",
+      "public_findings": "Public launch surface and AI-readable claims; exact fees and indexing effects not established.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://twelve.tools",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Tool directory with reciprocal or paid routes",
+      "public_findings": "Public pricing explicitly requires homepage/footer backlink badge for the free plan; one followed link and 72-hour review. Paid Pro removes badge and offers priority.",
+      "price_or_free_condition": "Free with reciprocal badge; Pro $36 once, displayed promo $25.20 with FROGDR",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://theresanaiforthat.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Unresolved public access gap",
+      "mechanism": "AI tool directory claimed",
+      "public_findings": "No usable current official submission/pricing page recovered. HTTP 403 Forbidden. This is an access/transport observation, not proof that the domain is dead, wrong or closed to submissions.",
+      "price_or_free_condition": "Not verified.",
+      "outgoing_link_attributes": "Not checked on an actual published listing.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "Not verified from current readable official content.",
+      "source_urls": [],
+      "remaining_unknowns": [
+        "Current service and official submission route",
+        "Eligibility and moderation",
+        "Free or paid listing conditions",
+        "Published sample link attributes",
+        "Acceptance, indexing and referral outcomes"
+      ],
+      "next_step": "Read current official submission and pricing terms when public access becomes available. Confirm genuine AI-tool fit.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 19,
+          "url": "https://theresanaiforthat.com",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "AI tool directory claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://theresanaiforthat.com",
+        "recheck_attempts": [
+          {
+            "url": "https://theresanaiforthat.com",
+            "method": "Public homepage opened with web tool",
+            "result": "Web tool reported the URL inaccessible."
+          },
+          {
+            "url": "https://theresanaiforthat.com/submit/",
+            "method": "Possible submission route opened with web tool; route not established from readable page",
+            "result": "Tool reports URL not accessible."
+          },
+          {
+            "url": "https://theresanaiforthat.com",
+            "method": "Official-domain public search",
+            "result": "No usable official result returned."
+          },
+          {
+            "url": "https://theresanaiforthat.com",
+            "method": "Network-enabled public HTTP GET",
+            "result": "HTTP 403 Forbidden."
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 19,
+      "url": "https://linkcentre.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Generic website directory",
+      "public_findings": "Public Submit/Upgrade routes; exact free terms and approval not established.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://dropyoururl.app",
+      "checked_date": "2026-12-05",
+      "access_status": "Recovered live official pages",
+      "mechanism": "Shared product launch drop zone",
+      "public_findings": "A live shared product drop zone with permanent product boxes is described in public HTML. Detailed how-it-works and pricing FAQ say an unbadged free box stays, marked unverified. This qualifies the pricing introduction, which says a free box lasts as long as the badge is present. No followed-link promise was verified.",
+      "price_or_free_condition": "First drop $0. Badge provides verified status; detailed rules say an unbadged box remains unverified. Boosts: Day $4.25, Week $23.75, Month $74.55, Year $486.55, nonrenewing. Re-drop $4.25 or earned with 100 votes. Pricing copy has a badge-retention inconsistency, so confirm before relying on permanence.",
+      "outgoing_link_attributes": "Sample https://dropyoururl.app/p/standup returned HTTP 200 with a title and client shell only. No actual product website anchor was exposed in the saved HTML; rel attributes remain unknown.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "Only the maker's own real products; one box per product. Spam, scams and adult content are excluded. The acceptable-use policy was not fully read. Boosted products must add a domain ownership tag within 48 hours or the boost ends.",
+      "source_urls": [
+        "https://dropyoururl.app/",
+        "https://dropyoururl.app/pricing",
+        "https://dropyoururl.app/how-it-works",
+        "https://dropyoururl.app/p/standup"
+      ],
+      "remaining_unknowns": [
+        "Acceptance of the user's app",
+        "Search indexing and ranking outcomes",
+        "Actual referral visits or conversions",
+        "Actual product page link attributes after rendering",
+        "Badge-retention wording conflict",
+        "Final acceptable-use and account requirements"
+      ],
+      "next_step": "Resolve the badge-retention wording conflict and inspect a rendered product link before relying on permanence or link treatment.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 19,
+          "url": "https://dropyoururl.app",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "URL directory claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://dropyoururl.app",
+        "recheck_attempts": [
+          {
+            "url": "https://dropyoururl.app",
+            "method": "Public homepage opened with web tool",
+            "result": "Web tool reported the URL inaccessible."
+          },
+          {
+            "url": "https://dropyoururl.app/",
+            "method": "Public HTTP GET",
+            "result": "Readable live product catalog and navigation."
+          },
+          {
+            "url": "https://dropyoururl.app/pricing",
+            "method": "Public HTTP GET of homepage-linked page",
+            "result": "Readable free/boost prices and badge conditions."
+          },
+          {
+            "url": "https://dropyoururl.app/how-it-works",
+            "method": "Public HTTP GET of homepage-linked page",
+            "result": "Detailed rules say unbadged boxes remain marked unverified."
+          },
+          {
+            "url": "https://dropyoururl.app",
+            "method": "Network-enabled public HTTP GET",
+            "result": "HTTP 200; final URL https://dropyoururl.app; 20656 bytes saved."
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 19,
+      "url": "https://futuretools.io",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Editorial AI-tool discovery",
+      "public_findings": "Public AI-tool submit route; real AI utility and editorial acceptance required.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://listbulb.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Recovered live official pages",
+      "mechanism": "Editorially reviewed product discovery directory",
+      "public_findings": "The www pricing/FAQ pages and public catalog are readable. Every submission is editorially reviewed; paying does not guarantee approval. The free plan has both a badge and same-week voting condition. Until a listing is live, operator policy says links are nofollow.",
+      "price_or_free_condition": "Free $0: badge verification plus three same-week upvotes; stated 24–48-hour review and one followed link after verification/publication. QuickPass promotional $10.50, normally $15, excludes tax; skips badge/votes, stated six-hour review and two followed links. Featured promotional $21, normally $30, excludes tax; two-week placement and four claimed links during placement, then two. These are site claims, not ranking guarantees.",
+      "outgoing_link_attributes": "Actual other-company sample https://www.listbulb.com/tools/easylaunch says Badge Not verified. Its Visit anchor href=/go/easylaunch has rel=\"noopener nofollow\" in saved public HTML. The internal tracking route's downstream redirect was not followed. Bulb Boost sponsor anchors on that page separately use rel=\"noopener sponsored\".",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "A real working category-fit product, authenticated submission, editorial review. Free submit requires badge verification and upvoting three other products during the same week. No votes or submission were made.",
+      "source_urls": [
+        "https://www.listbulb.com/pricing",
+        "https://www.listbulb.com/faq",
+        "https://www.listbulb.com/tools/easylaunch"
+      ],
+      "remaining_unknowns": [
+        "Acceptance of the user's app",
+        "Search indexing and ranking outcomes",
+        "Actual referral visits or conversions",
+        "Final authenticated submission terms",
+        "Future listing attributes and redirect destination"
+      ],
+      "next_step": "Review the badge and three same-week upvote conditions before choosing the free route. Check final approval and link attributes.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 19,
+          "url": "https://listbulb.com",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "Product listing claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://listbulb.com",
+        "recheck_attempts": [
+          {
+            "url": "https://listbulb.com",
+            "method": "Public homepage opened with web tool",
+            "result": "Web tool reported the URL inaccessible."
+          },
+          {
+            "url": "https://www.listbulb.com/pricing",
+            "method": "Followed official Pricing link and read page",
+            "result": "Readable free conditions and current promotional paid prices."
+          },
+          {
+            "url": "https://www.listbulb.com/faq",
+            "method": "Followed official FAQ link and read page",
+            "result": "Readable editorial review, badge, three-upvote and link policy."
+          },
+          {
+            "url": "https://listbulb.com",
+            "method": "Network-enabled public HTTP GET",
+            "result": "HTTP 200; final URL https://listbulb.com; 279295 bytes saved."
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 19,
+      "url": "https://topai.tools",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "AI tool discovery",
+      "public_findings": "Public category and submit route; genuine AI product and current terms required.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://gitlab.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Code hosting",
+      "public_findings": "Redirects to about.gitlab.com; requires real project/code/documentation, not a fake backlink repository.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://capylaunch.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Reviewed product launches",
+      "public_findings": "Public free reviewed permanent listing claim and distinct sponsorship.",
+      "price_or_free_condition": "Free reviewed listing stated; sponsorship from $80/month",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://huggingface.co",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Machine-learning artifacts/community",
+      "public_findings": "Models, datasets and Spaces require genuine useful artifacts; not a general-purpose SaaS directory.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://smollaunch.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Product launch community",
+      "public_findings": "Public launch/category community; exact fee, review and final attributes unverified.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://shipnlaunch.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Recovered live official pages",
+      "mechanism": "Reviewed software launches and product discovery",
+      "public_findings": "The root redirects to a live www product launch directory. Official FAQ distinguishes reviewed free publication, paid launch priority and sponsorship. It explicitly does not guarantee rankings, traffic, backlinks, sales or AI recommendations. Its optional directory-submission service is a separate product.",
+      "price_or_free_condition": "Free Launch $0 after review. Modern free links are nofollow without a server-verified site badge; qualified badged free listings can receive followed links. Starter is $10 one-time and standard product links remain nofollow. Sponsorship uses sponsored attributes where appropriate. Separate directory submission service is $30 one-time, with no acceptance/backlink guarantee.",
+      "outgoing_link_attributes": "Actual other-company sample https://www.shipnlaunch.com/products/enterpricey: Visit and Visit website anchors point to https://enterpricey.com/?utm_source=shipnlaunch&utm_medium=referral with rel=\"noopener noreferrer nofollow\". The product's own free price label does not establish its launch plan. This observation is about that sample only.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "Useful SaaS, AI tools, developer tools, mobile apps, extensions, open-source projects, APIs, websites and side projects. Sign in, supply accurate product information and up to three categories, choose an available week, and pass review. Vote manipulation is prohibited.",
+      "source_urls": [
+        "https://www.shipnlaunch.com/faq",
+        "https://www.shipnlaunch.com/",
+        "https://www.shipnlaunch.com/products/enterpricey"
+      ],
+      "remaining_unknowns": [
+        "Acceptance of the user's app",
+        "Search indexing and ranking outcomes",
+        "Actual referral visits or conversions",
+        "The user's product review and badge verification",
+        "Current promotional checkout prices",
+        "Future listing plan and link behavior"
+      ],
+      "next_step": "Check available launch weeks and badge rules. Treat free, Starter and sponsored link policies separately.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 19,
+          "url": "https://shipnlaunch.com",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "Launch directory claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://shipnlaunch.com",
+        "recheck_attempts": [
+          {
+            "url": "https://shipnlaunch.com",
+            "method": "Public homepage opened with web tool",
+            "result": "Web tool reported the URL inaccessible."
+          },
+          {
+            "url": "https://www.shipnlaunch.com/faq",
+            "method": "Direct official web page read",
+            "result": "Readable eligibility, free/paid price, badge and nofollow/sponsored policy."
+          },
+          {
+            "url": "https://shipnlaunch.com",
+            "method": "Network-enabled public HTTP GET",
+            "result": "HTTP 200; final URL https://www.shipnlaunch.com/; 283949 bytes saved."
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 19,
+      "url": "https://mcp.so",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "MCP server registry",
+      "public_findings": "Relevant only if the app exposes a real useful MCP server; generic product links do not satisfy the mechanism.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://sideprojectors.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Project showcase/sale marketplace",
+      "public_findings": "Real side-project showcase and sale mechanism; product ownership and genuine marketplace purpose matter.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://starterstory.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Editorial business case-study database",
+      "public_findings": "Public case-study and email-gated material; not an automatic free app backlink.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    },
+    {
+      "source_number": 19,
+      "url": "https://index.dodopayments.com",
+      "checked_date": "2026-12-05",
+      "access_status": "Unresolved public access gap",
+      "mechanism": "Product index claimed",
+      "public_findings": "No usable current official submission/pricing page recovered. HTTP 429 Too Many Requests. This is an access/transport observation, not proof that the domain is dead, wrong or closed to submissions.",
+      "price_or_free_condition": "Not verified.",
+      "outgoing_link_attributes": "Not checked on an actual published listing.",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only. No accounts, sign-ins, votes, submissions, outreach or purchases.",
+      "eligibility": "Not verified from current readable official content.",
+      "source_urls": [],
+      "remaining_unknowns": [
+        "Current service and official submission route",
+        "Eligibility and moderation",
+        "Free or paid listing conditions",
+        "Published sample link attributes",
+        "Acceptance, indexing and referral outcomes"
+      ],
+      "next_step": "Recheck after the rate limit and verify index eligibility, submission terms and product-page links.",
+      "provenance": {
+        "original_observation": {
+          "source_number": 19,
+          "url": "https://index.dodopayments.com",
+          "checked_date": "2026-12-05",
+          "access_status": "Public fetch unsuccessful",
+          "mechanism": "Product index claimed",
+          "public_findings": "Fetch did not yield usable public content.",
+          "price_or_free_condition": "Not verified",
+          "outgoing_link_attributes": "Not verified on an actual approved listing",
+          "actual_referral_evidence": "Not available",
+          "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+          "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+        },
+        "recheck_supplement": "supplements/directory-rechecks.json",
+        "recheck_entry_url": "https://index.dodopayments.com",
+        "recheck_attempts": [
+          {
+            "url": "https://index.dodopayments.com",
+            "method": "Public homepage opened with web tool",
+            "result": "Web tool reported the URL inaccessible."
+          },
+          {
+            "url": "https://index.dodopayments.com/submit",
+            "method": "Possible submission route opened with web tool; route not established from readable page",
+            "result": "Tool reports URL not accessible."
+          },
+          {
+            "url": "https://index.dodopayments.com",
+            "method": "Official-domain public search",
+            "result": "No usable official result returned."
+          },
+          {
+            "url": "https://index.dodopayments.com",
+            "method": "Network-enabled public HTTP GET",
+            "result": "HTTP 429 Too Many Requests."
+          }
+        ],
+        "proof_directory": "work/seo-library-audit-2026-12-05/directory-rechecks/"
+      }
+    },
+    {
+      "source_number": 19,
+      "url": "https://sourceforge.net",
+      "checked_date": "2026-12-05",
+      "access_status": "Public homepage read",
+      "mechanism": "Software hosting and business software catalog",
+      "public_findings": "Real software project/vendor listing and distribution; specific eligibility, licensing and current listing terms need checking.",
+      "price_or_free_condition": "Not verified",
+      "outgoing_link_attributes": "Not verified on an actual approved listing",
+      "actual_referral_evidence": "Not available",
+      "selection_rule": "Use only if relevant to the actual app, with genuine identity/artifact/content and current platform eligibility. Verify submission terms and final published page.",
+      "action_taken": "Read only; no signup, submission, account creation, purchase or outreach."
+    }
+  ],
+  "recheck_integration": {
+    "checked_date": "2026-12-05",
+    "total_targets": 70,
+    "rechecked_targets": 22,
+    "untouched_targets": 48,
+    "baseline_snapshot": "work/seo-library-audit-2026-12-05/directory-rechecks/directory-ledger-before-integration.json",
+    "supplement": "supplements/directory-rechecks.json",
+    "field_mapping": {
+      "recovered_status": "access_status",
+      "findings": "public_findings",
+      "public_price_or_free_conditions": "price_or_free_condition",
+      "sample_listing_link_attributes": "outgoing_link_attributes",
+      "eligibility": "eligibility",
+      "source_urls": "source_urls",
+      "remaining_unknowns": "remaining_unknowns",
+      "checked_date": "checked_date",
+      "action_taken": "action_taken"
+    },
+    "next_step_mapping": "Explicit per-URL decisions in work/seo-library-audit-2026-12-05/directory-rechecks/integrate_directory_rechecks.py",
+    "original_status_counts": {
+      "Public homepage read": 48,
+      "Public fetch unsuccessful": 21,
+      "Limited public shell": 1
+    },
+    "current_status_counts": {
+      "Public homepage read": 48,
+      "Recovered live official pages": 13,
+      "Certificate failure; current service unverified": 1,
+      "Parking shell observed": 1,
+      "Unresolved public access gap": 5,
+      "DNS failure; current service unverified": 1,
+      "Redirected to domain sale": 1
+    }
+  }
+}

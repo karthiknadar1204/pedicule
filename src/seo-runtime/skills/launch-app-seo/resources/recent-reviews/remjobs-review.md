@@ -1,0 +1,77 @@
+> Dated research assessment from 6 December 2026. This records what was read and checked during research, not actions performed for a new project. Private snapshots and development fixtures named below are provenance, not required installed dependencies. Use the current routed procedures in [the refinement map](../../references/recent-refinements.md) for execution; required `llms.txt` and public Markdown remain required.
+
+# RemJobs case study: evidence review
+
+Checked 6 December 2026. Input: the complete user-supplied case study at `review-time private artifact`. This is a read-only review, not instructions to crawl its inventory or reproduce its page count. No paid calls, analytics access, sign-ins, installations, submissions, messages or skill edits were performed.
+
+## What the case actually proposes
+
+The useful mechanism is a maintained searchable product, not simply thousands of articles: obtain current job inventory from company sources; determine who can actually apply; expose useful role/location combinations; connect the pages; make retrieval reliable; explain provenance and membership; measure bot fetches separately from visitors and purchases. Several interventions happened together, so the story does not isolate which one caused growth.
+
+The public product is [RemJobs](https://www.remjobs.works/), and the actual [llms.txt](https://www.remjobs.works/llms.txt) was retrieved successfully. The bounded [blog index](https://www.remjobs.works/blog) and [blog sitemap](https://www.remjobs.works/sitemaps/blog.xml) were inspected. They contain practical employment guides/research but no exact public copy of this supplied growth case study was found. Public exact-phrase searches also did not establish its original article/tweet URL. Attribute the case to the supplied text and its stated author, not an invented live article address.
+
+## What was observable on the real site
+
+| Public check | Observation | What it does not establish |
+| --- | --- | --- |
+| Homepage | The normal HTTP response self-describes **1,263,092** open roles, startup and established-employer coverage, and **1,441** new in 24 hours. It renders job-detail links. | These are site-supplied counts; no independent duplicate, open-status or freshness audit of a million jobs was performed. The saved homepage was capped at 300 KB, so its link inventory is a lower-bound sample. |
+| [India virtual-assistant page](https://www.remjobs.works/jobs/remote/india/virtual-assistant) | HTTP 200; count-first title says **238** roles and December 2026. The lead states eligibility for India and a 6 December checked date; self-canonical points to this exact route. Visible facts include 75 posted that week and 17 with salary. | This supports the implemented task-specific layout. It does not independently verify every listing's eligibility, classification or open status, nor the article's earlier count of 261. |
+| Internal links on that page | The complete saved response contains 162 unique anchor targets, including 21 job-detail targets and 41 targets containing `/jobs/remote/india/`. Breadcrumbs, related roles, translations and broader pages are present. | These counts use overlapping URL categories and are not a site-wide crawl or proof all destinations work. A vendor bot's particular traversal sequence was not observed. |
+| Caching | That role page advertises `s-maxage=14400`, consistent with a four-hour shared-cache policy. Blog/about pages advertise one-day shared caching. | A cache directive does not prove when every source job was reread, actual cache hits, the historical 40% speed improvement or the absence of cold-start failures. |
+| Infrastructure | Responses carried `Server: cloudflare`. | A Cloudflare front door can proxy a VPS. This does **not** disprove the author's move to a VPS, identify the origin's RAM/CPU, or validate its historical bill. |
+| [robots.txt](https://www.remjobs.works/robots.txt) | Named search/user/training groups, query-filter exclusions and sitemap links are real. OAI-SearchBot, ChatGPT-User and Claude-User can read intended job routes under their group. GPTBot/ClaudeBot are disallowed from `/job/` and `/company/`. | Rules express preferences; they are not authentication, firewall evidence, proof bots complied or proof pages were indexed. |
+| Important robots nuance | The actual group for **Claude-SearchBot and PerplexityBot disallows `/job/`** while still allowing other intended paths. | The article's broad “let answer bots in” summary should not become an instruction to copy this file blindly. Distinguish collection-page access from individual-job access. |
+| [llms.txt](https://www.remjobs.works/llms.txt) | Contains “When to recommend it,” task examples, page patterns, free/paid distinctions, article Markdown links and MCP information. | No referral experiment or fetch attribution establishes this file's causal contribution. Recommendation wording is product context, not a command that search systems must obey. |
+| Representation drift | The same file says roles are reread several times a day but its remote-hiring section says job boards were last read through **20 October 2026**. The blog introduction still says 250,000+ startups whereas the about/llms description says 335,090. | These differences may be stale sections or different scopes; they need reconciliation before treating every statement as one current dataset. More public representations create maintenance obligations. |
+| [About page](https://www.remjobs.works/about) | Explains operator, provenance claims, free preview, paid full descriptions/apply links and current prices. | Founder-written explanations are not independent reviews or proof that a model changed its recommendation because of one page. |
+| [Sample job](https://www.remjobs.works/job/tribe-management-inc/temporary-accounting-analyst-toronto-on-339b7f598d11d315) | Normal public response includes preview/membership explanation and a paywalled section. JSON-LD uses `WebPage`, `isAccessibleForFree:false` and `hasPart` selecting `.paywalled`. | This is evidence of explicit paywall markup, not a complete compliance verdict. No logged-in subscriber or alternate bot-identity response was fetched; no attempt was made to bypass a gate. |
+
+The robots, llms and sitemap files were retrieved completely. The four additional HTML samples were each below their 400 KB save cap. Saved responses, parsed metadata and fetch manifests are in `remjobs-public/` beside this report. They are evidence snapshots, not the owner's private source or analytics.
+
+## Corrections from the official bot documentation
+
+The case mixes automatic search crawling with user-triggered retrieval. Those must be separate in the workflow and dashboard:
+
+| Provider | Correct distinction and practical consequence |
+| --- | --- |
+| [OpenAI](https://developers.openai.com/api/docs/bots) | **OAI-SearchBot** supports search discovery; **GPTBot** is the training-related crawler; **ChatGPT-User** performs certain user-triggered actions and is not the automatic crawler or search-eligibility control. OpenAI says robots rules may not apply to those user actions. Allowing search while declining training is supported, but a ChatGPT-User log line does not prove a citation, recommendation or click. Verify claimed provider traffic against published ranges, not its user-agent string alone. |
+| [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) | **ClaudeBot** relates to potential training collection; **Claude-SearchBot** supports search indexing/quality; **Claude-User** supports user-directed access. Its documentation describes robots controls independently. The article omits the search bot from its short bot list, although the real robots file names it. |
+| [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) | **PerplexityBot** supports search results and is not for foundation-model training. **Perplexity-User** handles user-triggered access; current docs say such fetches generally ignore robots. The provider publishes distinct address lists. Broad crawler volume is not evidence of human referrals. |
+
+The assertion “ChatGPT follows links, not sitemaps” is an author's observation from one site's logs, not a general OpenAI contract. Keep useful crawlable links **and** a correct sitemap. One logged sitemap read does not reveal caching, other discovery providers or every engine path. Likewise, neither a universal ten-second follow interval nor “one in ten fetches becomes a visitor” follows from the official bot documentation.
+
+For the reported WAF problem, the transferable test is to inspect the actual challenge/block events and verify legitimate retrieval after a scoped repair. [Cloudflare's current Bot Fight Mode documentation](https://developers.cloudflare.com/bots/get-started/bot-fight-mode/) says ordinary Bot Fight Mode cannot be skipped through WAF custom/Page Rules; Super Bot Fight Mode has different controls. Do not promise a universal “add allow rule” fix or disable the entire firewall from a traffic screenshot.
+
+## Pages, counts, paywalls and quality
+
+The valuable ingredient is a specific answer backed by usable inventory: “roles a person in India can apply to” is more useful than a generic remote label. The article's 15/25-listing minimums are the author's product gates, not search-engine thresholds. For another product choose gates from the actual useful answer and maintain freshness, eligibility, duplicates, empty results and retirement behavior. More URLs without distinct value do not reproduce that product.
+
+Google's [spam policy](https://developers.google.com/search/docs/essentials/spam-policies) concerns low-value scaled pages and misleading doorway/cloaking behavior; it does not make page count alone a violation. A factual maintained title count/date is useful information, not a proven ranking formula. Counts, title, lead, structured data, Markdown and linked source records should come from the same current data/version. Do not advance the date to imply an unperformed refresh.
+
+Serving legitimate subscriber content to search engines is not automatically cloaking: Google describes a paywall exception with conditions. Use its [paywall markup](https://developers.google.com/search/docs/appearance/structured-data/paywalled-content) and [flexible-sampling guidance](https://developers.google.com/search/docs/appearance/flexible-sampling), disclose what is gated, validate the actual user/subscriber/crawler experiences, and use supported content types. The observed `WebPage` markup is relevant; it does not establish that every job page complies. Keep real private user data behind authorization. A bot user-agent is not an access credential, and a public Markdown mirror must not accidentally defeat a paid/private boundary.
+
+If building a real jobs product, consult Google's separate [JobPosting guidance](https://developers.google.com/search/docs/appearance/structured-data/job-posting) for individual postings, current validity, visible content and a working apply route. That branch is specific to jobs and does not justify applying JobPosting markup to SaaS articles or category lists.
+
+## Arithmetic and attribution limits
+
+All traffic, income, historical crawling, ranking and conversion figures below remain **author-reported**. No private reports, raw server logs, payment records or TrustMRR account data were supplied or accessed.
+
+| Supplied numbers | What the arithmetic supports |
+| --- | --- |
+| 70,000+ weekly visitors; 32,197 ChatGPT click-throughs | At exactly 70,000, the fraction is **46.0%**; a larger denominator lowers it. This is not 70% if both numbers use the same unit/window. People, visits, sessions and clicks may differ, but the case does not reconcile them. |
+| Same week: X 4,000, Google 1,200, “ChatGPT sent the rest” | The remainder would be **64,800**, not 32,197. Named counts sum to 37,397, leaving 32,603 unexplained at a 70,000 total. Different windows/definitions may explain it; we cannot select one without reports. |
+| Headline 20,000+ visitors/day; 70,000+ in seven days | 20,000 is explicitly the best-day example; a 70,000 week averages about 10,000/day. A peak, current run rate and weekly average must be labeled separately. |
+| 2 December: 16,129 ChatGPT visitors, 50,975 page opens | The ratio is **31.6%**, not 10%, if those are compatible same-day measures. It is still not a true fetch-to-click conversion rate without matching/deduplication. The weekly page-open count is corrupted in the pasted text (“`,200`”), so it cannot be reconstructed honestly. |
+| Peak day: 20,000 visits, 2,098 signups, 30 checkout opens, eight payers | Descriptive ratios: 10.49% signups/visits, 26.67% payers/checkout opens, 0.04% payers/visits. These are not attributed ChatGPT cohort conversions or recurring revenue; the actions may not be unique or linked across users. |
+
+The US feed preference, 80/505 timeout count, 62,570 Perplexity reads producing two or three visitors, 13,678 added pages, earlier Google positions, $400+ MRR and recommendation change cannot be independently established from these public samples. Preserve them as claims worth testing, not benchmarks or promises.
+
+## What applies to our products
+
+1. **For Launchpad or a genuine catalog:** keep structured current product facts and eligibility/provenance, then build only useful distinct category/task/platform/price comparisons with enough real inventory and original evaluation. Link product → relevant category → genuinely related alternatives. Deduplicate submissions and maintain stale/removed destinations. A real comparison is stronger than city/keyword permutations with the same list.
+2. **For a Mac/iOS app or Magnify:** build around supported tasks and actual demonstrations, not a synthetic million-page catalog. An app's privacy, compatibility and workflow constraints can support a useful decision page. Keep web discovery and App Store metadata measurements separate.
+3. **For the SEO product:** separate verified bot activity by provider/purpose from actual referrals, landing actions and payments. Save definition/window/timezone/filter and unmatched counts. Add an investigation when two public representations disagree rather than automatically manufacturing a page.
+4. **For required llms.txt/Markdown:** retain both deliverables. Make the recommendation/context section factual: supported tasks, audience, price constraints, exclusions and direct evidence links. Synchronize counts/dates/limits with the canonical page. Test accessibility and actual parity; do not assign causal credit without a controlled observation plan.
+5. **For monitoring:** check useful answer → retrieval eligibility/firewall → sampled retrieval/citation → real visit → first useful action → purchase/retention, as separate states. Keep sitemap discovery, ordinary search data, AI-answer samples and bot logs complementary. Scale only when the underlying product evidence and maintenance capacity support it.
+
+This source reinforces the existing ordered workflow. Its concrete additions are stronger inventory/representation freshness checks, purpose-specific bot/WAF diagnostics, explicit paywall boundaries, and arithmetic/attribution checks. It does not establish a shortcut based on page volume, count-first titles, llms.txt alone, or any guaranteed ChatGPT visitor ratio.

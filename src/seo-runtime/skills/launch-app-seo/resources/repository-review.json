@@ -1,0 +1,676 @@
+{
+  "reviewed_on": "2026-12-05",
+  "scope": "Static inspection of the files identified in each record. No repository was installed or runtime tested. Historical prices and capabilities require current checks.",
+  "repositories": [
+    {
+      "name": "every-app/open-seo",
+      "source_numbers": [
+        38,
+        123
+      ],
+      "canonical_url": "https://github.com/every-app/open-seo",
+      "files_reviewed": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/every-app/open-seo/blob/main/README.md",
+          "extent": "Full README read by the root reviewer; dependency and cost sections rechecked here"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/every-app/open-seo/blob/main/LICENSE",
+          "extent": "Full text read",
+          "blob_sha": "d7d884f16474e989ff443e080f6e0d1ddb42c444"
+        }
+      ],
+      "what_it_does": "A complete SEO application with a UI, MCP server, and agent workflows for keyword research, rank tracking, competitors, backlinks, audits, and AI visibility. It is a data product rather than only a collection of prompts.",
+      "useful_methods": [
+        "Keep the data source behind an agent workflow explicit. An agent can reuse the same keyword or competitor evidence through MCP instead of relying on a prose estimate.",
+        "Compare the marginal cost and missing capability of the hosted product with the existing research tools before adding another dashboard."
+      ],
+      "actual_dependencies": [
+        "README requires DataForSEO credentials or a treg account for SEO data. Self hosting needs infrastructure; EveryApp uses the user’s Cloudflare account, while standalone Docker and Cloudflare paths use their own email and password accounts for teams and MCP clients.",
+        "The README describes optional Cloudflare Access or a private-network/authenticating-proxy deployment. These are documented deployment choices, not configurations created in this review."
+      ],
+      "cost_and_license": [
+        "The inspected LICENSE is MIT: copies or substantial portions must retain the copyright and permission notices, and the software is supplied without warranty. This software license does not pay for model usage, hosted services, data APIs, or third-party assets.",
+        "README advertises a hosted subscription at $10 per month and a 28% markup on DataForSEO requests. Self hosting pays DataForSEO directly and still has hosting and administration costs. The EveryApp path mentions Cloudflare’s $5 per month plan. These are repository-stated figures observed on 2026-12-05, not a checkout quote."
+      ],
+      "evidence_limits": [
+        "Static primary-source review only. Nothing was installed or executed, no account was connected, and no purchase, submission, outreach, or publication was performed.",
+        "README and license coverage only; application code, deployment docs, actual MCP tool schemas, billing, and accuracy of provider results were not audited.",
+        "The “alternative to Semrush and Ahrefs” label does not prove equivalent crawl coverage, backlink databases, historical depth, or metric definitions."
+      ],
+      "workflow_application": [
+        "At tool selection, document which existing research capability is missing and the provider calls required to fill it. Keep the existing publishing and measurement loop; use exported findings if a separate deployment would add no unique evidence."
+      ],
+      "remaining_gaps": [
+        "A future adoption review would need the exact relevant MCP operations, provider response fields, request prices, result coverage, and deployment-specific authentication. No adoption is needed to reuse the method."
+      ]
+    },
+    {
+      "name": "coreyhaines31/marketingskills",
+      "source_numbers": [
+        123
+      ],
+      "canonical_url": "https://github.com/coreyhaines31/marketingskills",
+      "files_reviewed": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+          "extent": "Full text read"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/coreyhaines31/marketingskills/blob/main/LICENSE",
+          "extent": "Full text read",
+          "blob_sha": "7c48dd638a9ebed49a8ef0c0c4eea90105381cdf"
+        },
+        {
+          "path": "skills/seo-audit/SKILL.md",
+          "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/seo-audit/SKILL.md",
+          "extent": "Full text read",
+          "blob_sha": "8e969c81b41f5ebc820de2ecd51a7c8ab85847c0"
+        },
+        {
+          "path": "skills/ai-seo/SKILL.md",
+          "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/ai-seo/SKILL.md",
+          "extent": "Full text read",
+          "blob_sha": "2869ca89116540ad34437c90888a9322553dc69d"
+        },
+        {
+          "path": "tools/SETUP.md",
+          "url": "https://github.com/coreyhaines31/marketingskills/blob/main/tools/SETUP.md",
+          "extent": "Full text read",
+          "blob_sha": "f3329ae178154382dfef98ab58d1e6d29f683b4f"
+        }
+      ],
+      "what_it_does": "A broad Agent Skills library of readable marketing procedures. The SEO portion gives audit and AI-visibility workflows; optional integrations and Node CLIs supply live data. Installing the Markdown alone does not connect any marketing account.",
+      "useful_methods": [
+        "Read one shared product, audience, and positioning document before research so SEO, copy, and conversion work use the same business facts.",
+        "Report each audit finding with evidence, impact, a concrete fix, and priority. Check raw and rendered output before declaring schema absent; a text-only fetch can strip JSON-LD or miss JavaScript output.",
+        "Separate being retrieved, cited, mentioned, and recommended. Keep a repeated prompt portfolio by engine, run date, and sample size; a single answer is an observation.",
+        "The connection guide starts with one chosen account, narrow permissions, a small read, and inspection of the provider response. This is a useful pattern for future authorized integrations."
+      ],
+      "actual_dependencies": [
+        "The skill text needs a compatible agent and appropriate browsing or supplied reports. Live GSC, GA4, provider, and visibility work needs the corresponding account, credential, or export.",
+        "SETUP.md describes optional dependency-free Node CLIs requiring Node 18 or later; its --env-file examples need Node 20.6 or later. Those CLI implementations were not read here.",
+        "Named SEO suites, hosted MCP products, and verified partners are alternatives, not mandatory dependencies. The README and skills disclose maintainer products and partners."
+      ],
+      "cost_and_license": [
+        "The inspected LICENSE is MIT: copies or substantial portions must retain the copyright and permission notices, and the software is supplied without warranty. This software license does not pay for model usage, hosted services, data APIs, or third-party assets.",
+        "Model usage and optional commercial SEO or AI-monitoring providers remain separate. The tool connection instructions are not evidence that any paid service is free."
+      ],
+      "evidence_limits": [
+        "Static primary-source review only. Nothing was installed or executed, no account was connected, and no purchase, submission, outreach, or publication was performed.",
+        "Fully read the named files, not every marketing skill, integration, or bundled reference. Partner capabilities, engine coverage, current pricing, and quoted vendor studies were not independently reproduced.",
+        "The AI skill correctly labels 40–60 words as a heuristic and warns against turning study percentages into forecasts. Its broader claims that non-Google engines reward llms.txt or machine-readable files still need direct provider evidence or a controlled local test.",
+        "Fixed title/description lengths, keyword placement, universal canonical rules, and locale recommendations in the audit are checklist defaults. Validate the page type and current official guidance rather than applying every item as a ranking requirement."
+      ],
+      "workflow_application": [
+        "Use shared product context and an evidence-based finding table in the existing research and QA stages. Add the retrieved/cited/mentioned/recommended distinction to measurement. Reuse only the specific procedure needed; an all-skills installation adds overlap."
+      ],
+      "remaining_gaps": [
+        "Reference files and optional CLI behavior remain outside this review. Any proposed provider or machine-readable-file experiment should state its actual consumer, success metric, and maintenance cost."
+      ]
+    },
+    {
+      "name": "AgriciDaniel/claude-seo",
+      "source_numbers": [
+        123
+      ],
+      "canonical_url": "https://github.com/AgriciDaniel/claude-seo",
+      "files_reviewed": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/AgriciDaniel/claude-seo/blob/main/README.md",
+          "extent": "Full text read"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/AgriciDaniel/claude-seo/blob/main/LICENSE",
+          "extent": "Full text read",
+          "blob_sha": "94fac7465f1e76414fc59f9fd97cdfd2105e030d"
+        },
+        {
+          "path": "skills/seo-geo/SKILL.md",
+          "url": "https://github.com/AgriciDaniel/claude-seo/blob/main/skills/seo-geo/SKILL.md",
+          "extent": "Full text read",
+          "blob_sha": "ad35b6ab21e9801087d896d4a6e369681a70cb86"
+        },
+        {
+          "path": "skills/seo/references/thinking-framework.md",
+          "url": "https://github.com/AgriciDaniel/claude-seo/blob/main/skills/seo/references/thinking-framework.md",
+          "extent": "Full file read; it delegates VALIDATE and ACT details to another reference that was not read",
+          "blob_sha": "560246b75282fbbdb1bfc356da18e82ba97dc03d"
+        },
+        {
+          "path": "scripts/gsc_query.py",
+          "url": "https://github.com/AgriciDaniel/claude-seo/blob/main/scripts/gsc_query.py",
+          "extent": "Selected source ranges read: 1–58, 117–195, and 255–315",
+          "blob_sha": "afb7907da523403493fa37c90bfccf0665f0d70d"
+        }
+      ],
+      "what_it_does": "A Claude Code SEO audit plugin combining specialist instructions with real Python crawling, rendering, Google API, reporting, and monitoring helpers. The current README describes 29 sub-skills and 20 agents, so counts in older posts are historical.",
+      "useful_methods": [
+        "Identify the upstream constraint before recommending content work. A rendering defect can explain both missing content and missing schema; an indexability problem can block downstream visibility.",
+        "Keep an assumption and dependency record for recommendations, and state how the proposed change can be checked.",
+        "The GEO skill distinguishes training crawlers from search discovery and user-triggered retrieval, gives llms.txt no citation-score weight, and requires unmeasured platforms to be labelled unmeasured.",
+        "The inspected GSC helper makes real read-only Search Analytics calls, paginates rows, and separately requests dimensionless site totals rather than assuming query-row sums equal property totals."
+      ],
+      "actual_dependencies": [
+        "README requires Claude Code, Python 3.11–3.14, Node on PATH for hooks, and a prepared browser runtime. Extensions involving MCP installation or Unlighthouse require Node 22 or later.",
+        "The inspected GSC source imports google-api-python-client and local authentication/property-resolution helpers, requesting webmasters.readonly scope. Live account access was not attempted.",
+        "DataForSEO and extensions such as SE Ranking, Profound, Bing, images, and PostHog are optional and have their own runtime, account, and data requirements."
+      ],
+      "cost_and_license": [
+        "The inspected LICENSE is MIT: copies or substantial portions must retain the copyright and permission notices, and the software is supplied without warranty. This software license does not pay for model usage, hosted services, data APIs, or third-party assets.",
+        "Claude plan or API usage is still a cost, especially for a parallel full-site audit. Optional provider and model services can add charges. FLOW material is separately described as CC BY 4.0; do not assume the MIT notice alone covers every imported work."
+      ],
+      "evidence_limits": [
+        "Static primary-source review only. Nothing was installed or executed, no account was connected, and no purchase, submission, outreach, or publication was performed.",
+        "Reviewed only the listed core files and selected GSC ranges; crawling, security hooks, report generation, all agents, extensions, and tests were not executed or exhaustively audited.",
+        "The GEO score’s category weights and passage bands are explicitly internal heuristics. They are not citation probabilities. Vendor correlations and the synthesis example saying mentions matter “3×” more do not establish a causal multiplier.",
+        "Claims such as a 10–15 minute audit and the project site’s reported clicks are author examples, not independently measured outcomes."
+      ],
+      "workflow_application": [
+        "Borrow upstream-cause diagnosis, explicit measurement gaps, and separate property totals from query analysis. Use the existing app audit and research tools to collect these facts before considering another runtime."
+      ],
+      "remaining_gaps": [
+        "A future use of a particular helper needs its full source and dependency review, version pinning, and a limited read against the intended property. The remaining synthesis reference and live visibility protocol were not read."
+      ]
+    },
+    {
+      "name": "zubair-trabzada/geo-seo-claude",
+      "source_numbers": [
+        84,
+        123
+      ],
+      "canonical_url": "https://github.com/zubair-trabzada/geo-seo-claude",
+      "files_reviewed": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/zubair-trabzada/geo-seo-claude/blob/main/README.md",
+          "extent": "Full README read by the root reviewer; requirements, flow, and scoring sections rechecked here"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/zubair-trabzada/geo-seo-claude/blob/main/LICENSE",
+          "extent": "Full text read"
+        },
+        {
+          "path": "scripts/citability_scorer.py",
+          "url": "https://github.com/zubair-trabzada/geo-seo-claude/blob/main/scripts/citability_scorer.py",
+          "extent": "Full source read by the root reviewer; scoring findings reused"
+        }
+      ],
+      "what_it_does": "A Claude Code GEO/SEO instruction pack with Python utilities, parallel specialist audits, scoring, reports, and agency prospect/proposal workflows.",
+      "useful_methods": [
+        "Keep raw findings for content, technical access, and authority separate before synthesis so a composite score cannot hide a blocking defect.",
+        "Use self-contained explanations with verifiable claims and source attribution as an editorial check. Keep browser access tests and bot-purpose checks distinct from the editorial score.",
+        "Monthly comparison reports can preserve a dated baseline and change history when their inputs and measurements are genuine."
+      ],
+      "actual_dependencies": [
+        "README requires Claude Code CLI, Git, and Python 3.10 or later. Its installer describes an isolated virtual environment; uv and Playwright screenshots are optional.",
+        "The reviewed scorer reads fetched or supplied text and applies hand weighted features such as word count, regex-detected facts, and question headings. It does not query a calibrated citation model or observe live answer-engine selection.",
+        "Prospect and proposal features store local CRM/report data outside the skill directory according to the README. They are irrelevant to a read-only content audit."
+      ],
+      "cost_and_license": [
+        "The inspected LICENSE is MIT: copies or substantial portions must retain the copyright and permission notices, and the software is supplied without warranty. This software license does not pay for model usage, hosted services, data APIs, or third-party assets.",
+        "Claude/model usage and optional browser or external data services remain separate. No service account, prospect database, proposal, or outreach was created."
+      ],
+      "evidence_limits": [
+        "Static primary-source review only. Nothing was installed or executed, no account was connected, and no purchase, submission, outreach, or publication was performed.",
+        "The claimed optimal 134–167 word range and composite 0–100 score are conventions in the source. They do not establish a Google rule or a measured probability of being cited.",
+        "A threefold brand-mention correlation cannot be converted into a forecast that adding mentions will triple citations. Platform-specific numerical claims need their original dated methods.",
+        "Scorer source inspection establishes what it computes, not predictive validity. No outputs were generated or compared against actual citations."
+      ],
+      "workflow_application": [
+        "Reuse the idea of a dated evidence report and clear passages in QA. Replace fixed word bands and uncalibrated platform scores with reader-task checks and separately observed citation samples."
+      ],
+      "remaining_gaps": [
+        "Other utilities and agent instructions, including the full crawler skill, remain outside the actual reading scope. An empirical calibration against a defined prompt set would be required before interpreting a score as predictive."
+      ]
+    },
+    {
+      "name": "TheCraigHewitt/seomachine",
+      "source_numbers": [
+        38,
+        123
+      ],
+      "canonical_url": "https://github.com/TheCraigHewitt/seomachine",
+      "files_reviewed": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/TheCraigHewitt/seomachine/blob/main/README.md",
+          "extent": "Full text read"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/TheCraigHewitt/seomachine/blob/main/LICENSE",
+          "extent": "Full text read",
+          "blob_sha": "04ae038b41d096b09474eec284ae56ac300d3c85"
+        },
+        {
+          "path": "data_sources/modules/content_length_comparator.py",
+          "url": "https://github.com/TheCraigHewitt/seomachine/blob/main/data_sources/modules/content_length_comparator.py",
+          "extent": "Source lines 1–200 read: fetch, extraction, statistics, and target-length rule",
+          "blob_sha": "4363ff3244010d4274d6dcc3ba8a6b7a3dc9899f"
+        },
+        {
+          "path": "data_sources/modules/seo_quality_rater.py",
+          "url": "https://github.com/TheCraigHewitt/seomachine/blob/main/data_sources/modules/seo_quality_rater.py",
+          "extent": "Source lines 1–155 and 221–341 read: defaults, weights, publishing threshold, length and keyword rules",
+          "blob_sha": "e7f05402a141985a15f74b780d1c7ad94c54b6e1"
+        },
+        {
+          "path": "data_sources/modules/dataforseo.py",
+          "url": "https://github.com/TheCraigHewitt/seomachine/blob/main/data_sources/modules/dataforseo.py",
+          "extent": "Source lines 1–155 read: credentials, HTTP client, and ranking request/extraction",
+          "blob_sha": "ae36a07fa005b992a43211f335c9a050141e1018"
+        }
+      ],
+      "what_it_does": "A Claude Code content workspace with context templates, research/write/rewrite commands, specialist agents, real Python analytics and SEO data clients, content analyzers, and optional WordPress publishing.",
+      "useful_methods": [
+        "Keep brand voice, examples, features, competitor context, keyword targets, and an internal-link map beside each brief. Separate research, drafts, rewrites, and published records.",
+        "Start refresh work with the existing page and performance evidence, preserve useful sections, and record before/after changes.",
+        "Use competitor pages to learn intent and missing information; the code demonstrates how to retain URLs and extraction counts alongside aggregate statistics."
+      ],
+      "actual_dependencies": [
+        "Claude Code with a subscription or separately billed Anthropic API account. README requires a DataForSEO account; the inspected client uses DATAFORSEO_LOGIN/PASSWORD and real paid provider endpoints.",
+        "README dependencies include Google API clients, requests/BeautifulSoup, NLP/readability libraries, and scikit-learn. GSC/GA4 need their own authorized credentials.",
+        "Optional WordPress publishing needs REST credentials plus a custom MU-plugin exposing Yoast fields. That mutation path was not reviewed or used."
+      ],
+      "cost_and_license": [
+        "The inspected LICENSE is MIT: copies or substantial portions must retain the copyright and permission notices, and the software is supplied without warranty. This software license does not pay for model usage, hosted services, data APIs, or third-party assets.",
+        "DataForSEO usage, model usage, and any hosting/CMS services are separate costs. No request was sent to a paid endpoint."
+      ],
+      "evidence_limits": [
+        "Static primary-source review only. Nothing was installed or executed, no account was connected, and no purchase, submission, outreach, or publication was performed.",
+        "The quality rater hardcodes a 2,000-word minimum, 2,500-word optimum, 1–2% primary-keyword density, prescribed link counts, and weighted category scores. These are implementation defaults, not validated ranking requirements.",
+        "The comparator defines optimal length as max(the observed 75th percentile, median × 1.2). That is a chosen rule, not an experimentally identified optimum. It fetches only the first ten supplied results, counts ASCII letter words, and silently skips individual extraction failures, which can bias comparisons.",
+        "The ranking client shown searches a returned item list and matches the domain by substring. Do not assume its reported position is a provider-defined organic rank without inspecting item types and rank fields.",
+        "The remaining modules and workflows were not exhaustively read. A script’s presence does not prove API compatibility, forecasting accuracy, or publishing success."
+      ],
+      "workflow_application": [
+        "Reuse context templates and the research → brief → draft → review → measured refresh sequence. Do not import mandatory word-count, keyword-density, or “add words to beat competitors” gates into the apps’ content standards."
+      ],
+      "remaining_gaps": [
+        "Before any future runtime use, review the exact data request, geography, language, rank definition, error coverage, and extraction quality. The WordPress path and other scoring modules remain untested."
+      ]
+    },
+    {
+      "name": "ericosiu/ai-marketing-skills",
+      "source_numbers": [
+        123
+      ],
+      "canonical_url": "https://github.com/ericosiu/ai-marketing-skills",
+      "files_reviewed": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/ericosiu/ai-marketing-skills/blob/main/README.md",
+          "extent": "Full text read"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/ericosiu/ai-marketing-skills/blob/main/LICENSE",
+          "extent": "Full text read",
+          "blob_sha": "e240731d3af23453c7db14127ee7545860f4a03b"
+        },
+        {
+          "path": "seo-ops/SKILL.md",
+          "url": "https://github.com/ericosiu/ai-marketing-skills/blob/main/seo-ops/SKILL.md",
+          "extent": "Full text read",
+          "blob_sha": "48696648fbe681fd20435feab18c2eaa8cec5df8"
+        },
+        {
+          "path": "seo-ops/README.md",
+          "url": "https://github.com/ericosiu/ai-marketing-skills/blob/main/seo-ops/README.md",
+          "extent": "Full text read",
+          "blob_sha": "424352145786fb35d1cb64c8d4a1c4ebaa814b2a"
+        },
+        {
+          "path": "seo-ops/content_attack_brief.py",
+          "url": "https://github.com/ericosiu/ai-marketing-skills/blob/main/seo-ops/content_attack_brief.py",
+          "extent": "Source ranges 1–88, 244–355, 410–463, and 528–650 read",
+          "blob_sha": "9e413d969751c82d125e3acc9c5aef6a73fb2a6a"
+        },
+        {
+          "path": "seo-ops/gsc_client.py",
+          "url": "https://github.com/ericosiu/ai-marketing-skills/blob/main/seo-ops/gsc_client.py",
+          "extent": "Source lines 1–186 read: authentication, requests, dimensions, and quick-win filter",
+          "blob_sha": "df18180d6cd2824ba503d5f09dad54bbd196575a"
+        }
+      ],
+      "what_it_does": "A broad marketing skills repository whose SEO Ops module includes actual Python GSC, Ahrefs, keyword scoring, trend, and content-brief code. Live gateway access is an optional account connection, separate from copying the files.",
+      "useful_methods": [
+        "Record each proposed playbook change with owner, affected page/query, baseline and candidate windows, sources, metrics, caveats, decision, and next change. Check seasonality, indexing lag, campaigns, and tracking changes before promotion.",
+        "Combine a content inventory, competitor gaps, business intent, and existing performance to make a reviewable opportunity queue.",
+        "Treat Impact × Confidence as a transparent prioritization rubric that a human can inspect and tune; retain its inputs instead of presenting only a 0–100 score."
+      ],
+      "actual_dependencies": [
+        "SEO scripts require Python and their dependencies. The inspected client uses Google OAuth credentials, a refresh token stored locally, webmasters.readonly scope, and the Search Console API.",
+        "Ahrefs keyword and competitor features require an authorized Ahrefs token and applicable paid API access. The inspected requests default to the US market.",
+        "Basic trend sources can work without keys according to the skill; X scanning uses Brave Search. The broad repository’s npx installation requires Node 22.20 or later, while manual copying does not.",
+        "Single Brain Gateway uses OAuth/device flow for connected services; it is not necessary to understand or selectively reuse the text or direct-client methods."
+      ],
+      "cost_and_license": [
+        "The inspected LICENSE is MIT: copies or substantial portions must retain the copyright and permission notices, and the software is supplied without warranty. This software license does not pay for model usage, hosted services, data APIs, or third-party assets.",
+        "Model, Ahrefs, Brave, connected service, and gateway costs are separate and were not quoted or purchased. The reviewed documents do not establish a universal free live-data tier."
+      ],
+      "evidence_limits": [
+        "Static primary-source review only. Nothing was installed or executed, no account was connected, and no purchase, submission, outreach, or publication was performed.",
+        "Impact and confidence are hand weighted from volume, CPC, intent labels, keyword difficulty, current average position, trend, and topic matches. Neither axis is a calibrated success probability or causal revenue estimate.",
+        "The source expression for keyword difficulty uses value or 50, so a legitimate numeric zero follows the fallback to 50. This is a static source observation, not a runtime test.",
+        "The function named find_decaying_pages actually compares query rows from an overlapping 28-day and 90-day window, normalizes totals by days, and iterates only queries present in the recent window. It can miss vanished queries and does not establish page-level decay or causation.",
+        "The GSC client performs one request per query call with a row limit; no pagination loop is present in the inspected method. Its quick-win positions are GSC average positions, not a live rank at a fixed location/device.",
+        "Only SEO Ops files listed here were read; the many unrelated marketing, video, outbound, and operations skills were not audited."
+      ],
+      "workflow_application": [
+        "Add the change/readback record to the existing measurement stage. Use page/query segments and complete, comparable windows; keep priority scores as suggestions and require editorial review even when code labels a path “AUTO”."
+      ],
+      "remaining_gaps": [
+        "Trend collection and telemetry implementation were not read or run. Future use would need a full review of the chosen script, complete result coverage, market settings, API prices, and a deliberate handling of missing versus zero values."
+      ]
+    },
+    {
+      "name": "nowork-studio/notfair-plugin",
+      "source_numbers": [
+        123
+      ],
+      "canonical_url": "https://github.com/nowork-studio/notfair-plugin",
+      "files_reviewed": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/nowork-studio/notfair-plugin/blob/main/README.md",
+          "extent": "Full README read by the root reviewer; current catalog, live-data, and release-boundary sections rechecked here"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/nowork-studio/notfair-plugin/blob/main/LICENSE",
+          "extent": "Full text read"
+        }
+      ],
+      "what_it_does": "A declarative marketing plugin with 46 focused skills and one OAuth-connected remote NotFair MCP. Current files describe SEO, GEO, analytics, ads, WordPress, Business Profile, and CRM workflows; provider capabilities depend on the connected workspace.",
+      "useful_methods": [
+        "Give each procedure a defined job, inputs, evidence requirements, and output instead of sending every task through a generic marketing prompt.",
+        "Inspect actual live capabilities and compare complete periods before reporting a diagnosis. Keep proposed account changes reviewable and verify the resulting state after any separately authorized mutation.",
+        "When a helper or integration is absent, use a supplied export and state coverage rather than implying a removed local feature still works."
+      ],
+      "actual_dependencies": [
+        "A compatible host can read the plain skill files. Live account work needs the remote NotFair MCP, browser OAuth, the selected NotFair workspace, and separately connected provider accounts.",
+        "The current README explicitly says the shared main release has no local helper programs, credential-file readers, automatic hooks, package installs, or local servers. This is a release claim checked in documentation, not an exhaustive code inventory.",
+        "The former local CMS helpers, crawler, calendar viewer, and direct CMS integrations were removed. The Next.js blog library is now a separate repository."
+      ],
+      "cost_and_license": [
+        "The inspected LICENSE is MIT: copies or substantial portions must retain the copyright and permission notices, and the software is supplied without warranty. This software license does not pay for model usage, hosted services, data APIs, or third-party assets.",
+        "The repository’s MIT license covers its files. The inspected README does not establish the current price of the hosted NotFair service or every connected provider; those terms would need checking before account use."
+      ],
+      "evidence_limits": [
+        "Static primary-source review only. Nothing was installed or executed, no account was connected, and no purchase, submission, outreach, or publication was performed.",
+        "Only README and license were read for this repository. Individual WORKFLOW files, declarative eval cases, remote MCP schemas, and actual provider operations were not audited.",
+        "OAuth connectivity and a list of supported products do not prove that a particular account has access, that every advertised operation is currently exposed, or that account writes succeeded."
+      ],
+      "workflow_application": [
+        "Borrow task-specific evidence and output templates if a real gap appears. Existing research tools and supplied reports can serve the same evidence requirements without another remote account connection."
+      ],
+      "remaining_gaps": [
+        "Exact relevant workflow files, remote permission scopes, service pricing, retention, and tool contracts remain to be reviewed only if adoption becomes useful."
+      ]
+    },
+    {
+      "name": "yaojingang/GEOFlow",
+      "source_numbers": [
+        123
+      ],
+      "canonical_url": "https://github.com/yaojingang/GEOFlow",
+      "files_reviewed": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/yaojingang/GEOFlow/blob/main/README.md",
+          "extent": "Full README read by the root reviewer; current features, governance, deployment, and licensing sections rechecked here"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/yaojingang/GEOFlow/blob/main/LICENSE",
+          "extent": "Current GNU Affero General Public License v3.0 text read by the root reviewer"
+        }
+      ],
+      "what_it_does": "A full Laravel content-operations application rather than a small skill pack. The README’s current 3.2.1 release describes knowledge ingestion, RAG, AI quality checks, topics, multi-site delivery, visibility sampling, queues, and human-assisted publishing.",
+      "useful_methods": [
+        "Preserve knowledge evidence, rule versions, original-text locations, review history, publication states, and result expiry alongside generated content.",
+        "Use an explicit draft/review/publish state and keep a receipt for distribution. Current platform-web distribution is described as a manual work order completed by an operator through a paired Chrome helper.",
+        "Keep source/competitor evidence with visibility samples and mark sampling dates. Separate generated recommendations, observed visibility, and actual clicks."
+      ],
+      "actual_dependencies": [
+        "README specifies Laravel/PHP 8.3 or later, PostgreSQL with pgvector, Redis, Node for frontend builds (CI uses Node 22), and production web/queue/scheduler processes.",
+        "Running content generation and embeddings requires configured model/provider services; hosting, domains, model calls, backups, and administration are still needed.",
+        "It describes WordPress REST, general HTTP delivery, hosted sites, a separate updater, and a Chrome helper. These integrations were not exercised."
+      ],
+      "cost_and_license": [
+        "The inspected current LICENSE is AGPL-3.0, not MIT. The README says earlier Apache-2.0 releases retain their original license, so rights depend on the exact revision being reused.",
+        "AGPL contains source-offer conditions for modified versions used over a network, in addition to distribution terms. This report records the license; it does not determine obligations for a proposed integration.",
+        "The README distinguishes free software licensing from servers, domains, model APIs, third-party services, and separately purchased support or commercial licensing."
+      ],
+      "evidence_limits": [
+        "Static primary-source review only. Nothing was installed or executed, no account was connected, and no purchase, submission, outreach, or publication was performed.",
+        "README and license only. No Laravel source, queue behavior, security controls, updater, browser extension, quality model, or visibility sampler was implementation-audited or run.",
+        "Automatic robots/sitemap/llms.txt generation is a documented feature, not evidence that llms.txt increases citations. Human or model quality scores do not prove downstream ranking or answer-engine inclusion.",
+        "Link pools, recommendation placements, and multi-site distribution require their own editorial and search-policy assessment; they do not create ranking credit by virtue of being first-party software features."
+      ],
+      "workflow_application": [
+        "Reuse the evidence/version/review/publication-receipt structure in the existing workflow. A separate multi-service publishing platform is unnecessary for learning those methods."
+      ],
+      "remaining_gaps": [
+        "A future deployment or code reuse would require an exact revision, relevant implementation review, operational budget, integration design, and a revision-specific license assessment."
+      ]
+    },
+    {
+      "name": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+      "source_numbers": [
+        123
+      ],
+      "canonical_url": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+      "files_reviewed": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills/blob/main/README.md",
+          "extent": "Full current canonical README read by the root reviewer; plan/trial and license wording rechecked here"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills/blob/main/LICENSE",
+          "extent": "Full text read",
+          "blob_sha": "9fc6a756254551135b7deeb7c274206bf874dc63"
+        },
+        {
+          "path": "skills/backlink-check/SKILL.md",
+          "url": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills/blob/main/skills/backlink-check/SKILL.md",
+          "extent": "Full skill read by the root reviewer"
+        },
+        {
+          "path": "skills/ai-visibility/SKILL.md",
+          "url": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills/blob/main/skills/ai-visibility/SKILL.md",
+          "extent": "Full skill read by the root reviewer"
+        }
+      ],
+      "what_it_does": "MIT-licensed Markdown workflows around Ryze’s remote connector for GSC, GA4, Google Ads keyword data, DataForSEO, and optional Ahrefs/Semrush. The old open-seo-mcp-skills pointer resolves to this canonical repository; the owner spelling is Adgent.",
+      "useful_methods": [
+        "Keep a reusable report procedure close to the data source and distinguish actual provider data from estimated competitor metrics.",
+        "Use backlink results to identify context and missing evidence, and keep AI referral traffic as a separate acquisition segment.",
+        "Record the current canonical repository and service contract so older “free” screenshots do not silently override current access terms."
+      ],
+      "actual_dependencies": [
+        "Live tools require a Ryze workspace, a plan or trial, permission for the chosen platforms, and the remote connector. Its Markdown can be read or reused without connecting the service.",
+        "GA4 and GSC analyses depend on the authorized property and the connector’s actual data scope. No remote tool, credential, or account was used in this review."
+      ],
+      "cost_and_license": [
+        "The inspected LICENSE is MIT: copies or substantial portions must retain the copyright and permission notices, and the software is supplied without warranty. This software license does not pay for model usage, hosted services, data APIs, or third-party assets.",
+        "The current canonical README explicitly requires a Ryze plan or trial for live connector tools. An older cached raw README described free access; the current canonical wording is the relevant access statement. Exact plan prices were not established."
+      ],
+      "evidence_limits": [
+        "Static primary-source review only. Nothing was installed or executed, no account was connected, and no purchase, submission, outreach, or publication was performed.",
+        "Static README/license and two named skill files only. The hosted server implementation, current tool contract, data completeness, and service accuracy were not audited.",
+        "The AI-visibility skill overstates GA4 AI-referral landing pages as the full set of pages assistants cite. Referrals measure attributed visits after a click; zero referrals does not mean zero mentions or citations.",
+        "GSC average position is an aggregate performance metric. It does not become a live fixed-location SERP rank merely because the workflow calls it rank tracking."
+      ],
+      "workflow_application": [
+        "Keep four separate measurement fields: observed answer citations, brand mentions/recommendations, AI referral visits, and downstream conversions. The existing measurement stack can hold them without adopting Ryze."
+      ],
+      "remaining_gaps": [
+        "If considered later, inspect the exact live request/response schema, limits, prices, and supported visibility methodology. Hosted workspace mention tracking was not examined."
+      ]
+    },
+    {
+      "name": "AgriciDaniel/claude-blog",
+      "source_numbers": [
+        123
+      ],
+      "canonical_url": "https://github.com/AgriciDaniel/claude-blog",
+      "files_reviewed": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/AgriciDaniel/claude-blog/blob/main/README.md",
+          "extent": "Full text read"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/AgriciDaniel/claude-blog/blob/main/LICENSE",
+          "extent": "Full text read",
+          "blob_sha": "c8d4819f3e1a3bc29ab4fae17adef5818efe951c"
+        },
+        {
+          "path": "pyproject.toml",
+          "url": "https://github.com/AgriciDaniel/claude-blog/blob/main/pyproject.toml",
+          "extent": "Full text read",
+          "blob_sha": "eb495bae546eaeb6653bef7c0a4b835015df63d3"
+        },
+        {
+          "path": "skills/blog-geo/SKILL.md",
+          "url": "https://github.com/AgriciDaniel/claude-blog/blob/main/skills/blog-geo/SKILL.md",
+          "extent": "Full text read",
+          "blob_sha": "1285d08e1db74c5790251c92c7387e769d50eb36"
+        },
+        {
+          "path": "skills/blog/references/blog-delivery-contract.md",
+          "url": "https://github.com/AgriciDaniel/claude-blog/blob/main/skills/blog/references/blog-delivery-contract.md",
+          "extent": "Full text read",
+          "blob_sha": "a047591c3b031502be75f0e0a8e45d737e00e52b"
+        },
+        {
+          "path": "scripts/ai_citation_score.py",
+          "url": "https://github.com/AgriciDaniel/claude-blog/blob/main/scripts/ai_citation_score.py",
+          "extent": "Source lines 1–135, 387–404, and 475–517 read: factor scoring, weights, and explicit non-calibration labels",
+          "blob_sha": "1d3c7fdfabdc34e199c560bc55a983c868900a06"
+        },
+        {
+          "path": "scripts/blog_preflight.py",
+          "url": "https://github.com/AgriciDaniel/claude-blog/blob/main/scripts/blog_preflight.py",
+          "extent": "Source ranges 253–377, 3261–3335, 3335–3500, and 3720–3812 read: artifact hashes, nonce, structured verdict, and gate dispatch",
+          "blob_sha": "b3f65f7681cf6eac0d1d7148392d8e35c4dc9465"
+        }
+      ],
+      "what_it_does": "A Claude Code content workflow with research, drafting, editorial review, formatting, rendering, multilingual work, and five delivery gates. It has real Python enforcement code alongside the prompts, rather than only a reviewer instruction.",
+      "useful_methods": [
+        "Bind review to the exact final Markdown, HTML, PDF, hero, and relevant assets using recorded hashes. A content edit after review requires a fresh render and review.",
+        "Use a structured verdict with required category scores, a matching nonce, a blocking decision, and an open-critical-issues list. The inspected code rejects mismatched or stale verdicts and dispatches gates sequentially.",
+        "Keep source-backed claims, factual currency, visual checks, image rights/attribution, and working links in the same delivery evidence record.",
+        "Its current blog-GEO skill asks for reader utility and supported self-contained claims without scoring section length, and explicitly labels its readiness numbers as internal heuristics."
+      ],
+      "actual_dependencies": [
+        "Claude Code and Python 3.11.5 or later. pyproject.toml declares core textstat/BeautifulSoup support, separate Google/API extras, and a presentation extra with Patchright, WeasyPrint, Markdown, Pillow, requests, and google-genai.",
+        "Strict visual delivery requires a working renderer. Optional Google integrations require authorized credentials; optional generated images and narration use paid model APIs.",
+        "The documented free image fallback queries Openverse and needs each selected asset’s actual license and attribution. The software’s MIT license does not license stock images."
+      ],
+      "cost_and_license": [
+        "The inspected LICENSE is MIT: copies or substantial portions must retain the copyright and permission notices, and the software is supplied without warranty. This software license does not pay for model usage, hosted services, data APIs, or third-party assets.",
+        "Claude usage is still billed through the user’s plan/API. Paid Gemini imagery/audio and optional provider services add cost. The README and delivery contract describe opt-in cost gates; no paid path was invoked.",
+        "The README flags a destructive uninstall behavior in v2.2.0 and recommends reviewed versions from v2.3.0 onward. This is a source-reported version caveat, not an installer execution test."
+      ],
+      "evidence_limits": [
+        "Static primary-source review only. Nothing was installed or executed, no account was connected, and no purchase, submission, outreach, or publication was performed.",
+        "Fully read the named text files and selected code ranges, not all 32 skills, five agents, the renderer, installer, analyzer, or networking code. Gate source inspection does not establish that a complete run succeeds.",
+        "The engine blend in ai_citation_score.py is explicitly 40% AI Overview, 35% Perplexity, and 25% ChatGPT, using count/metadata features. It sets calibrated_probability to false; the deprecated overall_probability alias must never be read as a probability.",
+        "A numeric reviewer threshold and exact-byte provenance prove adherence to that workflow’s checks, not factual truth or future rankings. The documented nonce protects freshness and casual forgery; it is not approval authentication against a process with the same user privileges.",
+        "Mandatory PDF and hero production are this product’s delivery contract, not SEO eligibility requirements."
+      ],
+      "workflow_application": [
+        "Borrow exact-artifact review freshness, a structured blocking factual verdict, source fidelity, asset attribution, and a small repair loop for final QA. Adapt the required outputs to the actual app publishing format instead of adding PDF or hero work solely to raise a score."
+      ],
+      "remaining_gaps": [
+        "The full analyzer, network validators, rendering behavior, paid-call enforcement, and every locale path remain untested. Any future adoption needs a reviewed revision and a representative local dry run within authorized scope."
+      ]
+    },
+    {
+      "name": "Illyism/seo-skills",
+      "source_numbers": [
+        38,
+        115,
+        156
+      ],
+      "canonical_url": "https://github.com/Illyism/seo-skills",
+      "files_reviewed": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/Illyism/seo-skills/blob/main/README.md",
+          "extent": "Full README read by the root reviewer; catalog and integration sections rechecked here"
+        },
+        {
+          "path": "LICENSE.md",
+          "url": "https://github.com/Illyism/seo-skills/blob/main/LICENSE.md",
+          "extent": "Full text read"
+        },
+        {
+          "path": "seo/linkdr/SKILL.md",
+          "url": "https://github.com/Illyism/seo-skills/blob/main/seo/linkdr/SKILL.md",
+          "extent": "Full skill read by the root reviewer"
+        },
+        {
+          "path": "seo/directory-submissions/SKILL.md",
+          "url": "https://github.com/Illyism/seo-skills/blob/main/seo/directory-submissions/SKILL.md",
+          "extent": "Full skill read by the root reviewer"
+        },
+        {
+          "path": "seo/honest-link-outreach/SKILL.md",
+          "url": "https://github.com/Illyism/seo-skills/blob/main/seo/honest-link-outreach/SKILL.md",
+          "extent": "Full text read"
+        },
+        {
+          "path": "seo/awesome-tools/SKILL.md",
+          "url": "https://github.com/Illyism/seo-skills/blob/main/seo/awesome-tools/SKILL.md",
+          "extent": "Full text read"
+        }
+      ],
+      "what_it_does": "An evolving instruction library combining SEO/content methods with optional commercial services, directory APIs, and MCP integrations. Counts in the earlier twelve-skill and later thirty-skill posts describe historical snapshots.",
+      "useful_methods": [
+        "Keep a directory manifest with eligibility, target audience, requested information, price, submission state, and verifiable receipt so a queued request is not reported as a live listing.",
+        "Qualify an exact relevant page and section before drafting an editorial request. Label guessed contacts and reject irrelevant placements.",
+        "Reuse the proof-library idea: store real first-party examples, benchmarks, and sourced product facts before making content claims.",
+        "The Awesome Tools instructions distinguish preview validation, saved submission, backlink verification, and actual publication. The same state separation is useful for any later authorized submission workflow."
+      ],
+      "actual_dependencies": [
+        "The files themselves need only a compatible agent. DataForSEO, Ahrefs, AI SEO Tracker, LinkDR, and Awesome Tools provide optional remote data or actions with separate accounts/contracts.",
+        "The inspected Awesome Tools skill describes a public JSON API, remote MCP, and page-specific WebMCP. Real submission sends contact/intake data and may send status email; it is not a read-only research operation.",
+        "No MCP connection, checkout, API submission, site backlink, outreach, or syndication was created."
+      ],
+      "cost_and_license": [
+        "The actual inspected software license is LICENSE.md and is MIT, with copyright/permission-notice retention and no warranty. A failed LICENSE lookup should not be interpreted as no license.",
+        "The LinkDR skill advertises contextual placement tiers of $180, $290, $400, and $520 for DR 30+, 40+, 50+, and 60+, with 20% add-ons described for listicle/site-approval options. These are source-stated service prices, not independent quality or ranking evidence.",
+        "The Awesome Tools skill advertises $49 Featured Launch and $149 Featured plus Newsletter Sponsor, plus tax. Its free path requires a regular followed backlink, DR 20, 30 referring domains, and 200 monthly visits or 100 keywords. Eligibility and prices can change.",
+        "Four free GSC tools are advertised in the README; their live behavior and limitations were not tested."
+      ],
+      "evidence_limits": [
+        "Static primary-source review only. Nothing was installed or executed, no account was connected, and no purchase, submission, outreach, or publication was performed.",
+        "Only the listed files were read. Automatic registry and 24-hour syndication claims were not runtime verified; a manifest or API response alone does not prove an indexed, useful placement.",
+        "The outreach skill suggests editorial fees, free Pro access, case studies, and third-site links as rewards, while claiming a direct reciprocal footprint is the problem. Changing the route of a compensated ranking-link arrangement does not validate it.",
+        "The claim that a ranking page or ten monthly visits makes a contextual link count immediately is unsupported. DR and traffic estimates are provider measures, not Google approval or guaranteed readership.",
+        "Google’s link-spam guidance covers links bought or exchanged for ranking credit. A paid or reciprocal directory path must be assessed as advertising/referral value with the appropriate link attributes, not sold as guaranteed ranking improvement."
+      ],
+      "workflow_application": [
+        "Borrow the evidence manifest, exact-page relevance check, and receipt states. Exclude paid ranking-link recommendations, indirect swap loopholes, fixed passage formulas, and unverified syndication promises from the apps’ organic process."
+      ],
+      "remaining_gaps": [
+        "Other skills, script implementations, live API contracts, price pages, directory quality, and actual syndication destinations were not audited. A future submission needs separate authorization for its real contact data and public changes."
+      ]
+    }
+  ]
+}

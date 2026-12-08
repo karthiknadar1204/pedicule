@@ -1,0 +1,79 @@
+{
+  "reviewed_on": "2026-12-06",
+  "visually_inspected_during_source_review": 9,
+  "private_analytics_verified": false,
+  "assets": [
+    {
+      "contentType": "image/webp",
+      "id": "3a3ed93fa66f6b64",
+      "kind": "image",
+      "name": "1*4qOA_90RgdiXJu330DbGIg.png",
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*4qOA_90RgdiXJu330DbGIg.png",
+      "reviewed_bytes_sha256": "97b2fbf1f01a8eb21fbf60b147b60e7e98c458af99669159411c9275cd653a10"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "b2d3bc74fe06ce47",
+      "kind": "image",
+      "name": "1*nuXGCdIUclkkJqiC3OdEVg.png",
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*nuXGCdIUclkkJqiC3OdEVg.png",
+      "reviewed_bytes_sha256": "b9e250c6fe6b2ca5eb93d5abe04e46a2ff0b0fe34dd52cf5a4df809b04d2ca03"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "e46d0c1c9c6859d9",
+      "kind": "image",
+      "name": "1*0FbZIGhMUU4w4jjoiKWuEw.png",
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*0FbZIGhMUU4w4jjoiKWuEw.png",
+      "reviewed_bytes_sha256": "e39c7cad75944d2310c53243a3a488910d35019855ef1c3c07715be44c7c44e7"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "9a1886f8c206d298",
+      "kind": "image",
+      "name": "1*vx-2BgHt2BsBg3RbnhPiqA.png",
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*vx-2BgHt2BsBg3RbnhPiqA.png",
+      "reviewed_bytes_sha256": "ffb256979f64f56440c3ce64e732aa7fb73257f0b185e8a91f505ebc07307d59"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "ed875ca95b4de3d1",
+      "kind": "image",
+      "name": "1*wBln1-pfr9c_4Ld9wfB75A.png",
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*wBln1-pfr9c_4Ld9wfB75A.png",
+      "reviewed_bytes_sha256": "746660699dbc0eac7cf813610cad50fc8df5dcfa86de78a69db485340dd20abd"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "bacb7aeb2f2038eb",
+      "kind": "image",
+      "name": "1*f6ZLIZHtpjQqnGqOcqEMeg.png",
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*f6ZLIZHtpjQqnGqOcqEMeg.png",
+      "reviewed_bytes_sha256": "ae80f78482429b9568f21ba898ffb7031aefe7c2ec866d6121713fd888d4b280"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "0438ba4eb4bf7e83",
+      "kind": "image",
+      "name": "1*9F3wQ5tTcMZtz-1L1AI6CA.png",
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*9F3wQ5tTcMZtz-1L1AI6CA.png",
+      "reviewed_bytes_sha256": "224183854fcd6148bd6a96125145ba92287b4dc2699c74f4b003d3bfe4815721"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "26fbcaa3a83184ca",
+      "kind": "image",
+      "name": "1*HYocFlYdiQXFHXGtK0YmmA.png",
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*HYocFlYdiQXFHXGtK0YmmA.png",
+      "reviewed_bytes_sha256": "d4798b15e1cc885048be3cdbb9b27b90d899fb54d9cdb78a2ee017d3f4ac6585"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "a3fde11e75a53440",
+      "kind": "image",
+      "name": "1*X8DU2BCrHLRD7Nl2r-RFvA.png",
+      "url": "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*X8DU2BCrHLRD7Nl2r-RFvA.png",
+      "reviewed_bytes_sha256": "b5eea90871f618290cd43862182aba7bf250857de442111f69530b752d56a471"
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+{
+  "version": 1,
+  "reviewed_on": "2026-12-06",
+  "records": [
+    {
+      "id": "microsoft",
+      "title": "Microsoft retail AI-discovery guide",
+      "reviewed_on": "2026-12-06",
+      "notes": [
+        "resources/recent-reviews/microsoft-review.md"
+      ],
+      "stages": [
+        3,
+        7,
+        8,
+        9,
+        11,
+        15,
+        17
+      ],
+      "procedures": [
+        "references/page-improvement-recipes.md",
+        "references/agent-readable-content.md"
+      ],
+      "plain_meaning_and_limit": "Crawled information, applicable feeds/APIs and the live journey; maintain real facts. Retail examples and commercial commentary are not universal model ranking rules.",
+      "public_source_urls": [
+        "https://about.ads.microsoft.com/en/blog/post/january-2026/from-discovery-to-influence-a-guide-to-geo",
+        "https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/from-discovery-to-influence-a-guide-to-aeo-and-geo.pdf",
+        "https://about.ads.microsoft.com/content/dam/sites/msa-about/global/common/content-lib/pdf/from-discovery-to-influence-a-guide-to-geo.pdf",
+        "https://aka.ms/ads/AeoGeo",
+        "https://schema.org/FAQPage",
+        "https://schema.org/dateModified",
+        "https://schema.org/SoftwareApplication",
+        "https://developers.google.com/search/docs/appearance/structured-data/software-app",
+        "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"
+      ],
+      "repeats_original_source": null
+    },
+    {
+      "id": "remjobs",
+      "title": "Inventory pages, freshness and reported AI traffic",
+      "reviewed_on": "2026-12-06",
+      "notes": [
+        "resources/recent-reviews/remjobs-review.md"
+      ],
+      "stages": [
+        3,
+        7,
+        8,
+        9,
+        11,
+        18
+      ],
+      "procedures": [
+        "references/page-improvement-recipes.md",
+        "references/crawler-access.md",
+        "references/measurement-and-panels.md"
+      ],
+      "plain_meaning_and_limit": "Useful task/eligibility pages, inventory lifecycle, deduplication and count/cache ownership. Reported traffic shares need matching units and periods.",
+      "public_source_urls": [
+        "https://www.remjobs.works/",
+        "https://www.remjobs.works/llms.txt",
+        "https://www.remjobs.works/blog",
+        "https://www.remjobs.works/sitemaps/blog.xml",
+        "https://www.remjobs.works/jobs/remote/india/virtual-assistant",
+        "https://www.remjobs.works/robots.txt",
+        "https://www.remjobs.works/about",
+        "https://www.remjobs.works/job/tribe-management-inc/temporary-accounting-analyst-toronto-on-339b7f598d11d315",
+        "https://developers.openai.com/api/docs/bots",
+        "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+        "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+        "https://developers.cloudflare.com/bots/get-started/bot-fight-mode/",
+        "https://developers.google.com/search/docs/essentials/spam-policies",
+        "https://developers.google.com/search/docs/appearance/structured-data/paywalled-content",
+        "https://developers.google.com/search/docs/appearance/flexible-sampling",
+        "https://developers.google.com/search/docs/appearance/structured-data/job-posting"
+      ],
+      "repeats_original_source": null
+    },
+    {
+      "id": "page-refresh",
+      "title": "Fifteen questions before changing a page",
+      "reviewed_on": "2026-12-06",
+      "notes": [
+        "resources/recent-reviews/checklist-comparison.md"
+      ],
+      "stages": [
+        5,
+        7,
+        8,
+        16,
+        18,
+        19
+      ],
+      "procedures": [
+        "references/page-improvement-recipes.md"
+      ],
+      "plain_meaning_and_limit": "One compact decision record covers all fifteen questions; unknown history is explicit and does not block correcting a confirmed wrong fact.",
+      "public_source_urls": [],
+      "repeats_original_source": null
+    },
+    {
+      "id": "internal-links",
+      "title": "Supervised internal-link pilot",
+      "reviewed_on": "2026-12-06",
+      "notes": [
+        "resources/recent-reviews/internal-linking-and-regex.md"
+      ],
+      "stages": [
+        5,
+        7,
+        8,
+        16,
+        18
+      ],
+      "procedures": [
+        "references/page-improvement-recipes.md"
+      ],
+      "plain_meaning_and_limit": "Read GSC plus actual source text; propose contextual links, exact revisions and rollback. Quotas and ranking bands are heuristics, not required link counts.",
+      "public_source_urls": [
+        "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+        "https://search.google.com/search-console/",
+        "https://support.google.com/webmasters/answer/17011165",
+        "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+        "https://support.google.com/webmasters/answer/7576553",
+        "https://support.google.com/webmasters/answer/7042828?hl=en",
+        "https://developers.google.com/search/updates"
+      ],
+      "repeats_original_source": null
+    },
+    {
+      "id": "question-filters",
+      "title": "Questions and five-word search queries",
+      "reviewed_on": "2026-12-06",
+      "notes": [
+        "resources/recent-reviews/query-filters.md"
+      ],
+      "stages": [
+        4,
+        5,
+        7,
+        14,
+        18
+      ],
+      "procedures": [
+        "references/query-filters.md",
+        "references/measurement-and-panels.md"
+      ],
+      "plain_meaning_and_limit": "Keep all twenty filter families and an explicit five-word variant. Match real intent and query/page pairs; word count is not AI attribution or a new-page instruction.",
+      "public_source_urls": [
+        "https://support.google.com/webmasters/answer/17011165",
+        "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+      ],
+      "repeats_original_source": null
+    },
+    {
+      "id": "clear",
+      "title": "CLEAR and repeated AI visibility measurement",
+      "reviewed_on": "2026-12-06",
+      "notes": [
+        "resources/recent-reviews/clear-and-source65.md",
+        "resources/recent-reviews/studies.md",
+        "resources/recent-reviews/crawl-and-measurement.md"
+      ],
+      "stages": [
+        6,
+        9,
+        13,
+        15,
+        18,
+        22
+      ],
+      "procedures": [
+        "references/measurement-and-panels.md",
+        "references/crawler-access.md"
+      ],
+      "plain_meaning_and_limit": "Use evidence categories with pass/problem/unknown states. Scores, freshness quotas and correlational studies do not supply private model weights; preserve surface and valid denominators.",
+      "public_source_urls": [
+        "https://x.com/acecreamu/status/2125234701912985928",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-",
+        "https://www.gartner.com/en/newsroom/press-releases/2026-03-09-gartner-sales-survey-finds-67-percent-of-b2b-buyers-prefer-a-rep-free-experience",
+        "https://www.forrester.com/press-newsroom/forrester-2026-the-state-of-business-buying/",
+        "https://clarity.microsoft.com/blog/ai-traffic-converts-at-3x-the-rate-of-other-channels-study/",
+        "https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/",
+        "https://ahrefs.com/blog/ai-overview-brand-correlation/",
+        "https://ahrefs.com/blog/mention-types-ai-visibility/",
+        "https://media.muckrack.com/documents/What_Is_AI_Reading__May_2026.pdf",
+        "https://muckrack.com/blog/how-we-built-what-is-ai-reading",
+        "https://muckrack.com/blog/what-is-ai-reading-october-2026",
+        "https://ahrefs.com/blog/how-stable-are-ai-citations/",
+        "https://developers.openai.com/api/docs/bots",
+        "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+        "https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/",
+        "https://vercel.com/blog/the-rise-of-the-ai-crawler",
+        "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt",
+        "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+      ],
+      "repeats_original_source": null
+    },
+    {
+      "id": "source065",
+      "title": "Recheck of the eight-image SEO checklist",
+      "reviewed_on": "2026-12-06",
+      "notes": [
+        "resources/recent-reviews/clear-and-source65.md"
+      ],
+      "stages": [
+        4,
+        5,
+        7,
+        15,
+        17,
+        18
+      ],
+      "procedures": [
+        "references/research-and-distribution-recipes.md",
+        "references/page-improvement-recipes.md"
+      ],
+      "plain_meaning_and_limit": "Original source065 remains one source. The eight-image recheck adds no independent causal proof; public GTM clues expose configuration, not private conversions.",
+      "public_source_urls": [
+        "https://x.com/acecreamu/status/2125234701912985928",
+        "https://www.googletagmanager.com/gtm.js?id=GTM-"
+      ],
+      "repeats_original_source": 65
+    },
+    {
+      "id": "cliputils",
+      "title": "Young-site Google and ChatGPT screenshots",
+      "reviewed_on": "2026-12-06",
+      "notes": [
+        "resources/recent-reviews/cliputils.md"
+      ],
+      "stages": [
+        5,
+        7,
+        14,
+        15,
+        17,
+        18,
+        22
+      ],
+      "procedures": [
+        "references/measurement-and-panels.md",
+        "references/page-improvement-recipes.md"
+      ],
+      "plain_meaning_and_limit": "Inspect brand-classifier mistakes and page/query mix; distinguish files from visitors, ordered outputs from recommendations and common shocks from edit effects.",
+      "public_source_urls": [
+        "https://grain.saltindex.com/how-a-young-site-gets-clicks-from-google-and-chatgpt-in-real-screenshots-7bc524f35238",
+        "https://support.google.com/webmasters/answer/17011259",
+        "https://support.google.com/webmasters/answer/17010961",
+        "https://support.google.com/webmasters/answer/7042828",
+        "https://support.google.com/webmasters/answer/17011364",
+        "https://support.google.com/webmasters/answer/9049606",
+        "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+        "https://developers.google.com/search/docs/fundamentals/how-search-works",
+        "https://help.openai.com/en/articles/12627856-publishers-and-developers-faq",
+        "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt",
+        "https://support.google.com/webmasters/answer/16984139",
+        "https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c",
+        "https://www.cliputils.com/",
+        "https://www.cliputils.com/tools/translate-video",
+        "https://www.cliputils.com/tools/translate-video-to-hindi",
+        "https://www.cliputils.com/pricing",
+        "https://www.cliputils.com/llms.txt"
+      ],
+      "repeats_original_source": null
+    },
+    {
+      "id": "ai-everywhere",
+      "title": "Full 62-family AI/SEO playbook classification",
+      "reviewed_on": "2026-12-06",
+      "notes": [
+        "resources/recent-reviews/ai-everywhere.md"
+      ],
+      "stages": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21
+      ],
+      "procedures": [
+        "references/page-improvement-recipes.md",
+        "references/backlinks-and-distribution.md",
+        "references/measurement-and-panels.md"
+      ],
+      "plain_meaning_and_limit": "All62 families and five stopped items remain assessed in supplied order. Useful methods survive; paid offers, fixed quotas, self-first verdicts and unsupported causality remain qualified.",
+      "public_source_urls": [
+        "https://developers.google.com/search/docs/essentials/spam-policies#link-spam",
+        "https://www.indexnow.org/faq",
+        "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl",
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+        "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+        "https://support.google.com/webmasters/answer/17010575",
+        "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+        "https://support.google.com/analytics/answer/10917952?hl=en",
+        "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+        "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
+        "https://developers.google.com/search/docs/appearance/structured-data/sd-policies",
+        "https://developers.google.com/search/updates",
+        "https://developers.google.com/search/docs/specialty/international/localized-versions",
+        "https://support.google.com/youtube/answer/141805?hl=en",
+        "https://help.x.com/en/rules-and-policies/authenticity",
+        "https://developers.facebook.com/documentation/instagram-platform/private-replies",
+        "https://support.google.com/contributionpolicy/answer/7400114?hl=en",
+        "https://polarrank.ai/",
+        "https://polarrank.ai/quiz",
+        "https://polarrank.ai/about",
+        "https://polarrank.ai/terms",
+        "https://polarrank.ai/llms.txt",
+        "https://modelcontextprotocol.io/specification/latest/server/tools"
+      ],
+      "repeats_original_source": null
+    },
+    {
+      "id": "algorithm",
+      "title": "Historical Google fields and current policy",
+      "reviewed_on": "2026-12-06",
+      "notes": [
+        "resources/recent-reviews/algorithm-claims.md"
+      ],
+      "stages": [
+        7,
+        8,
+        18,
+        19
+      ],
+      "procedures": [
+        "references/ranking-quality-and-recovery.md"
+      ],
+      "plain_meaning_and_limit": "Separate historical generated schemas, court evidence, current provider guidance, author inference and a local test. No automatic AI, new-site or arbitrary-threshold penalties.",
+      "public_source_urls": [
+        "https://hex.pm/api/packages/google_api_content_warehouse/releases/0.4.0",
+        "https://repo.hex.pm/tarballs/google_api_content_warehouse-0.4.0.tar",
+        "https://thecapitolforum.com/wp-content/uploads/2023/10/101823-USA-v-Google-PM.pdf#page=14",
+        "https://www.justice.gov/atr/media/1398866/dl",
+        "https://www.justice.gov/d9/2024-02/420260.pdf#page=84",
+        "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.CompressedQualitySignals.html",
+        "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrPQData.html",
+        "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityAuthorityTopicEmbeddingsVersionedItem.html",
+        "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNsrNsrData.html",
+        "https://www.google.com/search/howsearchworks/how-search-works/ranking-results/",
+        "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityNavboostCrapsCrapsData.html",
+        "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.IndexingSignalAggregatorAgeWeightedCoverageData.html",
+        "https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops",
+        "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.PerDocData.html",
+        "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.IndexingDocjoinerAnchorStatistics.html",
+        "https://support.google.com/webmasters/answer/2648487",
+        "https://developers.google.com/search/docs/ranking/ranking-systems-guide#exact-match-domain-system",
+        "https://developers.google.com/search/docs/essentials/spam-policies",
+        "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.QualityTimebasedDateUnreliability.html",
+        "https://support.google.com/webmasters/answer/7440203",
+        "https://google-api-content-warehouse.hexdocs.pm/0.4.0/GoogleApi.ContentWarehouse.V1.Model.IndexingEmbeddedContentRenderingOutputMetadata.html",
+        "https://developers.google.com/search/docs/ranking/ranking-systems-guide",
+        "https://developers.google.com/search/docs/appearance/title-link",
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      ],
+      "repeats_original_source": null
+    },
+    {
+      "id": "datasets",
+      "title": "Twelve dataset-publication hosts plus two extras",
+      "reviewed_on": "2026-12-06",
+      "notes": [
+        "resources/recent-reviews/datasets.md"
+      ],
+      "stages": [
+        7,
+        8,
+        17,
+        18
+      ],
+      "procedures": [
+        "references/dataset-publication.md",
+        "references/backlinks-and-distribution.md"
+      ],
+      "plain_meaning_and_limit": "Publish an original eligible licensed asset for its real audience; preserve identity/version/checksum, host moderation and links actually live. DR and dofollow claims are not guarantees.",
+      "public_source_urls": [
+        "https://x.com/i/article/2124819651326623744",
+        "https://x.com/asaio87/status/2125302713550262605",
+        "https://zenodo.org/uploads/new",
+        "https://help.zenodo.org/docs/deposit/create-new-upload/",
+        "https://about.zenodo.org/policies/",
+        "https://www.icpsr.umich.edu/sites/icpsr/manage-data/deposit/where-to-deposit-your-data",
+        "https://www.icpsr.umich.edu/sites/icpsr/posts/shared/openicpsr-in-transition",
+        "https://www.icpsr.umich.edu/sites/icpsr/manage-data/dmps-grants/data-submission-requirements",
+        "https://b2share.eudat.eu/",
+        "https://docs.eudat.eu/b2share/publication_workflow/overview/",
+        "https://www.eudat.eu/service-catalogue/b2share-0",
+        "https://dataverse.harvard.edu/",
+        "https://support.dataverse.harvard.edu/getting-started",
+        "https://support.dataverse.harvard.edu/harvard-dataverse-general-terms-use",
+        "https://huggingface.co/new-dataset",
+        "https://huggingface.co/docs/hub/en/datasets-cards",
+        "https://huggingface.co/content-policy",
+        "https://www.kaggle.com/datasets/new",
+        "https://www.kaggle.com/docs/datasets",
+        "https://www.kaggle.com/progression/datasets",
+        "https://www.dolthub.com/",
+        "https://www.dolthub.com/docs/products/dolthub/api/v2/database/",
+        "https://www.dolthub.com/docs/products/dolthub/cli/guides/table-imports/",
+        "https://public.tableau.com/app",
+        "https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_tableaupublic.htm",
+        "https://www.tableau.com/de-de/blog/how-use-your-author-profile",
+        "https://help.tableau.com/current/pro/desktop/en-us/public_faq.htm",
+        "https://huggingface.co/new-space",
+        "https://huggingface.co/docs/hub/en/spaces-sdks-static",
+        "https://huggingface.co/docs/hub/en/spaces-overview",
+        "https://app.datawrapper.de/create/chart",
+        "https://www.datawrapper.de/docs/seo",
+        "https://developers.google.com/search/blog/2022/01/robots-meta-tag-indexifembedded",
+        "https://www.wikidata.org/",
+        "https://www.wikidata.org/wiki/Special:NewItem",
+        "https://www.wikidata.org/wiki/Wikidata:Notability",
+        "https://www.wikidata.org/wiki/Help:QuickStatements#Limitations",
+        "https://pypi.org/",
+        "https://test.pypi.org/",
+        "https://docs.pypi.org/publishing/publishing-to-pypi/",
+        "https://docs.pypi.org/your-account/two-factor-authentication/",
+        "https://policies.python.org/pypi.org/Acceptable-Use-Policy/#advertising",
+        "https://help.zenodo.org/docs/deposit/manage-files/#modify-files-after-publication",
+        "https://help.zenodo.org/docs/deposit/manage-versions/",
+        "https://developers.zenodo.org/#representation",
+        "https://support.datacite.org/docs/consuming-citations-and-references",
+        "https://creativecommons.org/faq/",
+        "https://creativecommons.org/share-your-work/licensing-considerations/version4/",
+        "https://developers.google.com/search/docs/essentials/spam-policies#link-spam",
+        "https://observablehq.com/@observablehq/publishing",
+        "https://talk.observablehq.com/t/unlisted-notebooks-always-show-the-latest-version-cant-be-republished/10972/2",
+        "https://help.archive.org/help/uploading-a-basic-guide/"
+      ],
+      "repeats_original_source": 99
+    },
+    {
+      "id": "hardening",
+      "title": "Conditional six-part production-hardening branch",
+      "reviewed_on": "2026-12-06",
+      "notes": [
+        "resources/recent-reviews/hardening.md"
+      ],
+      "stages": [
+        9,
+        11,
+        12,
+        19
+      ],
+      "procedures": [
+        "references/technical-release-readiness.md"
+      ],
+      "plain_meaning_and_limit": "Inspect actual versions and unused routes before authorized changes. Verify tenant/auth/cache/fetch/webhook behavior with real scoped tests; no blanket SEO-triggered overhaul.",
+      "public_source_urls": [
+        "https://nextjs.org/docs/app/guides/authentication",
+        "https://www.rfc-editor.org/rfc/rfc5321#section-5.1",
+        "https://www.rfc-editor.org/rfc/rfc7505",
+        "https://better-auth.com/docs/reference/security",
+        "https://better-auth.com/docs/plugins/email-otp",
+        "https://better-auth.com/docs/concepts/rate-limit",
+        "https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+        "https://nodejs.org/api/fs.html#fsrealpathpath-options-callback",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+        "https://nextjs.org/docs/app/guides/json-ld",
+        "https://docs.dodopayments.com/developer-resources/webhooks",
+        "https://docs.stripe.com/webhooks",
+        "https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/",
+        "https://developers.cloudflare.com/waf/rate-limiting-rules/",
+        "https://www.rfc-editor.org/rfc/rfc6585#section-4"
+      ],
+      "repeats_original_source": null
+    },
+    {
+      "id": "aso",
+      "title": "App Store keyword and storefront research",
+      "reviewed_on": "2026-12-06",
+      "notes": [
+        "resources/recent-reviews/aso-and-source115.md"
+      ],
+      "stages": [
+        4,
+        10,
+        17,
+        18,
+        21
+      ],
+      "procedures": [
+        "references/research-and-distribution-recipes.md",
+        "references/native-and-specialist-branches.md"
+      ],
+      "plain_meaning_and_limit": "Use real user tasks, storefront/language and relevant search results. Autocomplete is not volume; rating counts are not a universal gate. Validate actual Apple fields and supported localization.",
+      "public_source_urls": [
+        "https://x.com/illyism/status/2123675279210242167",
+        "https://developer.apple.com/app-store/search/",
+        "https://developer.apple.com/app-store/product-page/",
+        "https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/",
+        "https://developer.apple.com/app-store/review/guidelines/#accurate-metadata",
+        "https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information/",
+        "https://appstoreconnect.apple.com/apps",
+        "https://developer.apple.com/app-store/product-page-optimization/",
+        "https://developer.apple.com/help/app-store-connect/create-product-page-optimization-tests/create-a-test/",
+        "https://raw.githubusercontent.com/Illyism/seo-skills/main/README.md",
+        "https://il.ly/blog/seo-skills"
+      ],
+      "repeats_original_source": null
+    },
+    {
+      "id": "source115",
+      "title": "Illyism skills and MCP catalogue recheck",
+      "reviewed_on": "2026-12-06",
+      "notes": [
+        "resources/recent-reviews/aso-and-source115.md"
+      ],
+      "stages": [
+        2,
+        9,
+        10,
+        15
+      ],
+      "procedures": [
+        "../seo-tooling-setup/references/illyism-catalog.md",
+        "../seo-tooling-setup/references/collector-evidence-contract.md"
+      ],
+      "plain_meaning_and_limit": "Retain all32 labels and four optional MCP services already mapped. Load chosen instructions, validate contracts and first reads; do not mass-install or equate a label with working access.",
+      "public_source_urls": [
+        "https://x.com/illyism/status/2123675279210242167",
+        "https://developer.apple.com/app-store/search/",
+        "https://developer.apple.com/app-store/product-page/",
+        "https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/",
+        "https://developer.apple.com/app-store/review/guidelines/#accurate-metadata",
+        "https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information/",
+        "https://appstoreconnect.apple.com/apps",
+        "https://developer.apple.com/app-store/product-page-optimization/",
+        "https://developer.apple.com/help/app-store-connect/create-product-page-optimization-tests/create-a-test/",
+        "https://raw.githubusercontent.com/Illyism/seo-skills/main/README.md",
+        "https://il.ly/blog/seo-skills"
+      ],
+      "repeats_original_source": 115
+    }
+  ],
+  "preservation": "Original156/2217/70 and earlier25 supplemental records are unchanged. These grouped later assessments include duplicates and are not a count of independent validated methods.",
+  "lookup": "scripts/recent_review_lookup.py"
+}

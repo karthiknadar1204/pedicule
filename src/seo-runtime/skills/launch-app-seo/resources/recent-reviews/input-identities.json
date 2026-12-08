@@ -1,0 +1,38 @@
+[
+  {
+    "source_id": "cliputils",
+    "bytes": 13757,
+    "lines": 171,
+    "sha256": "b02039ee2448507bb724fb8a8695e9f6551e88ebeb62393754473dd514b0a813"
+  },
+  {
+    "source_id": "ai-everywhere",
+    "bytes": 22380,
+    "lines": 485,
+    "sha256": "4d8be6414c8beee7d506f6f57a3e5396135141428f059a9cc5e25a3dee9f4a25"
+  },
+  {
+    "source_id": "algorithm",
+    "bytes": 44170,
+    "lines": 419,
+    "sha256": "2018253dd4049558203ec7c05219d936a16b9075d0f39e82cf04e21e86f5b038"
+  },
+  {
+    "source_id": "datasets",
+    "bytes": 11146,
+    "lines": 133,
+    "sha256": "7b5d55e39a98d147aa40c3fe05f668e414795fdff7aa8070e6f983b980bbf2a9"
+  },
+  {
+    "source_id": "hardening",
+    "bytes": 3571,
+    "sha256": "4d9465e79b32d09570ae5bf105a36754e8a3a16575234e6a0281448f7b8a3949",
+    "kind": "user-supplied-passage"
+  },
+  {
+    "source_id": "aso",
+    "bytes": 537,
+    "sha256": "593d0e78f1471474896cbdc66201d055d9102224c11a1e00b96554b9f0372d53",
+    "kind": "user-supplied-passage"
+  }
+]
