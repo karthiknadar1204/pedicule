@@ -1264,14 +1264,16 @@ test("current-policy changes need an opportunity mapped to the exact target and 
       },
     ],
   });
-  genericStore.saveOpportunities([
-    {
-      ...opportunity,
-      keywordIds: [],
-      customerQuestionIds: [genericSaved.customerQuestions[0].id],
-      contribution: genericContribution,
-    },
-  ]);
+  expect(() =>
+    genericStore.saveOpportunities([
+      {
+        ...opportunity,
+        keywordIds: [],
+        customerQuestionIds: [genericSaved.customerQuestions[0].id],
+        contribution: genericContribution,
+      },
+    ]),
+  ).toThrow("Generic visibility");
   expect(() =>
     validateSeoReviewOutput(
       {

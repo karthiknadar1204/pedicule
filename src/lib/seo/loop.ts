@@ -225,8 +225,14 @@ export async function runSeoToolLoop<T>({
         throw new SeoBudgetError(
           "The run's included model allowance has been used. Its activity is retained.",
         );
-      const final =
-        round === maxRounds || calls >= maxToolCalls - 1 || remaining === 1;
+      if (calls >= maxToolCalls)
+        throw new SeoBudgetError("The SEO run reached its tool-call limit.");
+      const completionAttempts = Math.min(
+        remaining,
+        maxRounds - round + 1,
+        maxToolCalls - calls,
+      );
+      const final = completionAttempts <= (mode === "review" ? 2 : 1);
       const available = tools.filter(
         (tool) => (!final || tool.finish) && (!tool.usesModel || remaining > 4),
       );
@@ -234,7 +240,7 @@ export async function runSeoToolLoop<T>({
         history.push({
           role: "user",
           content:
-            "The work budget is ending. Finish now with the actual collected evidence, checked candidate if available, and remaining limitations.",
+            "The work budget is ending. Finish now with the actual collected evidence, checked candidate if available, and remaining limitations. Any validation correction must stay within the remaining allowance.",
         });
       const response = await model({
         ownerId,
@@ -264,8 +270,7 @@ export async function runSeoToolLoop<T>({
           "The SEO model repeated a tool-call identifier. The run stopped.",
         );
       seenIds.add(call.callId);
-      if (++calls > maxToolCalls)
-        throw new SeoBudgetError("The SEO run reached its tool-call limit.");
+      calls++;
       let raw: unknown;
       try {
         raw = JSON.parse(call.arguments);

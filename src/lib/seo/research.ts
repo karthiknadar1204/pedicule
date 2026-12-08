@@ -70,6 +70,14 @@ export type SeoCustomerQuestionRecord = z.infer<
 >;
 export type SeoOpportunityRecord = z.infer<typeof seoOpportunityRecordSchema>;
 export type SeoResearchRecords = z.infer<typeof seoResearchRecordsSchema>;
+export type SeoChangeOption = {
+  opportunityId: string;
+  action: "improve" | "create" | "repair";
+  targetUrl: string;
+  buyerNeed: string;
+  contribution: string;
+  evidenceIds: string[];
+};
 const id = (kind: string, value: unknown) =>
   `${kind}_${createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 20)}`;
 function readableResearchEvidence(item: SeoEvidence) {
@@ -220,7 +228,15 @@ export function createSeoResearchStore({
           ...item,
           ...provenanceFor(item.sourceEvidenceIds, item.ownedPage),
         };
-        return { ...record, id: id("opportunity", record) };
+        const saved = { ...record, id: id("opportunity", record) };
+        if (
+          ["improve", "create", "repair"].includes(saved.kind) &&
+          !seoChangeOptions({ ...records, opportunities: [saved] }).length
+        )
+          throw new SeoResearchValidationError(
+            "A content opportunity needs a linked saved buyer question or keyword mapped to this exact owned page and a contribution answering that specific task. Save research records first and use their returned IDs. Generic visibility or engagement goals do not qualify; use research for an unresolved candidate.",
+          );
+        return saved;
       });
       if (
         new Set(
@@ -249,40 +265,72 @@ function topicWords(text: string) {
     ...new Set(text.toLocaleLowerCase("en").match(/[\p{L}\p{N}]{2,}/gu) ?? []),
   ].filter((word) => !topicStopWords.has(word));
 }
+const normalized = (value: string) =>
+  value.normalize("NFC").replace(/\s+/g, " ").trim();
+export function seoChangeOptions(
+  records: SeoResearchRecords,
+): SeoChangeOption[] {
+  return records.opportunities.flatMap((candidate) => {
+    const action = candidate.kind;
+    if (
+      (action !== "improve" && action !== "create" && action !== "repair") ||
+      !candidate.ownedPage
+    )
+      return [];
+    const targetUrl = candidate.ownedPage;
+    const buyerNeeds = [
+      ...records.customerQuestions
+        .filter(
+          (question) =>
+            candidate.customerQuestionIds.includes(question.id) &&
+            question.ownedPage === candidate.ownedPage,
+        )
+        .map((question) => question.question),
+      ...records.keywords
+        .filter(
+          (keyword) =>
+            candidate.keywordIds.includes(keyword.id) &&
+            keyword.ownedPage === candidate.ownedPage,
+        )
+        .map((keyword) => keyword.term),
+    ];
+    return [...new Set(buyerNeeds)].flatMap((buyerNeed) => {
+      const topics = topicWords(buyerNeed);
+      if (
+        !topics.length ||
+        !topics.some((topic) =>
+          topicWords(candidate.contribution).includes(topic),
+        )
+      )
+        return [];
+      return [
+        {
+          opportunityId: candidate.id,
+          action,
+          targetUrl,
+          buyerNeed,
+          contribution: candidate.contribution,
+          evidenceIds: candidate.sourceEvidenceIds,
+        },
+      ];
+    });
+  });
+}
 export function requireSeoOpportunityForBrief(
   brief: SeoPageBrief,
   evidenceIds: string[],
   records?: SeoResearchRecords,
 ) {
-  const normalized = (value: string) =>
-    value.normalize("NFC").replace(/\s+/g, " ").trim();
-  const opportunity = records?.opportunities.find((candidate) => {
-    if (
-      !["improve", "create", "repair"].includes(candidate.kind) ||
-      candidate.ownedPage !== brief.targetUrl ||
-      normalized(candidate.contribution) !== normalized(brief.contribution) ||
-      !candidate.sourceEvidenceIds.every((id) => evidenceIds.includes(id))
-    )
-      return false;
-    const questions = records.customerQuestions.filter(
-      (question) =>
-        candidate.customerQuestionIds.includes(question.id) &&
-        question.ownedPage === brief.targetUrl &&
-        normalized(question.question) === normalized(brief.buyerNeed),
+  const opportunity =
+    records &&
+    seoChangeOptions(records).find(
+      (candidate) =>
+        candidate.action === brief.action &&
+        candidate.targetUrl === brief.targetUrl &&
+        normalized(candidate.buyerNeed) === normalized(brief.buyerNeed) &&
+        normalized(candidate.contribution) === normalized(brief.contribution) &&
+        candidate.evidenceIds.every((id) => evidenceIds.includes(id)),
     );
-    const keywords = records.keywords.filter(
-      (keyword) =>
-        candidate.keywordIds.includes(keyword.id) &&
-        keyword.ownedPage === brief.targetUrl &&
-        normalized(keyword.term) === normalized(brief.buyerNeed),
-    );
-    const topics = topicWords(brief.buyerNeed);
-    return (
-      Boolean(questions.length || keywords.length) &&
-      topics.length > 0 &&
-      topics.some((topic) => topicWords(brief.contribution).includes(topic))
-    );
-  });
   if (!opportunity)
     throw new SeoResearchValidationError(
       "A content change requires a saved source-backed opportunity for this exact target URL. Match its contribution and a linked saved buyer question or keyword exactly in the brief, cite its source IDs, and describe the specific reader task. Generic visibility or engagement improvements do not qualify. Save the missing records, or finish with gather, observe or no_change.",

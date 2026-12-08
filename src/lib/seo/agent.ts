@@ -14,6 +14,7 @@ import { loadSeoRuntime, seoProcedureRequestSchema } from "./runtime";
 import { CURRENT_SEO_POLICY_VERSION } from "./workflow-policy";
 import {
   readableSeoRepositoryPath,
+  repositoryRoutes,
   verifySeoRepositoryFile,
 } from "./inventory";
 import { readSeoRepositoryBlob } from "./github";
@@ -22,6 +23,7 @@ import {
   seoKeywordInputSchema,
   seoCustomerQuestionInputSchema,
   seoOpportunityInputSchema,
+  seoChangeOptions,
 } from "./research";
 import { publicUrl, safePublicFetch } from "./network";
 import {
@@ -163,17 +165,64 @@ export function boundedStoredSeoEvidence(item: SeoEvidence): SeoEvidence {
           status: z.number(),
           text: z.string(),
           title: z.string().nullable().optional(),
+          description: z.string().nullable().optional(),
+          headings: z.array(z.string()).optional(),
           url: z.string().optional(),
         })
         .parse(JSON.parse(item.summary));
       summary = JSON.stringify({
         ...parsed,
-        text: parsed.text.slice(0, 2500),
+        text: parsed.text.slice(0, 2000),
+        title: parsed.title?.slice(0, 300),
+        description: parsed.description?.slice(0, 500),
+        headings: parsed.headings
+          ?.slice(0, 4)
+          .map((heading) => heading.slice(0, 100)),
         truncated: true,
       });
     } catch {}
   }
   return { ...item, summary };
+}
+function observedFactCandidates(evidence: SeoEvidence[]) {
+  const candidates = new Map<string, { text: string; evidenceIds: string[] }>();
+  let characters = 0;
+  for (const item of evidence.filter(productEvidence)) {
+    if (item.kind === "website" && item.url) {
+      const path = new URL(item.url).pathname;
+      if (
+        /\/(?:robots\.txt|(?:sitemap[^/]*\.(?:xml|txt))|llms(?:-full)?\.txt)$/i.test(
+          path,
+        )
+      )
+        continue;
+    }
+    const quotes = observedProductQuotes(item);
+    const orderedQuotes =
+      item.kind === "website"
+        ? [...quotes.slice(1), ...quotes.slice(0, 1)]
+        : quotes;
+    const excerpts = orderedQuotes
+      .flatMap((quote) =>
+        quote.length <= 600
+          ? [quote]
+          : quote.split(/(?<=[.!?])\s+(?=[\p{Lu}\p{N}])/u),
+      )
+      .filter((text) => text.length >= 12 && text.length <= 600)
+      .slice(0, 4);
+    for (const text of excerpts) {
+      const existing = candidates.get(text);
+      if (existing) {
+        if (!existing.evidenceIds.includes(item.id))
+          existing.evidenceIds.push(item.id);
+        continue;
+      }
+      if (candidates.size >= 12 || characters + text.length > 3500) continue;
+      candidates.set(text, { text, evidenceIds: [item.id] });
+      characters += text.length;
+    }
+  }
+  return [...candidates.values()];
 }
 export function seoInitialIntakeContext(input: SeoReviewInput) {
   let characters = 0;
@@ -185,8 +234,23 @@ export function seoInitialIntakeContext(input: SeoReviewInput) {
     evidence.push(bounded);
     characters += size;
   }
+  const writablePaths = input.source.repository.files
+    .filter((file) => file.mode === "100644" && isSeoWritePath(file.path))
+    .map((file) => file.path);
+  const routes = repositoryRoutes(input.source.repository.files).filter(
+    (route) => writablePaths.includes(route.repositoryPath),
+  );
   return {
     evidence,
+    factCandidates: observedFactCandidates(evidence),
+    repository: {
+      writablePaths: writablePaths.slice(0, 60),
+      routes: routes.slice(0, 30),
+      truncated:
+        input.source.repository.truncated ||
+        writablePaths.length > 60 ||
+        routes.length > 30,
+    },
     totalEvidence: input.intake?.evidence.length ?? 0,
     remainingEvidence: (input.intake?.evidence.length ?? 0) - evidence.length,
     coverage: input.intake
@@ -344,6 +408,7 @@ export function createSeoReviewTools({
         return observation(
           {
             evidence: items,
+            factCandidates: observedFactCandidates(items),
             nextCursor:
               cursor + items.length < stored.length
                 ? cursor + items.length
@@ -410,10 +475,18 @@ export function createSeoReviewTools({
           opportunities: z.array(seoOpportunityInputSchema).max(8),
         })
         .strict(),
-      execute: async ({ opportunities }) =>
-        observation({
-          opportunities: researchStore.saveOpportunities(opportunities),
-        }),
+      execute: async ({ opportunities }) => {
+        const saved = researchStore.saveOpportunities(opportunities);
+        const changeOptions = seoChangeOptions(researchStore.snapshot());
+        return observation({
+          opportunities: saved,
+          changeOptions: changeOptions.slice(0, 8),
+          changeOptionsTruncated: changeOptions.length > 8,
+          nextAction: changeOptions.length
+            ? "Choose one listed change option. Copy its exact targetUrl, buyerNeed and contribution into the brief, then use actual writable repository paths and literal observed facts."
+            : "No content change qualifies. Save a source-backed buyer task and linked opportunity, or finish with gather, observe or no_change.",
+        });
+      },
     }),
     tool({
       name: "read_search_cohort",
@@ -703,7 +776,10 @@ export function createSeoReviewTools({
         };
         const bounded = boundedStoredSeoEvidence(item);
         remember([bounded]);
-        return observation(bounded, [bounded]);
+        return observation(
+          { ...bounded, factCandidates: observedFactCandidates([bounded]) },
+          [bounded],
+        );
       },
     }),
     tool({
@@ -829,6 +905,23 @@ export function createSeoReviewTools({
           .map((item) => item.id);
         const [change, gather, observe, noChange] =
           seoModelReviewOutputSchema.shape.recommendation.options;
+        const changeOptions = seoChangeOptions(researchStore.snapshot()).slice(
+          0,
+          8,
+        );
+        const qualifiedChanges = changeOptions.map((option) =>
+          change.extend({
+            brief: change.shape.brief.extend({
+              action: z.literal(option.action),
+              targetUrl: z.literal(option.targetUrl),
+              buyerNeed: z.literal(option.buyerNeed),
+              contribution: z.literal(option.contribution),
+              writeScope: change.shape.brief.shape.writeScope.describe(
+                `Exact public content file paths. Existing writable choices include ${JSON.stringify(seoInitialIntakeContext(input).repository.writablePaths.slice(0, 20))}. New supported public paths remain allowed for a justified new page.`,
+              ),
+            }),
+          }),
+        );
         const uncertain = z.discriminatedUnion("kind", [gather, observe]);
         if (!productIds.length)
           return z
@@ -849,7 +942,7 @@ export function createSeoReviewTools({
                 .min(1)
                 .max(4000)
                 .describe(
-                  "Copy a verbatim excerpt of the observed public text or repository string literal. Only whitespace normalization is permitted. Never use provenance metadata or infer unsupported claims.",
+                  `Copy a verbatim excerpt of the observed public text or repository string literal. Only whitespace normalization is permitted. Never use provenance metadata or infer unsupported claims. Observed excerpt choices: ${JSON.stringify(observedFactCandidates([...collected.values()]))}`,
                 ),
               evidenceIds: z.array(z.enum(productIds)).min(1).max(12),
             }),
@@ -859,9 +952,11 @@ export function createSeoReviewTools({
           facts: facts.min(1),
           recommendation:
             input.skill.policyVersion === CURRENT_SEO_POLICY_VERSION &&
-            !researchStore.snapshot().opportunities.length
+            !qualifiedChanges.length
               ? noChange
-              : z.discriminatedUnion("kind", [change, noChange]),
+              : input.skill.policyVersion === CURRENT_SEO_POLICY_VERSION
+                ? z.union([...qualifiedChanges, noChange])
+                : z.discriminatedUnion("kind", [change, noChange]),
         });
         const limited = seoModelReviewOutputSchema.extend({
           facts,

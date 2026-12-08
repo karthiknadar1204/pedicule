@@ -193,6 +193,7 @@ test("the final round removes all tools except completion", async () => {
   const log = journal();
   const result = await runSeoToolLoop({
     ...base,
+    mode: "revision",
     tools: simpleTools(),
     journal: log,
     limits: { rounds: 2 },
@@ -867,8 +868,8 @@ test("a review repairs product citations using observed source IDs and returns a
   });
 });
 
-test("a low funded allowance reserves the final request and excludes nested model spending", async () => {
-  let remaining = 2;
+test("a low funded allowance reserves completion requests and excludes nested model spending", async () => {
+  let remaining = 3;
   const log = journal();
   const paid = defineSeoTool({
     name: "paid_research",
@@ -889,7 +890,7 @@ test("a low funded allowance reserves the final request and excludes nested mode
         false,
       );
       remaining--;
-      if (remaining === 1) return response("read");
+      if (remaining === 2) return response("read");
       expect(request.final).toBe(true);
       expect(request.tools.map((tool) => tool.name)).toEqual(["finish"]);
       return response("finish", {
@@ -899,9 +900,9 @@ test("a low funded allowance reserves the final request and excludes nested mode
     },
   });
   expect(result).toContain("allowance");
-  expect(remaining).toBe(0);
+  expect(remaining).toBe(1);
   expect(log.events.find((event) => event.kind === "decision")).toMatchObject({
-    summary: expect.stringContaining("at most 2 funded requests"),
+    summary: expect.stringContaining("at most 3 funded requests"),
   });
 });
 
@@ -1283,7 +1284,7 @@ function controlledReviewModel({
 }: { ambiguous?: boolean; reserve?: () => Promise<void> } = {}) {
   let requests = 0;
   const client = createSeoModelClient({
-    maxRequests: 2,
+    maxRequests: 3,
     reserve,
     request: async () => {
       requests++;
@@ -1365,7 +1366,7 @@ test("an exhausted current-policy review retains an explicitly partial evidence 
     kind: "agent_finished",
     summary: expect.stringContaining("partial"),
   });
-  expect(model.requests()).toBe(2);
+  expect(model.requests()).toBe(3);
 });
 
 test("startup quota refusal and an uncompleted model request cannot become a partial review", async () => {
