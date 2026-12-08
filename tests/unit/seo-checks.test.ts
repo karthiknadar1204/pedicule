@@ -1,0 +1,449 @@
+import { expect, mock, test } from "bun:test";
+import { access, mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { gzipSync } from "node:zlib";
+import { pack, type Header } from "tar-stream";
+import type { ConnectionId } from "../../src/lib/domain/ids";
+import type {
+  SeoDraft,
+  SeoRepositorySnapshot,
+  SeoRevisionInput,
+} from "../../src/lib/seo/types";
+
+mock.module("server-only", () => ({}));
+const { extractSeoArchive, applySeoCheckoutChanges } =
+  await import("../../src/lib/seo/checkout");
+const { gitBlobSha, SeoGitHubError } = await import("../../src/lib/seo/github");
+const {
+  validateSeoDraft,
+  validateSeoInstallPolicy,
+  seoContainerArgs,
+  seoRepositoryCommandStatus,
+} = await import("../../src/lib/seo/checks");
+
+function connectionId(value: string): ConnectionId {
+  const valid = (input: string): input is ConnectionId =>
+    /^[a-f0-9-]{36}$/.test(input);
+  if (!valid(value)) throw new Error("Invalid connection fixture");
+  return value;
+}
+function inventory(contents: Record<string, string>): SeoRepositorySnapshot {
+  return {
+    repository: "example/site",
+    defaultBranch: "main",
+    baseSha: "1".repeat(40),
+    treeSha: "2".repeat(40),
+    truncated: false,
+    files: Object.entries(contents).map(([path, content]) => ({
+      path,
+      content,
+      size: Buffer.byteLength(content),
+      sha: gitBlobSha(content),
+      mode: "100644",
+    })),
+  };
+}
+async function archive(
+  entries: {
+    name: string;
+    content?: string;
+    type?: Header["type"];
+    linkname?: string;
+  }[],
+) {
+  const stream = pack(),
+    chunks: Buffer[] = [];
+  const collected = (async () => {
+    for await (const chunk of stream) {
+      if (!Buffer.isBuffer(chunk))
+        throw new Error("Invalid archive fixture bytes");
+      chunks.push(chunk);
+    }
+    return gzipSync(Buffer.concat(chunks));
+  })();
+  for (const entry of entries) {
+    const content = entry.content ?? "";
+    await new Promise<void>((resolve, reject) =>
+      stream.entry(
+        {
+          name: entry.name,
+          type: entry.type ?? "file",
+          linkname: entry.linkname,
+          size: Buffer.byteLength(content),
+        },
+        content,
+        (error) => (error ? reject(error) : resolve()),
+      ),
+    );
+  }
+  stream.finalize();
+  return collected;
+}
+const before = "export const answer = 'Original supported answer';\n";
+function revisionInput(source = before): SeoRevisionInput {
+  return {
+    reviewId: "33333333-3333-4333-8333-333333333333",
+    number: 1,
+    factsVersion: 1,
+    facts: [{ id: "fact", text: "A supported fact", evidenceIds: ["source"] }],
+    instructions: "",
+    review: {
+      source: {
+        websiteUrl: "https://example.com/",
+        countryCode: "US",
+        languageCode: "en",
+        github: {
+          connectionId: connectionId("44444444-4444-4444-8444-444444444444"),
+          externalAccountId: "ca_fixture",
+          connectionRevision: "2026-12-08T00:00:00.000Z",
+          repository: "example/site",
+        },
+        repository: inventory({
+          "lib/research/faq.ts": source,
+          "app/llms.txt/route.ts": "export function GET() {}\n",
+        }),
+      },
+      skill: { version: "fixture", manifestHash: "1".repeat(64) },
+      baseline: { monitoring: null, searchConsole: null },
+    },
+    result: {
+      facts: [],
+      evidence: [],
+      stages: [],
+      recommendation: {
+        kind: "change",
+        title: "Improve the answer",
+        summary: "Make the public answer useful",
+        evidenceIds: ["source"],
+        limitations: [],
+        brief: {
+          action: "improve",
+          targetUrl: "https://example.com/faq",
+          buyerNeed: "Answer a customer question",
+          contribution: "Supported explanation",
+          writeScope: ["lib/research/faq.ts"],
+          publicRoutes: [
+            {
+              htmlPath: "/faq",
+              markdownPath: "/faq.md",
+              expectedTexts: ["Useful supported answer"],
+            },
+          ],
+          verification: [],
+          preEditQuestions: [],
+        },
+      },
+    },
+  };
+}
+function draft(source = before): SeoDraft {
+  return {
+    title: "Improve answer",
+    summary: "Supported change",
+    files: [
+      {
+        path: "lib/research/faq.ts",
+        before: source,
+        after: source.replace("Original", "Useful"),
+      },
+    ],
+    publicRoutes: [
+      {
+        htmlPath: "/faq",
+        markdownPath: "/faq.md",
+        expectedTexts: ["Useful supported answer"],
+      },
+    ],
+    limitations: [],
+  };
+}
+
+test("a pinned archive extracts exact bytes, omits environment/install secrets and cleans up", async () => {
+  const contents = {
+    "lib/research/faq.ts": before,
+    ".env.local": "PRIVATE_FIXTURE=never-copy\n",
+    ".npmrc": "//registry.npmjs.org/:_authToken=fixture\n",
+    ".GIT/config": "[core]\nrepositoryformatversion = 0\n",
+    ".ENV.local": "PRIVATE_FIXTURE=never-copy\n",
+  };
+  const bytes = await archive(
+    Object.entries(contents).map(([path, content]) => ({
+      name: `site-sha/${path}`,
+      content,
+    })),
+  );
+  const checkout = await extractSeoArchive(bytes, inventory(contents));
+  try {
+    expect(
+      await readFile(join(checkout.directory, "lib/research/faq.ts"), "utf8"),
+    ).toBe(before);
+    await expect(
+      access(join(checkout.directory, ".env.local")),
+    ).rejects.toThrow();
+    await expect(access(join(checkout.directory, ".npmrc"))).rejects.toThrow();
+    await expect(
+      access(join(checkout.directory, ".GIT/config")),
+    ).rejects.toThrow();
+    await expect(
+      access(join(checkout.directory, ".ENV.local")),
+    ).rejects.toThrow();
+    expect(checkout.fileCount).toBe(1);
+  } finally {
+    await checkout.cleanup();
+  }
+  await expect(access(checkout.directory)).rejects.toThrow();
+});
+
+test("archive traversal, links, inconsistent roots, duplicate files and unexpected bytes are rejected", async () => {
+  const cases = [
+    [{ name: "site/../escaped", content: before }],
+    [{ name: "site/link", type: "symlink" as const, linkname: "/etc/passwd" }],
+    [
+      {
+        name: "site/link",
+        type: "link" as const,
+        linkname: "site/lib/research/faq.ts",
+      },
+    ],
+    [
+      { name: "site/lib/research/faq.ts", content: before },
+      { name: "other/extra", content: "extra" },
+    ],
+    [
+      { name: "site/lib/research/faq.ts", content: before },
+      { name: "site/lib/research/faq.ts", content: before },
+    ],
+    [
+      {
+        name: "site/lib/research/faq.ts",
+        content: before.replace("Original", "Modified"),
+      },
+    ],
+    [{ name: "site/unexpected", content: before }],
+  ];
+  for (const entries of cases)
+    await expect(
+      extractSeoArchive(
+        await archive(entries),
+        inventory({ "lib/research/faq.ts": before }),
+      ),
+    ).rejects.toBeInstanceOf(SeoGitHubError);
+  await expect(
+    extractSeoArchive(
+      await archive([{ name: "site/root", type: "directory" }]),
+      inventory({ "lib/research/faq.ts": before }),
+    ),
+  ).rejects.toBeInstanceOf(SeoGitHubError);
+});
+
+test("actual Git diff preserves the pinned before bytes and exposes new file content", async () => {
+  const checkout = await extractSeoArchive(
+    await archive([{ name: "site/lib/research/faq.ts", content: before }]),
+    inventory({ "lib/research/faq.ts": before }),
+  );
+  try {
+    const after = before.replace("Original", "Useful");
+    const diff = await applySeoCheckoutChanges(checkout.directory, [
+      { path: "lib/research/faq.ts", before, after },
+      { path: "content/new.md", before: null, after: "# A useful answer\n" },
+    ]);
+    expect(diff).toContain(
+      "-export const answer = 'Original supported answer';",
+    );
+    expect(diff).toContain("+export const answer = 'Useful supported answer';");
+    expect(diff).toContain("+# A useful answer");
+    expect(
+      await readFile(join(checkout.directory, "lib/research/faq.ts"), "utf8"),
+    ).toBe(after);
+  } finally {
+    await checkout.cleanup();
+  }
+});
+
+test("a checkout refuses a patch whose before bytes differ", async () => {
+  const checkout = await extractSeoArchive(
+    await archive([{ name: "site/lib/research/faq.ts", content: before }]),
+    inventory({ "lib/research/faq.ts": before }),
+  );
+  try {
+    await expect(
+      applySeoCheckoutChanges(checkout.directory, [
+        {
+          path: "lib/research/faq.ts",
+          before: "Different baseline",
+          after: "Replacement",
+        },
+      ]),
+    ).rejects.toBeInstanceOf(SeoGitHubError);
+    expect(
+      await readFile(join(checkout.directory, "lib/research/faq.ts"), "utf8"),
+    ).toBe(before);
+  } finally {
+    await checkout.cleanup();
+  }
+});
+
+test("install policy requires public registry integrity pins and rejects local/network sources", () => {
+  const manifest = { dependencies: { next: "16.3.6" } };
+  const lock = {
+    lockfileVersion: 3,
+    packages: {
+      "": { name: "fixture" },
+      "node_modules/next": {
+        resolved: "https://registry.npmjs.org/next/-/next-16.3.6.tgz",
+        integrity: "sha512-fixture",
+      },
+    },
+  };
+  expect(validateSeoInstallPolicy(manifest, lock).dependencies?.next).toBe(
+    "16.3.6",
+  );
+  for (const dependency of [
+    "file:../private",
+    "git+ssh://example.com/repo",
+    "https://example.com/package.tgz",
+    "workspace:*",
+  ])
+    expect(() =>
+      validateSeoInstallPolicy({ dependencies: { next: dependency } }, lock),
+    ).toThrow();
+  for (const replacement of [
+    {
+      resolved: "https://example.com/package.tgz",
+      integrity: "sha512-fixture",
+    },
+    { resolved: "https://registry.npmjs.org/next/-/next.tgz" },
+    {
+      resolved: "https://registry.npmjs.org:443/next/-/next.tgz",
+      integrity: "sha512-fixture",
+      link: true,
+    },
+  ])
+    expect(() =>
+      validateSeoInstallPolicy(manifest, {
+        ...lock,
+        packages: { "node_modules/next": replacement },
+      }),
+    ).toThrow();
+});
+
+test("execution containers have no network, host environment inheritance or privileged mounts", () => {
+  const args = seoContainerArgs(
+    "/tmp/seo-checkout",
+    "sha256:fixture",
+    "seo-fixture",
+    false,
+    ["node", "check.js"],
+  );
+  expect(args[args.indexOf("--network") + 1]).toBe("none");
+  expect(args).toContain("--read-only");
+  expect(args).toContain("--cap-drop=ALL");
+  expect(args).toContain("--security-opt=no-new-privileges");
+  expect(args).not.toContain("--privileged");
+  expect(args).not.toContain("--env-file");
+  expect(args.filter((value) => value.startsWith("type=bind,"))).toEqual([
+    "type=bind,source=/tmp/seo-checkout,target=/workspace",
+  ]);
+  expect(args.filter((_, index) => args[index - 1] === "--env")).toEqual([
+    "HOME=/tmp",
+    "CI=1",
+    "NEXT_TELEMETRY_DISABLED=1",
+  ]);
+});
+
+test("draft checks reject encoded private routes and traversal", () => {
+  for (const path of [
+    "/%61pi/private",
+    "/faq%2f..%2fauth",
+    "/%252e%252e/private",
+    "/faq%00",
+  ]) {
+    const value = draft();
+    value.publicRoutes[0].htmlPath = path;
+    expect(() => validateSeoDraft(revisionInput(), value)).toThrow();
+  }
+});
+
+test("an existing environment read cannot permit a newly introduced network operation", () => {
+  const source = `${before}export const site = process.env.NEXT_PUBLIC_SITE;\n`;
+  const value = draft(source);
+  value.files[0].after += "fetch('https://example.com/unrelated');\n";
+  expect(() => validateSeoDraft(revisionInput(source), value)).toThrow();
+});
+
+test("valid content changes pass actual static checks with clear live-verification limits", () => {
+  const checks = validateSeoDraft(revisionInput(), draft());
+  expect(checks.every((check) => check.status === "passed")).toBe(true);
+  expect(
+    checks.find((check) => check.id === "public-inventory")?.details,
+  ).toContain("after publication");
+});
+
+test("static validation never executes a macro in the untrusted baseline or draft", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "pedicule-macro-canary-"));
+  const canary = join(directory, "host-execution");
+  const macro = `export function value() { require('node:fs').writeFileSync(${JSON.stringify(canary)}, 'executed'); return 'unchanged'; }`;
+  const macroModule = `data:text/javascript;base64,${Buffer.from(macro).toString("base64")}`;
+  const source = `${before}import { value } from ${JSON.stringify(macroModule)} with { type: 'macro' };\nexport const macroValue = value();\n`;
+  try {
+    const checks = validateSeoDraft(revisionInput(source), draft(source));
+    expect(checks.every((check) => check.status === "passed")).toBe(true);
+    await expect(access(canary)).rejects.toThrow();
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test("unknown, indirect and commented calls cannot bypass the content-only scope", () => {
+  for (const addition of [
+    "fetch /* comment */ ('https://example.com/unrelated');",
+    "f\\u0065tch('https://example.com/unrelated');",
+    "const indirect = globalThis['fetch']; indirect('https://example.com/unrelated');",
+    "unknownHelper('something');",
+    "new UnknownConstructor();",
+  ]) {
+    const value = draft();
+    value.files[0].after += addition;
+    expect(() => validateSeoDraft(revisionInput(), value)).toThrow();
+  }
+});
+
+test("public array content can change without changing its existing filter behavior", () => {
+  const source =
+    "export const answers = [{ text: 'Original supported answer' }].filter(item => item.text);\n";
+  expect(
+    validateSeoDraft(revisionInput(source), draft(source)).every(
+      (check) => check.status === "passed",
+    ),
+  ).toBe(true);
+});
+
+test("missing compiler or offline Google Fonts stays unavailable while actual check failures stay failed", () => {
+  expect(
+    seoRepositoryCommandStatus({
+      passed: false,
+      output: "Failed to load SWC binary for linux/arm64",
+    }),
+  ).toBe("not_run");
+  expect(
+    seoRepositoryCommandStatus({
+      passed: false,
+      output:
+        "Error: next/font: error:\nFailed to fetch Geist from Google Fonts.\n",
+    }),
+  ).toBe("not_run");
+  expect(
+    seoRepositoryCommandStatus({
+      passed: false,
+      output:
+        "app/page.tsx(1,1): error TS2322: Type string is not assignable to number",
+    }),
+  ).toBe("failed");
+  expect(
+    seoRepositoryCommandStatus({
+      passed: true,
+      output: "Completed successfully",
+    }),
+  ).toBe("passed");
+});

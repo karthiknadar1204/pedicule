@@ -329,3 +329,159 @@ export async function querySearchConsole({
     query,
   );
 }
+
+export type GitHubOperation =
+  | { kind: "repository" }
+  | { kind: "reference"; branch: string }
+  | { kind: "commit"; sha: string }
+  | { kind: "tree"; sha: string }
+  | { kind: "blob"; sha: string }
+  | { kind: "archive"; sha: string }
+  | { kind: "content"; path: string; sha: string }
+  | { kind: "compare"; base: string; head: string }
+  | { kind: "pull_requests"; branch: string; base: string }
+  | { kind: "pull_request"; number: number }
+  | { kind: "status"; sha: string }
+  | { kind: "checks"; sha: string }
+  | {
+      kind: "create_tree";
+      baseTree: string;
+      entries: (
+        | { path: string; mode: "100644"; type: "blob"; content: string }
+        | { path: string; mode: "100644"; type: "blob"; sha: null }
+      )[];
+    }
+  | {
+      kind: "create_commit";
+      tree: string;
+      parent: string;
+      message: string;
+      date: string;
+    }
+  | { kind: "create_reference"; branch: string; sha: string }
+  | {
+      kind: "create_pull_request";
+      title: string;
+      body: string;
+      branch: string;
+      base: string;
+    };
+
+export type GitHubProxyResponse = {
+  status: number;
+  data: unknown;
+  binaryData: unknown;
+};
+
+export async function executeGitHubOperation({
+  accountId,
+  ownerId,
+  repository,
+  operation,
+}: {
+  accountId: string;
+  ownerId: UserId;
+  repository: string;
+  operation: GitHubOperation;
+}): Promise<GitHubProxyResponse> {
+  if (!/^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(repository))
+    throw new ConnectionError("resource_unavailable");
+  const prefix = `https://api.github.com/repos/${repository.split("/").map(encodeURIComponent).join("/")}`;
+  const segment = (value: string) =>
+    value.split("/").map(encodeURIComponent).join("/");
+  let path: string;
+  let body: unknown;
+  switch (operation.kind) {
+    case "repository":
+      path = "";
+      break;
+    case "reference":
+      path = `/git/ref/heads/${segment(operation.branch)}`;
+      break;
+    case "commit":
+      path = `/git/commits/${encodeURIComponent(operation.sha)}`;
+      break;
+    case "tree":
+      path = `/git/trees/${encodeURIComponent(operation.sha)}?recursive=1`;
+      break;
+    case "blob":
+      path = `/git/blobs/${encodeURIComponent(operation.sha)}`;
+      break;
+    case "archive":
+      path = `/tarball/${encodeURIComponent(operation.sha)}`;
+      break;
+    case "content":
+      path = `/contents/${segment(operation.path)}?ref=${encodeURIComponent(operation.sha)}`;
+      break;
+    case "compare":
+      path = `/compare/${encodeURIComponent(operation.base)}...${encodeURIComponent(operation.head)}?per_page=100`;
+      break;
+    case "pull_requests":
+      path = `/pulls?state=all&head=${encodeURIComponent(`${repository.split("/")[0]}:${operation.branch}`)}&base=${encodeURIComponent(operation.base)}&per_page=100`;
+      break;
+    case "pull_request":
+      path = `/pulls/${operation.number}`;
+      break;
+    case "status":
+      path = `/commits/${encodeURIComponent(operation.sha)}/status`;
+      break;
+    case "checks":
+      path = `/commits/${encodeURIComponent(operation.sha)}/check-runs?per_page=100`;
+      break;
+    case "create_tree":
+      path = "/git/trees";
+      body = { base_tree: operation.baseTree, tree: operation.entries };
+      break;
+    case "create_commit": {
+      path = "/git/commits";
+      const identity = {
+        name: "Pedicule",
+        email: "automation@pedicule.local",
+        date: operation.date,
+      };
+      body = {
+        tree: operation.tree,
+        parents: [operation.parent],
+        message: operation.message,
+        author: identity,
+        committer: identity,
+      };
+      break;
+    }
+    case "create_reference":
+      path = "/git/refs";
+      body = { ref: `refs/heads/${operation.branch}`, sha: operation.sha };
+      break;
+    case "create_pull_request":
+      path = "/pulls";
+      body = {
+        title: operation.title,
+        body: operation.body,
+        head: operation.branch,
+        base: operation.base,
+        draft: true,
+        maintainer_can_modify: false,
+      };
+      break;
+    default: {
+      const exhaustive: never = operation;
+      throw new Error(`Unsupported GitHub operation: ${exhaustive}`);
+    }
+  }
+  const response = record(
+    await request("github", "/tools/execute/proxy", {
+      connected_account_id: accountId,
+      user_id: ownerId,
+      endpoint: `${prefix}${path}`,
+      method: body === undefined ? "GET" : "POST",
+      ...(body === undefined ? {} : { body }),
+    }),
+  );
+  if (typeof response.status !== "number" || !Number.isInteger(response.status))
+    throw new ConnectionError("connection_failed");
+  return {
+    status: response.status,
+    data: response.data,
+    binaryData: response.binary_data ?? null,
+  };
+}
