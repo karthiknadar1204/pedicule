@@ -25,6 +25,20 @@ import type {
   SearchConsoleInput,
   SearchConsoleReport,
 } from "@/lib/search-console/types";
+import type { SeoAgentEvent } from "@/lib/seo/activity-types";
+import type {
+  SeoReviewInput,
+  SeoReviewResult,
+  SeoFact,
+  SeoRevisionInput,
+  SeoRevisionResult,
+  SeoDecisionKind,
+  SeoDeliveryStatus,
+  SeoDeliverySnapshot,
+  SeoDeliveryRemote,
+  SeoPullRequestState,
+  SeoPublicationResult,
+} from "@/lib/seo/types";
 import type {
   ConnectionId,
   JobId,
@@ -177,6 +191,7 @@ export const workspaces = pgTable(
   },
   (table) => [
     unique("workspaces_owner_unique").on(table.ownerId),
+    unique("workspaces_id_owner_unique").on(table.id, table.ownerId),
     check("workspaces_name_nonempty", sql`length(trim(${table.name})) > 0`),
   ],
 );
@@ -285,6 +300,11 @@ export const backgroundJobs = pgTable(
     ),
     index("jobs_workspace_created_idx").on(table.workspaceId, table.createdAt),
     index("jobs_status_idx").on(table.status),
+    uniqueIndex("jobs_active_seo_project_unique")
+      .on(table.projectId)
+      .where(
+        sql`${table.kind} in ('seo_review','repository_change','publication_check') and ${table.status} in ('queued','running')`,
+      ),
     check("jobs_key_nonempty", sql`length(trim(${table.idempotencyKey})) > 0`),
     check(
       "jobs_attempts_valid",
@@ -673,6 +693,349 @@ export const searchConsoleSyncs = pgTable(
     check(
       "search_console_syncs_terminal_finished",
       sql`(${t.status} in ('completed','failed')) = (${t.finishedAt} is not null)`,
+    ),
+  ],
+);
+
+export const seoAgentEvents = pgTable(
+  "seo_agent_events",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    jobId: uuid("job_id").$type<JobId>().notNull(),
+    projectId: uuid("project_id").$type<ProjectId>().notNull(),
+    workspaceId: uuid("workspace_id").$type<WorkspaceId>().notNull(),
+    generation: integer("generation").notNull(),
+    sequence: integer("sequence").notNull(),
+    event: jsonb("event").$type<SeoAgentEvent>().notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    foreignKey({
+      name: "seo_agent_events_job_scope_fk",
+      columns: [t.jobId, t.projectId, t.workspaceId],
+      foreignColumns: [
+        backgroundJobs.id,
+        backgroundJobs.projectId,
+        backgroundJobs.workspaceId,
+      ],
+    }).onDelete("cascade"),
+    unique("seo_agent_events_sequence_unique").on(
+      t.jobId,
+      t.generation,
+      t.sequence,
+    ),
+    index("seo_agent_events_job_idx").on(t.jobId, t.generation, t.sequence),
+    check(
+      "seo_agent_events_order",
+      sql`${t.generation} > 0 and ${t.sequence} > 0`,
+    ),
+    check(
+      "seo_agent_events_size",
+      sql`octet_length(${t.event}::text) <= 160000`,
+    ),
+    check(
+      "seo_agent_events_kind",
+      sql`${t.event}->>'kind' in ('agent_started','model_started','model_completed','model_failed','tool_started','tool_completed','tool_failed','decision','agent_finished','agent_stopped')`,
+    ),
+  ],
+);
+
+export const seoReviews = pgTable(
+  "seo_reviews",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    projectId: uuid("project_id").$type<ProjectId>().notNull(),
+    workspaceId: uuid("workspace_id").$type<WorkspaceId>().notNull(),
+    connectionId: uuid("connection_id").$type<ConnectionId>().notNull(),
+    jobId: uuid("job_id").$type<JobId>().notNull(),
+    requestId: uuid("request_id").notNull(),
+    status: text("status")
+      .$type<"queued" | "running" | "ready" | "failed">()
+      .default("queued")
+      .notNull(),
+    input: jsonb("input").$type<SeoReviewInput>().notNull(),
+    result: jsonb("result").$type<SeoReviewResult>(),
+    confirmedFacts: jsonb("confirmed_facts")
+      .$type<SeoFact[]>()
+      .default([])
+      .notNull(),
+    factsVersion: integer("facts_version").default(0).notNull(),
+    factsConfirmedAt: timestamp("facts_confirmed_at", { withTimezone: true }),
+    currentRevisionNumber: integer("current_revision_number")
+      .default(0)
+      .notNull(),
+    generation: integer("generation").default(0).notNull(),
+    error: text("error"),
+    dispatchError: text("dispatch_error"),
+    startedAt: timestamp("started_at", { withTimezone: true }),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+    heartbeatAt: timestamp("heartbeat_at", { withTimezone: true }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    foreignKey({
+      name: "seo_reviews_project_scope_fk",
+      columns: [t.projectId, t.workspaceId],
+      foreignColumns: [projects.id, projects.workspaceId],
+    }).onDelete("cascade"),
+    foreignKey({
+      name: "seo_reviews_connection_scope_fk",
+      columns: [t.connectionId, t.projectId, t.workspaceId],
+      foreignColumns: [
+        connections.id,
+        connections.projectId,
+        connections.workspaceId,
+      ],
+    }).onDelete("cascade"),
+    foreignKey({
+      name: "seo_reviews_job_scope_fk",
+      columns: [t.jobId, t.projectId, t.workspaceId],
+      foreignColumns: [
+        backgroundJobs.id,
+        backgroundJobs.projectId,
+        backgroundJobs.workspaceId,
+      ],
+    }).onDelete("cascade"),
+    unique("seo_reviews_scope_unique").on(t.id, t.projectId, t.workspaceId),
+    unique("seo_reviews_request_unique").on(t.projectId, t.requestId),
+    index("seo_reviews_project_created_idx").on(t.projectId, t.createdAt),
+    index("seo_reviews_status_idx").on(t.status),
+    check(
+      "seo_reviews_status",
+      sql`${t.status} in ('queued','running','ready','failed')`,
+    ),
+    check(
+      "seo_reviews_result_ready",
+      sql`(${t.status} = 'ready') = (${t.result} is not null)`,
+    ),
+    check(
+      "seo_reviews_terminal_finished",
+      sql`(${t.status} in ('ready','failed')) = (${t.finishedAt} is not null)`,
+    ),
+    check(
+      "seo_reviews_versions",
+      sql`${t.factsVersion} >= 0 and ${t.currentRevisionNumber} >= 0 and ${t.generation} >= 0`,
+    ),
+  ],
+);
+
+export const seoRevisions = pgTable(
+  "seo_revisions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    reviewId: uuid("review_id").notNull(),
+    projectId: uuid("project_id").$type<ProjectId>().notNull(),
+    workspaceId: uuid("workspace_id").$type<WorkspaceId>().notNull(),
+    jobId: uuid("job_id").$type<JobId>().notNull(),
+    requestId: uuid("request_id").notNull(),
+    number: integer("number").notNull(),
+    factsVersion: integer("facts_version").notNull(),
+    status: text("status")
+      .$type<"queued" | "running" | "ready" | "failed">()
+      .default("queued")
+      .notNull(),
+    input: jsonb("input").$type<SeoRevisionInput>().notNull(),
+    result: jsonb("result").$type<SeoRevisionResult>(),
+    digest: text("digest"),
+    generation: integer("generation").default(0).notNull(),
+    error: text("error"),
+    dispatchError: text("dispatch_error"),
+    startedAt: timestamp("started_at", { withTimezone: true }),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+    heartbeatAt: timestamp("heartbeat_at", { withTimezone: true }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    foreignKey({
+      name: "seo_revisions_review_scope_fk",
+      columns: [t.reviewId, t.projectId, t.workspaceId],
+      foreignColumns: [
+        seoReviews.id,
+        seoReviews.projectId,
+        seoReviews.workspaceId,
+      ],
+    }).onDelete("cascade"),
+    foreignKey({
+      name: "seo_revisions_job_scope_fk",
+      columns: [t.jobId, t.projectId, t.workspaceId],
+      foreignColumns: [
+        backgroundJobs.id,
+        backgroundJobs.projectId,
+        backgroundJobs.workspaceId,
+      ],
+    }).onDelete("cascade"),
+    unique("seo_revisions_scope_unique").on(t.id, t.projectId, t.workspaceId),
+    unique("seo_revisions_review_number_unique").on(t.reviewId, t.number),
+    unique("seo_revisions_request_unique").on(t.projectId, t.requestId),
+    index("seo_revisions_project_created_idx").on(t.projectId, t.createdAt),
+    index("seo_revisions_review_idx").on(t.reviewId),
+    index("seo_revisions_status_idx").on(t.status),
+    check(
+      "seo_revisions_status",
+      sql`${t.status} in ('queued','running','ready','failed')`,
+    ),
+    check(
+      "seo_revisions_result_ready",
+      sql`(${t.status} = 'ready') = (${t.result} is not null and ${t.digest} is not null)`,
+    ),
+    check(
+      "seo_revisions_digest",
+      sql`${t.digest} is null or ${t.digest} ~ '^[a-f0-9]{64}$'`,
+    ),
+    check(
+      "seo_revisions_terminal_finished",
+      sql`(${t.status} in ('ready','failed')) = (${t.finishedAt} is not null)`,
+    ),
+    check(
+      "seo_revisions_versions",
+      sql`${t.number} > 0 and ${t.factsVersion} > 0 and ${t.generation} >= 0`,
+    ),
+  ],
+);
+
+export const seoDecisions = pgTable(
+  "seo_decisions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    revisionId: uuid("revision_id").notNull(),
+    projectId: uuid("project_id").$type<ProjectId>().notNull(),
+    workspaceId: uuid("workspace_id").$type<WorkspaceId>().notNull(),
+    ownerId: text("owner_id").$type<UserId>().notNull(),
+    digest: text("digest").notNull(),
+    decision: text("decision").$type<SeoDecisionKind>().notNull(),
+    sequence: integer("sequence").notNull(),
+    notes: text("notes").default("").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    foreignKey({
+      name: "seo_decisions_revision_scope_fk",
+      columns: [t.revisionId, t.projectId, t.workspaceId],
+      foreignColumns: [
+        seoRevisions.id,
+        seoRevisions.projectId,
+        seoRevisions.workspaceId,
+      ],
+    }).onDelete("cascade"),
+    foreignKey({
+      name: "seo_decisions_owner_scope_fk",
+      columns: [t.workspaceId, t.ownerId],
+      foreignColumns: [workspaces.id, workspaces.ownerId],
+    }).onDelete("cascade"),
+    unique("seo_decisions_scope_unique").on(
+      t.id,
+      t.revisionId,
+      t.projectId,
+      t.workspaceId,
+    ),
+    unique("seo_decisions_revision_sequence_unique").on(
+      t.revisionId,
+      t.sequence,
+    ),
+    index("seo_decisions_revision_created_idx").on(t.revisionId, t.createdAt),
+    check("seo_decisions_sequence", sql`${t.sequence} > 0`),
+    check(
+      "seo_decisions_kind",
+      sql`${t.decision} in ('approve','reject','request_changes')`,
+    ),
+    check("seo_decisions_digest", sql`${t.digest} ~ '^[a-f0-9]{64}$'`),
+  ],
+);
+
+export const seoDeliveries = pgTable(
+  "seo_deliveries",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    revisionId: uuid("revision_id").notNull(),
+    reviewId: uuid("review_id").notNull(),
+    projectId: uuid("project_id").$type<ProjectId>().notNull(),
+    workspaceId: uuid("workspace_id").$type<WorkspaceId>().notNull(),
+    approvalId: uuid("approval_id").notNull(),
+    jobId: uuid("job_id").$type<JobId>().notNull(),
+    requestId: uuid("request_id").notNull(),
+    verificationRequestId: uuid("verification_request_id"),
+    operation: text("operation")
+      .$type<"delivery" | "verification">()
+      .default("delivery")
+      .notNull(),
+    status: text("status")
+      .$type<SeoDeliveryStatus>()
+      .default("queued")
+      .notNull(),
+    input: jsonb("input").$type<SeoDeliverySnapshot>().notNull(),
+    digest: text("digest").notNull(),
+    remote: jsonb("remote").$type<SeoDeliveryRemote>().notNull(),
+    pullRequestState: jsonb("pull_request_state").$type<SeoPullRequestState>(),
+    publication: jsonb("publication").$type<SeoPublicationResult>(),
+    generation: integer("generation").default(0).notNull(),
+    error: text("error"),
+    dispatchError: text("dispatch_error"),
+    startedAt: timestamp("started_at", { withTimezone: true }),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+    heartbeatAt: timestamp("heartbeat_at", { withTimezone: true }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    foreignKey({
+      name: "seo_deliveries_revision_scope_fk",
+      columns: [t.revisionId, t.projectId, t.workspaceId],
+      foreignColumns: [
+        seoRevisions.id,
+        seoRevisions.projectId,
+        seoRevisions.workspaceId,
+      ],
+    }).onDelete("cascade"),
+    foreignKey({
+      name: "seo_deliveries_review_scope_fk",
+      columns: [t.reviewId, t.projectId, t.workspaceId],
+      foreignColumns: [
+        seoReviews.id,
+        seoReviews.projectId,
+        seoReviews.workspaceId,
+      ],
+    }).onDelete("cascade"),
+    foreignKey({
+      name: "seo_deliveries_approval_scope_fk",
+      columns: [t.approvalId, t.revisionId, t.projectId, t.workspaceId],
+      foreignColumns: [
+        seoDecisions.id,
+        seoDecisions.revisionId,
+        seoDecisions.projectId,
+        seoDecisions.workspaceId,
+      ],
+    }).onDelete("cascade"),
+    foreignKey({
+      name: "seo_deliveries_job_scope_fk",
+      columns: [t.jobId, t.projectId, t.workspaceId],
+      foreignColumns: [
+        backgroundJobs.id,
+        backgroundJobs.projectId,
+        backgroundJobs.workspaceId,
+      ],
+    }).onDelete("cascade"),
+    unique("seo_deliveries_revision_unique").on(t.revisionId),
+    unique("seo_deliveries_request_unique").on(t.projectId, t.requestId),
+    unique("seo_deliveries_verification_request_unique").on(
+      t.projectId,
+      t.verificationRequestId,
+    ),
+    index("seo_deliveries_project_created_idx").on(t.projectId, t.createdAt),
+    index("seo_deliveries_status_idx").on(t.status),
+    check(
+      "seo_deliveries_status",
+      sql`${t.status} in ('queued','running','draft_pr','failed','needs_review','merged','deployment_pending','live_verified')`,
+    ),
+    check(
+      "seo_deliveries_operation",
+      sql`${t.operation} in ('delivery','verification')`,
+    ),
+    check("seo_deliveries_digest", sql`${t.digest} ~ '^[a-f0-9]{64}$'`),
+    check(
+      "seo_deliveries_terminal_finished",
+      sql`(${t.status} not in ('queued','running')) = (${t.finishedAt} is not null)`,
     ),
   ],
 );

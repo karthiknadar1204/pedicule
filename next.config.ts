@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
+  },
+  outputFileTracingIncludes: {
+    "/*": ["./src/seo-runtime/**/*"],
   },
   cacheComponents: true,
   partialPrefetching: true,

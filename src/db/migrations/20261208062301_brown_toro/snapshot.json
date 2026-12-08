@@ -1,0 +1,2712 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "d6eb7647-1667-4966-88a9-a7660cd915dc",
+  "prevIds": [
+    "558db235-e9cf-4849-b759-54a13abe6fbb"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_decisions"
+      ],
+      "writes": [
+        "s|tbl|public.seo_decisions",
+        "n|tbl|public.seo_decisions",
+        "e|tbl|public.seo_decisions",
+        "n|rel|public.seo_decisions",
+        "n|type|public.seo_decisions",
+        "n|rel|public.seo_decisions_pkey",
+        "n|rel|public.seo_decisions_scope_unique",
+        "n|rel|public.seo_decisions_revision_sequence_unique"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_deliveries"
+      ],
+      "writes": [
+        "s|tbl|public.seo_deliveries",
+        "n|tbl|public.seo_deliveries",
+        "e|tbl|public.seo_deliveries",
+        "n|rel|public.seo_deliveries",
+        "n|type|public.seo_deliveries",
+        "n|rel|public.seo_deliveries_pkey",
+        "n|rel|public.seo_deliveries_revision_unique",
+        "n|rel|public.seo_deliveries_request_unique",
+        "n|rel|public.seo_deliveries_verification_request_unique"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_reviews"
+      ],
+      "writes": [
+        "s|tbl|public.seo_reviews",
+        "n|tbl|public.seo_reviews",
+        "e|tbl|public.seo_reviews",
+        "n|rel|public.seo_reviews",
+        "n|type|public.seo_reviews",
+        "n|rel|public.seo_reviews_pkey",
+        "n|rel|public.seo_reviews_scope_unique",
+        "n|rel|public.seo_reviews_request_unique"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_revisions"
+      ],
+      "writes": [
+        "s|tbl|public.seo_revisions",
+        "n|tbl|public.seo_revisions",
+        "e|tbl|public.seo_revisions",
+        "n|rel|public.seo_revisions",
+        "n|type|public.seo_revisions",
+        "n|rel|public.seo_revisions_pkey",
+        "n|rel|public.seo_revisions_scope_unique",
+        "n|rel|public.seo_revisions_review_number_unique",
+        "n|rel|public.seo_revisions_request_unique"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "workspaces"
+      ],
+      "writes": [
+        "s|uq|public.workspaces.workspaces_id_owner_unique",
+        "n|uq|public.workspaces.workspaces_id_owner_unique",
+        "e|uq|public.workspaces.workspaces_id_owner_unique",
+        "n|con|public.workspaces.workspaces_id_owner_unique",
+        "n|rel|public.workspaces_id_owner_unique"
+      ],
+      "reads": [
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|col|public.workspaces.id",
+        "n|col|public.workspaces.owner_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "background_jobs",
+        "jobs_active_seo_project_unique"
+      ],
+      "writes": [
+        "s|idx|public.jobs_active_seo_project_unique",
+        "n|idx|public.jobs_active_seo_project_unique",
+        "e|idx|public.jobs_active_seo_project_unique",
+        "n|rel|public.jobs_active_seo_project_unique"
+      ],
+      "reads": [
+        "n|tbl|public.background_jobs",
+        "n|sch|public",
+        "n|col|public.background_jobs.project_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "seo_decisions",
+        "seo_decisions_revision_created_idx"
+      ],
+      "writes": [
+        "s|idx|public.seo_decisions_revision_created_idx",
+        "n|idx|public.seo_decisions_revision_created_idx",
+        "e|idx|public.seo_decisions_revision_created_idx",
+        "n|rel|public.seo_decisions_revision_created_idx"
+      ],
+      "reads": [
+        "n|tbl|public.seo_decisions",
+        "n|sch|public",
+        "n|col|public.seo_decisions.revision_id",
+        "n|col|public.seo_decisions.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "seo_deliveries",
+        "seo_deliveries_project_created_idx"
+      ],
+      "writes": [
+        "s|idx|public.seo_deliveries_project_created_idx",
+        "n|idx|public.seo_deliveries_project_created_idx",
+        "e|idx|public.seo_deliveries_project_created_idx",
+        "n|rel|public.seo_deliveries_project_created_idx"
+      ],
+      "reads": [
+        "n|tbl|public.seo_deliveries",
+        "n|sch|public",
+        "n|col|public.seo_deliveries.project_id",
+        "n|col|public.seo_deliveries.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "seo_deliveries",
+        "seo_deliveries_status_idx"
+      ],
+      "writes": [
+        "s|idx|public.seo_deliveries_status_idx",
+        "n|idx|public.seo_deliveries_status_idx",
+        "e|idx|public.seo_deliveries_status_idx",
+        "n|rel|public.seo_deliveries_status_idx"
+      ],
+      "reads": [
+        "n|tbl|public.seo_deliveries",
+        "n|sch|public",
+        "n|col|public.seo_deliveries.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "seo_reviews",
+        "seo_reviews_project_created_idx"
+      ],
+      "writes": [
+        "s|idx|public.seo_reviews_project_created_idx",
+        "n|idx|public.seo_reviews_project_created_idx",
+        "e|idx|public.seo_reviews_project_created_idx",
+        "n|rel|public.seo_reviews_project_created_idx"
+      ],
+      "reads": [
+        "n|tbl|public.seo_reviews",
+        "n|sch|public",
+        "n|col|public.seo_reviews.project_id",
+        "n|col|public.seo_reviews.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "seo_reviews",
+        "seo_reviews_status_idx"
+      ],
+      "writes": [
+        "s|idx|public.seo_reviews_status_idx",
+        "n|idx|public.seo_reviews_status_idx",
+        "e|idx|public.seo_reviews_status_idx",
+        "n|rel|public.seo_reviews_status_idx"
+      ],
+      "reads": [
+        "n|tbl|public.seo_reviews",
+        "n|sch|public",
+        "n|col|public.seo_reviews.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "seo_revisions",
+        "seo_revisions_project_created_idx"
+      ],
+      "writes": [
+        "s|idx|public.seo_revisions_project_created_idx",
+        "n|idx|public.seo_revisions_project_created_idx",
+        "e|idx|public.seo_revisions_project_created_idx",
+        "n|rel|public.seo_revisions_project_created_idx"
+      ],
+      "reads": [
+        "n|tbl|public.seo_revisions",
+        "n|sch|public",
+        "n|col|public.seo_revisions.project_id",
+        "n|col|public.seo_revisions.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "seo_revisions",
+        "seo_revisions_review_idx"
+      ],
+      "writes": [
+        "s|idx|public.seo_revisions_review_idx",
+        "n|idx|public.seo_revisions_review_idx",
+        "e|idx|public.seo_revisions_review_idx",
+        "n|rel|public.seo_revisions_review_idx"
+      ],
+      "reads": [
+        "n|tbl|public.seo_revisions",
+        "n|sch|public",
+        "n|col|public.seo_revisions.review_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "seo_revisions",
+        "seo_revisions_status_idx"
+      ],
+      "writes": [
+        "s|idx|public.seo_revisions_status_idx",
+        "n|idx|public.seo_revisions_status_idx",
+        "e|idx|public.seo_revisions_status_idx",
+        "n|rel|public.seo_revisions_status_idx"
+      ],
+      "reads": [
+        "n|tbl|public.seo_revisions",
+        "n|sch|public",
+        "n|col|public.seo_revisions.status"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_decisions"
+      ],
+      "writes": [
+        "s|fk|public.seo_decisions.seo_decisions_revision_scope_fk",
+        "n|fk|public.seo_decisions.seo_decisions_revision_scope_fk",
+        "e|fk|public.seo_decisions.seo_decisions_revision_scope_fk",
+        "n|con|public.seo_decisions.seo_decisions_revision_scope_fk"
+      ],
+      "reads": [
+        "n|tbl|public.seo_decisions",
+        "n|sch|public",
+        "n|tbl|public.seo_revisions",
+        "n|sch|public",
+        "n|col|public.seo_decisions.revision_id",
+        "n|col|public.seo_decisions.project_id",
+        "n|col|public.seo_decisions.workspace_id",
+        "n|col|public.seo_revisions.id",
+        "n|col|public.seo_revisions.project_id",
+        "n|col|public.seo_revisions.workspace_id",
+        "e|uniqueness|public.seo_revisions.id.project_id.workspace_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_decisions"
+      ],
+      "writes": [
+        "s|fk|public.seo_decisions.seo_decisions_owner_scope_fk",
+        "n|fk|public.seo_decisions.seo_decisions_owner_scope_fk",
+        "e|fk|public.seo_decisions.seo_decisions_owner_scope_fk",
+        "n|con|public.seo_decisions.seo_decisions_owner_scope_fk"
+      ],
+      "reads": [
+        "n|tbl|public.seo_decisions",
+        "n|sch|public",
+        "n|tbl|public.workspaces",
+        "n|sch|public",
+        "n|col|public.seo_decisions.workspace_id",
+        "n|col|public.seo_decisions.owner_id",
+        "n|col|public.workspaces.id",
+        "n|col|public.workspaces.owner_id",
+        "e|uniqueness|public.workspaces.id.owner_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_deliveries"
+      ],
+      "writes": [
+        "s|fk|public.seo_deliveries.seo_deliveries_revision_scope_fk",
+        "n|fk|public.seo_deliveries.seo_deliveries_revision_scope_fk",
+        "e|fk|public.seo_deliveries.seo_deliveries_revision_scope_fk",
+        "n|con|public.seo_deliveries.seo_deliveries_revision_scope_fk"
+      ],
+      "reads": [
+        "n|tbl|public.seo_deliveries",
+        "n|sch|public",
+        "n|tbl|public.seo_revisions",
+        "n|sch|public",
+        "n|col|public.seo_deliveries.revision_id",
+        "n|col|public.seo_deliveries.project_id",
+        "n|col|public.seo_deliveries.workspace_id",
+        "n|col|public.seo_revisions.id",
+        "n|col|public.seo_revisions.project_id",
+        "n|col|public.seo_revisions.workspace_id",
+        "e|uniqueness|public.seo_revisions.id.project_id.workspace_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_deliveries"
+      ],
+      "writes": [
+        "s|fk|public.seo_deliveries.seo_deliveries_review_scope_fk",
+        "n|fk|public.seo_deliveries.seo_deliveries_review_scope_fk",
+        "e|fk|public.seo_deliveries.seo_deliveries_review_scope_fk",
+        "n|con|public.seo_deliveries.seo_deliveries_review_scope_fk"
+      ],
+      "reads": [
+        "n|tbl|public.seo_deliveries",
+        "n|sch|public",
+        "n|tbl|public.seo_reviews",
+        "n|sch|public",
+        "n|col|public.seo_deliveries.review_id",
+        "n|col|public.seo_deliveries.project_id",
+        "n|col|public.seo_deliveries.workspace_id",
+        "n|col|public.seo_reviews.id",
+        "n|col|public.seo_reviews.project_id",
+        "n|col|public.seo_reviews.workspace_id",
+        "e|uniqueness|public.seo_reviews.id.project_id.workspace_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_deliveries"
+      ],
+      "writes": [
+        "s|fk|public.seo_deliveries.seo_deliveries_approval_scope_fk",
+        "n|fk|public.seo_deliveries.seo_deliveries_approval_scope_fk",
+        "e|fk|public.seo_deliveries.seo_deliveries_approval_scope_fk",
+        "n|con|public.seo_deliveries.seo_deliveries_approval_scope_fk"
+      ],
+      "reads": [
+        "n|tbl|public.seo_deliveries",
+        "n|sch|public",
+        "n|tbl|public.seo_decisions",
+        "n|sch|public",
+        "n|col|public.seo_deliveries.approval_id",
+        "n|col|public.seo_deliveries.revision_id",
+        "n|col|public.seo_deliveries.project_id",
+        "n|col|public.seo_deliveries.workspace_id",
+        "n|col|public.seo_decisions.id",
+        "n|col|public.seo_decisions.revision_id",
+        "n|col|public.seo_decisions.project_id",
+        "n|col|public.seo_decisions.workspace_id",
+        "e|uniqueness|public.seo_decisions.id.project_id.revision_id.workspace_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_deliveries"
+      ],
+      "writes": [
+        "s|fk|public.seo_deliveries.seo_deliveries_job_scope_fk",
+        "n|fk|public.seo_deliveries.seo_deliveries_job_scope_fk",
+        "e|fk|public.seo_deliveries.seo_deliveries_job_scope_fk",
+        "n|con|public.seo_deliveries.seo_deliveries_job_scope_fk"
+      ],
+      "reads": [
+        "n|tbl|public.seo_deliveries",
+        "n|sch|public",
+        "n|tbl|public.background_jobs",
+        "n|sch|public",
+        "n|col|public.seo_deliveries.job_id",
+        "n|col|public.seo_deliveries.project_id",
+        "n|col|public.seo_deliveries.workspace_id",
+        "n|col|public.background_jobs.id",
+        "n|col|public.background_jobs.project_id",
+        "n|col|public.background_jobs.workspace_id",
+        "e|uniqueness|public.background_jobs.id.project_id.workspace_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_reviews"
+      ],
+      "writes": [
+        "s|fk|public.seo_reviews.seo_reviews_project_scope_fk",
+        "n|fk|public.seo_reviews.seo_reviews_project_scope_fk",
+        "e|fk|public.seo_reviews.seo_reviews_project_scope_fk",
+        "n|con|public.seo_reviews.seo_reviews_project_scope_fk"
+      ],
+      "reads": [
+        "n|tbl|public.seo_reviews",
+        "n|sch|public",
+        "n|tbl|public.projects",
+        "n|sch|public",
+        "n|col|public.seo_reviews.project_id",
+        "n|col|public.seo_reviews.workspace_id",
+        "n|col|public.projects.id",
+        "n|col|public.projects.workspace_id",
+        "e|uniqueness|public.projects.id.workspace_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_reviews"
+      ],
+      "writes": [
+        "s|fk|public.seo_reviews.seo_reviews_connection_scope_fk",
+        "n|fk|public.seo_reviews.seo_reviews_connection_scope_fk",
+        "e|fk|public.seo_reviews.seo_reviews_connection_scope_fk",
+        "n|con|public.seo_reviews.seo_reviews_connection_scope_fk"
+      ],
+      "reads": [
+        "n|tbl|public.seo_reviews",
+        "n|sch|public",
+        "n|tbl|public.connections",
+        "n|sch|public",
+        "n|col|public.seo_reviews.connection_id",
+        "n|col|public.seo_reviews.project_id",
+        "n|col|public.seo_reviews.workspace_id",
+        "n|col|public.connections.id",
+        "n|col|public.connections.project_id",
+        "n|col|public.connections.workspace_id",
+        "e|uniqueness|public.connections.id.project_id.workspace_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_reviews"
+      ],
+      "writes": [
+        "s|fk|public.seo_reviews.seo_reviews_job_scope_fk",
+        "n|fk|public.seo_reviews.seo_reviews_job_scope_fk",
+        "e|fk|public.seo_reviews.seo_reviews_job_scope_fk",
+        "n|con|public.seo_reviews.seo_reviews_job_scope_fk"
+      ],
+      "reads": [
+        "n|tbl|public.seo_reviews",
+        "n|sch|public",
+        "n|tbl|public.background_jobs",
+        "n|sch|public",
+        "n|col|public.seo_reviews.job_id",
+        "n|col|public.seo_reviews.project_id",
+        "n|col|public.seo_reviews.workspace_id",
+        "n|col|public.background_jobs.id",
+        "n|col|public.background_jobs.project_id",
+        "n|col|public.background_jobs.workspace_id",
+        "e|uniqueness|public.background_jobs.id.project_id.workspace_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_revisions"
+      ],
+      "writes": [
+        "s|fk|public.seo_revisions.seo_revisions_review_scope_fk",
+        "n|fk|public.seo_revisions.seo_revisions_review_scope_fk",
+        "e|fk|public.seo_revisions.seo_revisions_review_scope_fk",
+        "n|con|public.seo_revisions.seo_revisions_review_scope_fk"
+      ],
+      "reads": [
+        "n|tbl|public.seo_revisions",
+        "n|sch|public",
+        "n|tbl|public.seo_reviews",
+        "n|sch|public",
+        "n|col|public.seo_revisions.review_id",
+        "n|col|public.seo_revisions.project_id",
+        "n|col|public.seo_revisions.workspace_id",
+        "n|col|public.seo_reviews.id",
+        "n|col|public.seo_reviews.project_id",
+        "n|col|public.seo_reviews.workspace_id",
+        "e|uniqueness|public.seo_reviews.id.project_id.workspace_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "seo_revisions"
+      ],
+      "writes": [
+        "s|fk|public.seo_revisions.seo_revisions_job_scope_fk",
+        "n|fk|public.seo_revisions.seo_revisions_job_scope_fk",
+        "e|fk|public.seo_revisions.seo_revisions_job_scope_fk",
+        "n|con|public.seo_revisions.seo_revisions_job_scope_fk"
+      ],
+      "reads": [
+        "n|tbl|public.seo_revisions",
+        "n|sch|public",
+        "n|tbl|public.background_jobs",
+        "n|sch|public",
+        "n|col|public.seo_revisions.job_id",
+        "n|col|public.seo_revisions.project_id",
+        "n|col|public.seo_revisions.workspace_id",
+        "n|col|public.background_jobs.id",
+        "n|col|public.background_jobs.project_id",
+        "n|col|public.background_jobs.workspace_id",
+        "e|uniqueness|public.background_jobs.id.project_id.workspace_id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "seo_decisions",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "seo_deliveries",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "seo_reviews",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "seo_revisions",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_decisions",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_decisions",
+        "name": "revision_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_decisions",
+        "name": "project_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_decisions",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_decisions",
+        "name": "owner_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_decisions",
+        "name": "digest",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_decisions",
+        "name": "decision",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_decisions",
+        "name": "sequence",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_decisions",
+        "name": "notes",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "''",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_decisions",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "revision_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "review_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "project_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "approval_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "job_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "request_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "verification_request_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "operation",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'delivery'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'queued'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "input",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "digest",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "remote",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "pull_request_state",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "publication",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "generation",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "error",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "dispatch_error",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "started_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "finished_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "heartbeat_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "project_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "connection_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "job_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "request_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'queued'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "input",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "result",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "confirmed_facts",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'[]'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "facts_version",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "facts_confirmed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "current_revision_number",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "generation",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "error",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "dispatch_error",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "started_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "finished_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "heartbeat_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "review_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "project_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "workspace_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "job_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "request_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "number",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "facts_version",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'queued'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "input",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "result",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "digest",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "generation",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "error",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "dispatch_error",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "started_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "finished_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "heartbeat_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "background_jobs",
+        "name": "jobs_active_seo_project_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "project_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"kind\" in ('seo_review','repository_change','publication_check') and \"status\" in ('queued','running')",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_decisions",
+        "name": "seo_decisions_revision_created_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "revision_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "seo_deliveries_project_created_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "project_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "seo_deliveries_status_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "seo_reviews_project_created_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "project_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "seo_reviews_status_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "seo_revisions_project_created_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "project_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "seo_revisions_review_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "review_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "seo_revisions_status_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_decisions",
+        "name": "seo_decisions_revision_scope_fk",
+        "nameExplicit": true,
+        "columns": [
+          "revision_id",
+          "project_id",
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "seo_revisions",
+        "columnsTo": [
+          "id",
+          "project_id",
+          "workspace_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_decisions",
+        "name": "seo_decisions_owner_scope_fk",
+        "nameExplicit": true,
+        "columns": [
+          "workspace_id",
+          "owner_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "workspaces",
+        "columnsTo": [
+          "id",
+          "owner_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "seo_deliveries_revision_scope_fk",
+        "nameExplicit": true,
+        "columns": [
+          "revision_id",
+          "project_id",
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "seo_revisions",
+        "columnsTo": [
+          "id",
+          "project_id",
+          "workspace_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "seo_deliveries_review_scope_fk",
+        "nameExplicit": true,
+        "columns": [
+          "review_id",
+          "project_id",
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "seo_reviews",
+        "columnsTo": [
+          "id",
+          "project_id",
+          "workspace_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "seo_deliveries_approval_scope_fk",
+        "nameExplicit": true,
+        "columns": [
+          "approval_id",
+          "revision_id",
+          "project_id",
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "seo_decisions",
+        "columnsTo": [
+          "id",
+          "revision_id",
+          "project_id",
+          "workspace_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "seo_deliveries_job_scope_fk",
+        "nameExplicit": true,
+        "columns": [
+          "job_id",
+          "project_id",
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "background_jobs",
+        "columnsTo": [
+          "id",
+          "project_id",
+          "workspace_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "seo_reviews_project_scope_fk",
+        "nameExplicit": true,
+        "columns": [
+          "project_id",
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "projects",
+        "columnsTo": [
+          "id",
+          "workspace_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "seo_reviews_connection_scope_fk",
+        "nameExplicit": true,
+        "columns": [
+          "connection_id",
+          "project_id",
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "connections",
+        "columnsTo": [
+          "id",
+          "project_id",
+          "workspace_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "seo_reviews_job_scope_fk",
+        "nameExplicit": true,
+        "columns": [
+          "job_id",
+          "project_id",
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "background_jobs",
+        "columnsTo": [
+          "id",
+          "project_id",
+          "workspace_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "seo_revisions_review_scope_fk",
+        "nameExplicit": true,
+        "columns": [
+          "review_id",
+          "project_id",
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "seo_reviews",
+        "columnsTo": [
+          "id",
+          "project_id",
+          "workspace_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "seo_revisions_job_scope_fk",
+        "nameExplicit": true,
+        "columns": [
+          "job_id",
+          "project_id",
+          "workspace_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "background_jobs",
+        "columnsTo": [
+          "id",
+          "project_id",
+          "workspace_id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_decisions",
+        "name": "seo_decisions_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "seo_deliveries_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "seo_reviews_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "seo_revisions_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_decisions",
+        "name": "seo_decisions_scope_unique",
+        "nameExplicit": true,
+        "columns": [
+          "id",
+          "revision_id",
+          "project_id",
+          "workspace_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_decisions",
+        "name": "seo_decisions_revision_sequence_unique",
+        "nameExplicit": true,
+        "columns": [
+          "revision_id",
+          "sequence"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "seo_deliveries_revision_unique",
+        "nameExplicit": true,
+        "columns": [
+          "revision_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "seo_deliveries_request_unique",
+        "nameExplicit": true,
+        "columns": [
+          "project_id",
+          "request_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "seo_deliveries_verification_request_unique",
+        "nameExplicit": true,
+        "columns": [
+          "project_id",
+          "verification_request_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "seo_reviews_scope_unique",
+        "nameExplicit": true,
+        "columns": [
+          "id",
+          "project_id",
+          "workspace_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "seo_reviews_request_unique",
+        "nameExplicit": true,
+        "columns": [
+          "project_id",
+          "request_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "seo_revisions_scope_unique",
+        "nameExplicit": true,
+        "columns": [
+          "id",
+          "project_id",
+          "workspace_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "seo_revisions_review_number_unique",
+        "nameExplicit": true,
+        "columns": [
+          "review_id",
+          "number"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "seo_revisions_request_unique",
+        "nameExplicit": true,
+        "columns": [
+          "project_id",
+          "request_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "workspaces",
+        "name": "workspaces_id_owner_unique",
+        "nameExplicit": true,
+        "columns": [
+          "id",
+          "owner_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_decisions",
+        "name": "seo_decisions_sequence",
+        "value": "\"sequence\" > 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_decisions",
+        "name": "seo_decisions_kind",
+        "value": "\"decision\" in ('approve','reject','request_changes')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_decisions",
+        "name": "seo_decisions_digest",
+        "value": "\"digest\" ~ '^[a-f0-9]{64}$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "seo_deliveries_status",
+        "value": "\"status\" in ('queued','running','draft_pr','failed','needs_review','merged','deployment_pending','live_verified')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "seo_deliveries_operation",
+        "value": "\"operation\" in ('delivery','verification')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "seo_deliveries_digest",
+        "value": "\"digest\" ~ '^[a-f0-9]{64}$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "seo_deliveries_terminal_finished",
+        "value": "(\"status\" not in ('queued','running')) = (\"finished_at\" is not null)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "seo_reviews_status",
+        "value": "\"status\" in ('queued','running','ready','failed')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "seo_reviews_result_ready",
+        "value": "(\"status\" = 'ready') = (\"result\" is not null)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "seo_reviews_terminal_finished",
+        "value": "(\"status\" in ('ready','failed')) = (\"finished_at\" is not null)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_reviews",
+        "name": "seo_reviews_versions",
+        "value": "\"facts_version\" >= 0 and \"current_revision_number\" >= 0 and \"generation\" >= 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "seo_revisions_status",
+        "value": "\"status\" in ('queued','running','ready','failed')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "seo_revisions_result_ready",
+        "value": "(\"status\" = 'ready') = (\"result\" is not null and \"digest\" is not null)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "seo_revisions_digest",
+        "value": "\"digest\" is null or \"digest\" ~ '^[a-f0-9]{64}$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "seo_revisions_terminal_finished",
+        "value": "(\"status\" in ('ready','failed')) = (\"finished_at\" is not null)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_revisions",
+        "name": "seo_revisions_versions",
+        "value": "\"number\" > 0 and \"facts_version\" > 0 and \"generation\" >= 0",
+        "entityType": "checks"
+      }
+    }
+  ]
+}
