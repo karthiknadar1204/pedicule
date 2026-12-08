@@ -33,7 +33,7 @@ const steps = [
   {
     icon: IconGitPullRequest,
     title: "Build toward the next step",
-    text: "Review Google Search clicks, impressions and queries alongside your model checks. SEO proposals are next.",
+    text: "Inspect your website and code, review the evidence, and approve a checked draft before a GitHub pull request.",
   },
 ];
 
@@ -41,12 +41,12 @@ const faqs = [
   {
     question: "What is Pedicule?",
     answer:
-      "Pedicule checks how model APIs answer your chosen questions and saves the answers, mentions and citations in a private workspace. Search Console reporting shows Google clicks, impressions, queries and pages. A reviewable SEO workflow is next.",
+      "Pedicule checks how model APIs answer your chosen questions and saves the answers, mentions and citations in a private workspace. Search Console reporting shows Google clicks, impressions, queries and pages. The SEO workflow collects website evidence and prepares changes for your review.",
   },
   {
     question: "What can I use in this preview?",
     answer:
-      "Sign in with Google to create a private workspace, save questions, add provider keys or use the included allowance, run API visibility checks and review answer evidence and run history. Connect Search Console to sync search performance and compare reporting periods. Google Analytics reporting and the SEO agent are still planned. GitHub can be connected during setup. The landing page preview is illustrative.",
+      "Sign in with Google to create a private workspace, save questions, add provider keys or use the included allowance, run API visibility checks and review answer evidence and run history. Connect Search Console to sync search performance and compare reporting periods. Connect GitHub during setup to inspect code and prepare reviewable SEO changes. Google Analytics reporting can be added later. The landing page preview is illustrative.",
   },
   {
     question: "Does this read real users’ ChatGPT conversations?",
@@ -61,7 +61,7 @@ const faqs = [
   {
     question: "Will the agent publish changes automatically?",
     answer:
-      "The planned workflow puts a concrete draft and its changes in front of you first. You decide what gets approved before publication.",
+      "You confirm product facts and review the exact draft and checks. Your approval allows a draft GitHub pull request. You control merging and deployment; the app can then verify the live pages.",
   },
 ];
 
@@ -129,9 +129,9 @@ export default function Home() {
                 from insight to action.
               </h2>
               <p>
-                AI answer checks and Search Console reporting are available now.
-                Reviewable website proposals are the next step in this planned
-                workflow.
+                Collect your website evidence, review connected search data, and
+                choose a useful next step. Supported changes become checked
+                drafts for your approval.
               </p>
               <ul>
                 <li>
@@ -154,7 +154,7 @@ export default function Home() {
             </div>
             <div
               className="workflow-map"
-              aria-label="Planned workflow: answer checks and connected Google data lead to an SEO proposal, an owner review, and a new measurement"
+              aria-label="Manual workflow: collected evidence and connected Google data inform a proposal, owner review, and live verification"
             >
               <div className="map-inputs">
                 <div>
@@ -173,14 +173,14 @@ export default function Home() {
                   <IconSparkles size={25} aria-hidden="true" />
                 </div>
                 <div>
-                  <strong>An SEO proposal, planned</strong>
+                  <strong>An evidence-backed proposal</strong>
                   <span>Evidence, draft and a clear reason.</span>
                 </div>
               </div>
               <div className="map-connector" />
               <div className="map-review">
                 <IconBrandGithub size={23} aria-hidden="true" />
-                <span>A website change, planned</span>
+                <span>A reviewed GitHub draft</span>
                 <span className="review-tag">Your approval</span>
               </div>
               <p className="map-followup">
