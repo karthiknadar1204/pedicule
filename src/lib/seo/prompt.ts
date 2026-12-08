@@ -7,6 +7,7 @@ import type {
   SeoReviewInput,
   SeoReviewResult,
   SeoRevisionInput,
+  SeoRecommendation,
 } from "./types";
 
 const text = z.string().trim().min(1).max(4000);
@@ -158,7 +159,7 @@ export function safePublicPath(path: string) {
   );
 }
 
-function productEvidence(item: SeoEvidence | undefined) {
+export function productEvidence(item: SeoEvidence | undefined) {
   if (item?.kind === "repository") return true;
   if (item?.kind !== "website") return false;
   try {
@@ -191,19 +192,32 @@ export function validateSeoReviewOutput(
     throw new SeoValidationError(
       "The SEO model returned unknown or duplicate evidence references.",
     );
-  if (
-    result.facts.some(
-      (f) => !f.evidenceIds.some((id) => productEvidence(allowed.get(id))),
-    )
-  )
+  const productIds = new Set(
+    evidence.filter(productEvidence).map((item) => item.id),
+  );
+  const unsupportedFacts = result.facts.filter((fact) =>
+    fact.evidenceIds.some((id) => !productIds.has(id)),
+  );
+  if (unsupportedFacts.length)
     throw new SeoValidationError(
-      "Product facts require public website or repository evidence.",
+      `Product facts require public website or repository evidence. Correct fact IDs ${JSON.stringify(unsupportedFacts.map((fact) => fact.id).slice(0, 6))}. Available product evidence IDs include ${JSON.stringify([...productIds].slice(0, 12))}. Search Console and AI samples cannot support public product facts.`.slice(
+        0,
+        1100,
+      ),
     );
   if (!result.stages.every((stage, index) => stage.stage === index + 1))
     throw new SeoValidationError(
       "The SEO model returned an invalid workflow stage order.",
     );
   const recommendation = result.recommendation;
+  if (
+    !result.facts.length &&
+    recommendation.kind !== "gather" &&
+    recommendation.kind !== "observe"
+  )
+    throw new SeoValidationError(
+      "No public product facts were verified. Finish with gather or observe, or read a product source and cite its returned product evidence IDs before choosing change or no_change.",
+    );
   if (recommendation.kind === "change") {
     if (!result.facts.length)
       throw new SeoValidationError(
@@ -248,7 +262,38 @@ export function validateSeoReviewOutput(
         }
       : stage,
   );
-  return { ...result, evidence, stages };
+  let normalized: SeoRecommendation;
+  switch (recommendation.kind) {
+    case "change":
+      normalized = recommendation;
+      break;
+    case "gather":
+      normalized = {
+        ...recommendation,
+        title: "More evidence needed",
+        summary: recommendation.missingEvidence.join(" ").slice(0, 4000),
+      };
+      break;
+    case "observe":
+      normalized = {
+        ...recommendation,
+        title: "Keep observing",
+        summary: recommendation.nextReviewTrigger,
+      };
+      break;
+    case "no_change":
+      normalized = {
+        ...recommendation,
+        title: "No change proposed",
+        summary: recommendation.reason,
+      };
+      break;
+    default: {
+      const exhaustive: never = recommendation;
+      return exhaustive;
+    }
+  }
+  return { ...result, recommendation: normalized, evidence, stages };
 }
 
 export function validateSeoDraftOutput(

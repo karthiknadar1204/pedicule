@@ -99,6 +99,40 @@ export class SeoRuntimeIntegrityError extends Error {}
 
 type JsonValue =
   null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };
+type RuntimeEntryKind = "file" | "directory" | "symlink" | "other";
+export type SeoRuntimeFiles = {
+  read: (relative: string) => Promise<Buffer>;
+  kind: (relative: string) => Promise<RuntimeEntryKind>;
+  list: (
+    relative: string,
+  ) => Promise<{ name: string; kind: RuntimeEntryKind }[]>;
+};
+function entryKind(entry: {
+  isSymbolicLink: () => boolean;
+  isDirectory: () => boolean;
+  isFile: () => boolean;
+}): RuntimeEntryKind {
+  if (entry.isSymbolicLink()) return "symlink";
+  if (entry.isDirectory()) return "directory";
+  if (entry.isFile()) return "file";
+  return "other";
+}
+const runtimeFiles: SeoRuntimeFiles = {
+  read: (relative) =>
+    readFile(join(process.cwd(), "src", "seo-runtime", relative)),
+  kind: async (relative) =>
+    entryKind(await lstat(join(process.cwd(), "src", "seo-runtime", relative))),
+  list: async (relative) => {
+    const entries = await readdir(
+      join(process.cwd(), "src", "seo-runtime", relative),
+      { withFileTypes: true },
+    );
+    return entries.map((entry) => ({
+      name: entry.name,
+      kind: entryKind(entry),
+    }));
+  },
+};
 function canonicalJson(value: JsonValue): string {
   if (value === null || typeof value !== "object") return JSON.stringify(value);
   if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
@@ -109,22 +143,24 @@ function canonicalJson(value: JsonValue): string {
 }
 
 async function packageFiles(
-  directory: string,
+  source: SeoRuntimeFiles,
   relative = "skills",
 ): Promise<string[]> {
-  const entries = await readdir(join(directory, relative), {
-    withFileTypes: true,
-  });
+  if ((await source.kind(relative)) !== "directory")
+    throw new SeoRuntimeIntegrityError(
+      "The pinned SEO runtime requires regular directories.",
+    );
+  const entries = await source.list(relative);
   const files: string[] = [];
   for (const entry of entries) {
     const path = `${relative}/${entry.name}`;
-    if (entry.isSymbolicLink())
+    if (entry.kind === "symlink")
       throw new SeoRuntimeIntegrityError(
         "The pinned SEO runtime cannot contain symbolic links.",
       );
-    if (entry.isDirectory())
-      files.push(...(await packageFiles(directory, path)));
-    else if (entry.isFile()) files.push(path);
+    if (entry.kind === "directory")
+      files.push(...(await packageFiles(source, path)));
+    else if (entry.kind === "file") files.push(path);
     else
       throw new SeoRuntimeIntegrityError(
         "The pinned SEO runtime contains an unsupported file type.",
@@ -133,21 +169,23 @@ async function packageFiles(
   return files.sort();
 }
 
-async function readVerifiedRuntime(directory: string) {
-  const manifestFile = join(directory, "manifest.json");
-  if (!(await lstat(manifestFile)).isFile())
+async function readVerifiedRuntime(source: SeoRuntimeFiles) {
+  if (
+    (await source.kind("")) !== "directory" ||
+    (await source.kind("manifest.json")) !== "file"
+  )
     throw new SeoRuntimeIntegrityError(
       "The pinned SEO manifest must be a regular file.",
     );
   const manifest = manifestSchema.parse(
-    JSON.parse(await readFile(manifestFile, "utf8")),
+    JSON.parse((await source.read("manifest.json")).toString("utf8")),
   );
   const manifestHash = createHash("sha256")
     .update(canonicalJson(manifest))
     .digest("hex");
   if (manifestHash !== SEO_RUNTIME_MANIFEST_HASH)
     throw new SeoRuntimeIntegrityError("The pinned SEO manifest has changed.");
-  const paths = await packageFiles(directory);
+  const paths = await packageFiles(source);
   if (
     paths.length !== manifest.files.length ||
     paths.some((path, index) => path !== manifest.files[index]?.path)
@@ -158,7 +196,7 @@ async function readVerifiedRuntime(directory: string) {
   const contents = new Map(
     await Promise.all(
       manifest.files.map(async (file) => {
-        const data = await readFile(join(directory, file.path));
+        const data = await source.read(file.path);
         if (
           data.byteLength !== file.bytes ||
           createHash("sha256").update(data).digest("hex") !== file.sha256
@@ -173,17 +211,16 @@ async function readVerifiedRuntime(directory: string) {
   return { manifest, manifestHash, contents };
 }
 
-export async function verifySeoRuntime({ directory }: { directory: string }) {
-  const { manifest, manifestHash } = await readVerifiedRuntime(directory);
+export async function verifySeoRuntime({ files }: { files: SeoRuntimeFiles }) {
+  const { manifest, manifestHash } = await readVerifiedRuntime(files);
   return { manifest, manifestHash };
 }
 
 export async function loadSeoRuntime({
   mode = "review",
 }: { mode?: SeoRuntimeMode } = {}) {
-  const { manifest, manifestHash, contents } = await readVerifiedRuntime(
-    join(process.cwd(), "src", "seo-runtime"),
-  );
+  const { manifest, manifestHash, contents } =
+    await readVerifiedRuntime(runtimeFiles);
   const sources = manifest.contexts[mode].map((path) => {
     const content = contents.get(path);
     if (content === undefined)

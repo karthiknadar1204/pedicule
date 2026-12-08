@@ -2,8 +2,10 @@ import { afterEach, expect, mock, test } from "bun:test";
 import { createHash } from "node:crypto";
 import {
   cp,
+  lstat,
   mkdtemp,
   readFile,
+  readdir,
   rm,
   symlink,
   writeFile,
@@ -15,6 +17,32 @@ mock.module("server-only", () => ({}));
 const { loadSeoRuntime, verifySeoRuntime, SeoRuntimeIntegrityError } =
   await import("../../src/lib/seo/runtime");
 const packageDirectory = join(process.cwd(), "src", "seo-runtime");
+function runtimeFiles(
+  directory: string,
+): import("../../src/lib/seo/runtime").SeoRuntimeFiles {
+  const kind = (entry: {
+    isSymbolicLink: () => boolean;
+    isDirectory: () => boolean;
+    isFile: () => boolean;
+  }) =>
+    entry.isSymbolicLink()
+      ? "symlink"
+      : entry.isDirectory()
+        ? "directory"
+        : entry.isFile()
+          ? "file"
+          : "other";
+  return {
+    read: (relative) => readFile(join(directory, relative)),
+    kind: async (relative) => kind(await lstat(join(directory, relative))),
+    list: async (relative) =>
+      (await readdir(join(directory, relative), { withFileTypes: true })).map(
+        (entry) => ({ name: entry.name, kind: kind(entry) }),
+      ),
+  };
+}
+const verify = (directory: string) =>
+  verifySeoRuntime({ files: runtimeFiles(directory) });
 const temporary: string[] = [];
 afterEach(async () => {
   await Promise.all(
@@ -31,9 +59,7 @@ async function copiedRuntime() {
 }
 
 test("pinned runtime verifies all original bytes and preserves the source and companion package", async () => {
-  const { manifest, manifestHash } = await verifySeoRuntime({
-    directory: packageDirectory,
-  });
+  const { manifest, manifestHash } = await verify(packageDirectory);
   expect(manifestHash).toHaveLength(64);
   expect(manifest.source.commit).toBe(
     "e190d8ea29447330439faadd372ebce16770a746",
@@ -70,7 +96,7 @@ test("pinned runtime verifies all original bytes and preserves the source and co
 });
 
 test("review and draft contexts contain complete selected files within the bound and keep deferred work explicit", async () => {
-  const { manifest } = await verifySeoRuntime({ directory: packageDirectory });
+  const { manifest } = await verify(packageDirectory);
   for (const mode of ["review", "draft"] satisfies ("review" | "draft")[]) {
     const runtime = await loadSeoRuntime({ mode });
     expect(runtime.instructions.length).toBeLessThanOrEqual(60_000);
@@ -101,14 +127,12 @@ test("review and draft contexts contain complete selected files within the bound
 
 test("manifest formatting does not change its canonical identity", async () => {
   const directory = await copiedRuntime();
-  const before = await verifySeoRuntime({ directory });
+  const before = await verify(directory);
   await writeFile(
     join(directory, "manifest.json"),
     JSON.stringify(before.manifest),
   );
-  expect((await verifySeoRuntime({ directory })).manifestHash).toBe(
-    before.manifestHash,
-  );
+  expect((await verify(directory)).manifestHash).toBe(before.manifestHash);
 });
 
 test("changed source bytes and changed manifest policy are rejected", async () => {
@@ -116,11 +140,11 @@ test("changed source bytes and changed manifest policy are rejected", async () =
   const path = join(directory, "skills/launch-app-seo/SKILL.md");
   const original = await readFile(path, "utf8");
   await writeFile(path, `${original}\nUnreviewed source change.\n`);
-  await expect(verifySeoRuntime({ directory })).rejects.toBeInstanceOf(
+  await expect(verify(directory)).rejects.toBeInstanceOf(
     SeoRuntimeIntegrityError,
   );
   await writeFile(path, original);
-  const { manifest } = await verifySeoRuntime({ directory });
+  const { manifest } = await verify(directory);
   await writeFile(
     join(directory, "manifest.json"),
     JSON.stringify({
@@ -129,7 +153,7 @@ test("changed source bytes and changed manifest policy are rejected", async () =
         manifest.policyInstructions + " Unreviewed policy change.",
     }),
   );
-  await expect(verifySeoRuntime({ directory })).rejects.toBeInstanceOf(
+  await expect(verify(directory)).rejects.toBeInstanceOf(
     SeoRuntimeIntegrityError,
   );
 });
@@ -138,17 +162,22 @@ test("unlisted files, missing files and symbolic-link replacements are rejected"
   const directory = await copiedRuntime();
   const extra = join(directory, "skills/launch-app-seo/unreviewed.md");
   await writeFile(extra, "Not pinned.");
-  await expect(verifySeoRuntime({ directory })).rejects.toBeInstanceOf(
+  await expect(verify(directory)).rejects.toBeInstanceOf(
     SeoRuntimeIntegrityError,
   );
   await rm(extra);
   const path = join(directory, "skills/launch-app-seo/SKILL.md");
   await rm(path);
-  await expect(verifySeoRuntime({ directory })).rejects.toBeInstanceOf(
+  await expect(verify(directory)).rejects.toBeInstanceOf(
     SeoRuntimeIntegrityError,
   );
   await symlink(join(packageDirectory, "skills/launch-app-seo/SKILL.md"), path);
-  await expect(verifySeoRuntime({ directory })).rejects.toBeInstanceOf(
+  await expect(verify(directory)).rejects.toBeInstanceOf(
+    SeoRuntimeIntegrityError,
+  );
+  await rm(join(directory, "skills"), { recursive: true, force: true });
+  await symlink(join(packageDirectory, "skills"), join(directory, "skills"));
+  await expect(verify(directory)).rejects.toBeInstanceOf(
     SeoRuntimeIntegrityError,
   );
 });
