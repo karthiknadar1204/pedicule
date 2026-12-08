@@ -21,9 +21,10 @@ async function mutate(
   try {
     destination = await operation(user.id);
   } catch (error) {
-    destination = `/dashboard?error=${error instanceof ConnectionError ? error.code : "connection_failed"}`;
+    destination = `/dashboard/connections?error=${error instanceof ConnectionError ? error.code : "connection_failed"}`;
   }
   revalidatePath("/dashboard");
+  revalidatePath("/dashboard/connections");
   redirect(destination);
 }
 export async function saveWebsite(formData: FormData) {
@@ -33,7 +34,7 @@ export async function saveWebsite(formData: FormData) {
       formData.get("websiteUrl"),
       formData.get("name"),
     );
-    return "/dashboard?notice=website_saved";
+    return "/dashboard/connections?notice=website_saved";
   });
 }
 export async function connectProvider(formData: FormData) {
@@ -44,7 +45,7 @@ export async function connectProvider(formData: FormData) {
 export async function refreshProvider(formData: FormData) {
   return mutate(
     async (ownerId) =>
-      `/dashboard?notice=${await refreshProviderForOwner(ownerId, parseProvider(formData.get("provider")))}`,
+      `/dashboard/connections?notice=${await refreshProviderForOwner(ownerId, parseProvider(formData.get("provider")))}`,
   );
 }
 export async function selectResource(formData: FormData) {
@@ -54,12 +55,12 @@ export async function selectResource(formData: FormData) {
       parseProvider(formData.get("provider")),
       formData.get("resourceId"),
     );
-    return "/dashboard?notice=resource_verified";
+    return "/dashboard/connections?notice=resource_verified";
   });
 }
 export async function finishOnboarding() {
   return mutate(async (ownerId) => {
     await finishOnboardingForOwner(ownerId);
-    return "/dashboard?notice=connections_verified";
+    return "/dashboard/visibility?notice=connections_verified";
   });
 }

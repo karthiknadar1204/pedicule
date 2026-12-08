@@ -5,13 +5,22 @@ import {
   foreignKey,
   index,
   integer,
+  jsonb,
   pgEnum,
   pgTable,
   text,
   timestamp,
   unique,
+  uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
+import type {
+  RunSnapshot,
+  Source,
+  Mention,
+  EngineSelection,
+  CredentialProvider,
+} from "@/lib/monitoring/types";
 import type {
   ConnectionId,
   JobId,
@@ -255,6 +264,11 @@ export const backgroundJobs = pgTable(
       columns: [table.projectId, table.workspaceId],
       foreignColumns: [projects.id, projects.workspaceId],
     }).onDelete("cascade"),
+    unique("jobs_id_project_workspace_unique").on(
+      table.id,
+      table.projectId,
+      table.workspaceId,
+    ),
     unique("jobs_request_unique").on(
       table.projectId,
       table.kind,
@@ -279,5 +293,305 @@ export const backgroundJobs = pgTable(
       "jobs_failed_error",
       sql`${table.status} <> 'failed' or nullif(trim(${table.lastError}), '') is not null`,
     ),
+  ],
+);
+
+export const monitoringProfiles = pgTable(
+  "monitoring_profiles",
+  {
+    projectId: uuid("project_id").$type<ProjectId>().primaryKey(),
+    workspaceId: uuid("workspace_id").$type<WorkspaceId>().notNull(),
+    brandName: text("brand_name").notNull(),
+    aliases: jsonb("aliases").$type<string[]>().default([]).notNull(),
+    description: text("description").default("").notNull(),
+    engines: jsonb("engines").$type<EngineSelection[]>().notNull(),
+    replicates: integer("replicates").default(1).notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.projectId, t.workspaceId],
+      foreignColumns: [projects.id, projects.workspaceId],
+      name: "monitoring_profiles_scope_fk",
+    }).onDelete("cascade"),
+    check(
+      "monitoring_profiles_replicates",
+      sql`${t.replicates} between 1 and 10`,
+    ),
+    check(
+      "monitoring_profiles_brand",
+      sql`length(trim(${t.brandName})) between 1 and 120`,
+    ),
+  ],
+);
+
+export const monitoringTopics = pgTable(
+  "monitoring_topics",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    projectId: uuid("project_id").$type<ProjectId>().notNull(),
+    workspaceId: uuid("workspace_id").$type<WorkspaceId>().notNull(),
+    name: text("name").notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.projectId, t.workspaceId],
+      foreignColumns: [projects.id, projects.workspaceId],
+      name: "monitoring_topics_scope_fk",
+    }).onDelete("cascade"),
+    unique("monitoring_topics_scope_unique").on(
+      t.id,
+      t.projectId,
+      t.workspaceId,
+    ),
+    check(
+      "monitoring_topics_name",
+      sql`length(trim(${t.name})) between 1 and 160`,
+    ),
+  ],
+);
+
+export const monitoringQuestions = pgTable(
+  "monitoring_questions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    projectId: uuid("project_id").$type<ProjectId>().notNull(),
+    workspaceId: uuid("workspace_id").$type<WorkspaceId>().notNull(),
+    topicId: uuid("topic_id").notNull(),
+    text: text("text").notNull(),
+    active: boolean("active").default(true).notNull(),
+    source: text("source").$type<"manual" | "ai">().default("manual").notNull(),
+    specificity: text("specificity")
+      .$type<"general" | "mid" | "niche">()
+      .default("general")
+      .notNull(),
+    kind: text("kind")
+      .$type<"neutral" | "branded">()
+      .default("neutral")
+      .notNull(),
+    targetUrl: text("target_url"),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.topicId, t.projectId, t.workspaceId],
+      foreignColumns: [
+        monitoringTopics.id,
+        monitoringTopics.projectId,
+        monitoringTopics.workspaceId,
+      ],
+      name: "monitoring_questions_topic_scope_fk",
+    }).onDelete("cascade"),
+    check(
+      "monitoring_questions_text",
+      sql`length(trim(${t.text})) between 1 and 2000`,
+    ),
+    check(
+      "monitoring_questions_variants",
+      sql`${t.source} in ('manual','ai') and ${t.kind} in ('neutral','branded') and ${t.specificity} in ('general','mid','niche')`,
+    ),
+    index("monitoring_questions_project_idx").on(t.projectId),
+  ],
+);
+
+export const monitoringCompetitors = pgTable(
+  "monitoring_competitors",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    projectId: uuid("project_id").$type<ProjectId>().notNull(),
+    workspaceId: uuid("workspace_id").$type<WorkspaceId>().notNull(),
+    name: text("name").notNull(),
+    aliases: jsonb("aliases").$type<string[]>().default([]).notNull(),
+    domain: text("domain"),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.projectId, t.workspaceId],
+      foreignColumns: [projects.id, projects.workspaceId],
+      name: "monitoring_competitors_scope_fk",
+    }).onDelete("cascade"),
+    check(
+      "monitoring_competitors_name",
+      sql`length(trim(${t.name})) between 1 and 120`,
+    ),
+  ],
+);
+
+export const monitoringCredentials = pgTable(
+  "monitoring_credentials",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    projectId: uuid("project_id").$type<ProjectId>().notNull(),
+    workspaceId: uuid("workspace_id").$type<WorkspaceId>().notNull(),
+    provider: text("provider").$type<CredentialProvider>().notNull(),
+    ciphertext: text("ciphertext").notNull(),
+    hint: text("hint").notNull(),
+    searchVerified: jsonb("search_verified")
+      .$type<string[]>()
+      .default([])
+      .notNull(),
+    verifiedAt: timestamp("verified_at", { withTimezone: true }).notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.projectId, t.workspaceId],
+      foreignColumns: [projects.id, projects.workspaceId],
+      name: "monitoring_credentials_scope_fk",
+    }).onDelete("cascade"),
+    unique("monitoring_credentials_provider_unique").on(
+      t.projectId,
+      t.provider,
+    ),
+    check(
+      "monitoring_credentials_provider",
+      sql`${t.provider} in ('openai','anthropic','google','perplexity','concentrate')`,
+    ),
+  ],
+);
+
+export const monitoringRuns = pgTable(
+  "monitoring_runs",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    projectId: uuid("project_id").$type<ProjectId>().notNull(),
+    workspaceId: uuid("workspace_id").$type<WorkspaceId>().notNull(),
+    jobId: uuid("job_id").$type<JobId>().notNull(),
+    requestId: uuid("request_id").notNull(),
+    status: text("status")
+      .$type<"queued" | "running" | "completed" | "partial" | "failed">()
+      .default("queued")
+      .notNull(),
+    snapshot: jsonb("snapshot").$type<RunSnapshot>().notNull(),
+    generation: integer("generation").default(0).notNull(),
+    dispatchError: text("dispatch_error"),
+    error: text("error"),
+    startedAt: timestamp("started_at", { withTimezone: true }),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+    heartbeatAt: timestamp("heartbeat_at", { withTimezone: true }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.jobId, t.projectId, t.workspaceId],
+      foreignColumns: [
+        backgroundJobs.id,
+        backgroundJobs.projectId,
+        backgroundJobs.workspaceId,
+      ],
+      name: "monitoring_runs_job_scope_fk",
+    }).onDelete("cascade"),
+    unique("monitoring_runs_scope_unique").on(t.id, t.projectId, t.workspaceId),
+    unique("monitoring_runs_request_unique").on(t.projectId, t.requestId),
+    uniqueIndex("monitoring_runs_active_unique")
+      .on(t.projectId)
+      .where(sql`${t.status} in ('queued','running')`),
+    check(
+      "monitoring_runs_status",
+      sql`${t.status} in ('queued','running','completed','partial','failed')`,
+    ),
+    index("monitoring_runs_status_idx").on(t.status),
+  ],
+);
+
+export const monitoringAnswers = pgTable(
+  "monitoring_answers",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    runId: uuid("run_id").notNull(),
+    projectId: uuid("project_id").$type<ProjectId>().notNull(),
+    workspaceId: uuid("workspace_id").$type<WorkspaceId>().notNull(),
+    questionId: uuid("question_id").notNull(),
+    engineKey: text("engine_key").notNull(),
+    replicate: integer("replicate").notNull(),
+    attempt: integer("attempt").default(0).notNull(),
+    status: text("status")
+      .$type<"pending" | "running" | "succeeded" | "failed">()
+      .default("pending")
+      .notNull(),
+    text: text("text"),
+    sources: jsonb("sources").$type<Source[]>().default([]).notNull(),
+    mentions: jsonb("mentions").$type<Mention[]>().default([]).notNull(),
+    actualModel: text("actual_model"),
+    grounding: text("grounding").$type<
+      "confirmed" | "unconfirmed" | "disabled"
+    >(),
+    analysisStatus: text("analysis_status")
+      .$type<"pending" | "complete" | "failed" | "not_needed">()
+      .default("pending")
+      .notNull(),
+    analysisError: text("analysis_error"),
+    error: text("error"),
+    inputTokens: integer("input_tokens").default(0).notNull(),
+    outputTokens: integer("output_tokens").default(0).notNull(),
+    startedAt: timestamp("started_at", { withTimezone: true }),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.runId, t.projectId, t.workspaceId],
+      foreignColumns: [
+        monitoringRuns.id,
+        monitoringRuns.projectId,
+        monitoringRuns.workspaceId,
+      ],
+      name: "monitoring_answers_run_scope_fk",
+    }).onDelete("cascade"),
+    unique("monitoring_answers_slot_unique").on(
+      t.runId,
+      t.questionId,
+      t.engineKey,
+      t.replicate,
+    ),
+    check(
+      "monitoring_answers_replicate",
+      sql`${t.replicate} between 1 and 10 and ${t.attempt} >= 0`,
+    ),
+    check(
+      "monitoring_answers_status",
+      sql`${t.status} in ('pending','running','succeeded','failed') and ${t.analysisStatus} in ('pending','complete','failed','not_needed')`,
+    ),
+    check(
+      "monitoring_answers_success",
+      sql`${t.status} <> 'succeeded' or (${t.text} is not null and ${t.actualModel} is not null and ${t.grounding} is not null)`,
+    ),
+    index("monitoring_answers_run_idx").on(t.runId),
+  ],
+);
+
+export const monitoringUsage = pgTable(
+  "monitoring_usage",
+  {
+    ownerId: text("owner_id")
+      .$type<UserId>()
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    period: text("period").notNull(),
+    kind: text("kind").$type<"trial" | "analysis">().notNull(),
+    used: integer("used").default(0).notNull(),
+    limit: integer("limit").notNull(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    unique("monitoring_usage_owner_period_kind_unique").on(
+      t.ownerId,
+      t.period,
+      t.kind,
+    ),
+    check(
+      "monitoring_usage_quota",
+      sql`${t.used} >= 0 and ${t.used} <= ${t.limit} and ${t.limit} > 0`,
+    ),
+    check("monitoring_usage_kind", sql`${t.kind} in ('trial','analysis')`),
   ],
 );

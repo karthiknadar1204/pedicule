@@ -2,9 +2,9 @@
 
 ## Current state
 
-The owner supplied the Next.js application, shadcn components, Drizzle configuration and Neon connection setup. Developer skills and the database foundation are installed. The landing page, Google sign-in, private workspace and Composio onboarding are implemented. Monitoring and the SEO agent are the next work.
+The owner supplied the Next.js application, shadcn components, Drizzle configuration and Neon connection setup. Developer skills and the database foundation are installed. The landing page, Google sign-in, private workspace and Composio onboarding are implemented. AI visibility monitoring is implemented with saved questions, background answer checks, evidence and history. Google reporting sync and the SEO agent are the next phases.
 
-The database defines users, owner workspaces, projects, connection records, background jobs and Better Auth's accounts, sessions and verifications. The foundation and Google auth migrations have been applied to the configured Neon database. Each migration was followed by `push`, which detected no further changes. Connected onboarding reuses these tables and needs no migration.
+The database defines users, owner workspaces, projects, connection records, background jobs, monitoring profiles, topics, questions, competitors, encrypted provider credentials, runs, answers and usage, plus Better Auth's accounts, sessions and verifications. The foundation and Google auth migrations have been applied to the configured Neon database. Each migration was followed by `push`, which detected no further changes. Connected onboarding reused the foundation tables. The monitoring migration adds eight tables and tenant-scoped constraints. It was applied with `migrate` followed by `push`, which detected no further changes.
 
 Use Bun for the existing application scripts. For authorized database work, follow the exact migration command order in `AGENTS.md`.
 
@@ -54,9 +54,25 @@ The ignored `.env.local` also holds `COMPOSIO_API_KEY`, `COMPOSIO_SEARCH_CONSOLE
 
 Website saves use a database batch. Initial saves reuse the workspace UUID as the first project UUID to make concurrent submissions idempotent. Changing the website clears resource verification. Connection writes compare the stored attempt and a monotonic timestamp revision, so an older callback or resource check cannot overwrite a newer selection. GitHub and Analytics resource enumeration follows pagination with explicit caps instead of silently dropping choices.
 
-Selecting a resource performs a fresh list and a bounded provider read. Search Console queries one reporting row, Analytics requests a small report, and GitHub reads repository metadata and root contents. A successful empty Google report is valid. Search Console and GitHub must verify before the workspace advances to `questions`. Analytics is optional during onboarding and can be added later; it remains unfinished until a property verifies. Monitoring is a later phase. Browser reloads reconstruct progress from database rows.
+Selecting a resource performs a fresh list and a bounded provider read. Search Console queries one reporting row, Analytics requests a small report, and GitHub reads repository metadata and root contents. A successful empty Google report is valid. Search Console and GitHub must verify before the workspace advances to `questions`. Analytics is optional during onboarding and can be added later; it remains unfinished until a property verifies. Monitoring is available after onboarding. Browser reloads reconstruct progress from database rows.
 
 `tests/unit/connections.test.ts` exercises upstream contracts with controlled responses. `tests/database/onboarding.test.ts` uses real Neon rows and controlled provider responses to verify owner isolation, resume, resource rejection, stale requests, concurrent intake and completion. These tests do not replace live provider consent and verification.
+
+## AI visibility monitoring
+
+Set `OPENAI_API_KEY`, `REDIS_URL` and `PROVIDER_ENCRYPTION_KEY` in ignored `.env.local`. The encryption key must decode to 32 bytes of base64url. Generate it once with `openssl rand -base64 32 | tr '+/' '-_' | tr -d '=\n'` and keep it stable. Changing it makes existing provider credentials unreadable. `ANALYSIS_MODEL` defaults to `gpt-4o-mini`.
+
+Start Redis with `bun run redis`, the persistent worker with `bun run worker`, and Next.js with `bun run dev --hostname 127.0.0.1 --port 3000` in separate terminals. The Redis script binds only to loopback on port 6385 and stores append-only state in ignored `.local/redis`. If the parent shell already exports an OpenAI key, run the app and worker with `env -u OPENAI_API_KEY` so `.env.local` supplies the intended key.
+
+In AI visibility, save the brand, explicit aliases and model settings. Add topics, generate eight questions per topic or enter questions, review them, add competitors, and start an answer check. The current limits are 10 topics, 50 active questions, 10 competitors, 10 replicates and 200 answers per run. Each owner has 20 lifetime included OpenAI answer attempts and 30 analysis operations per UTC day. Reservations count attempts, including failures. Customer keys pay their own answer requests. The app funds question generation, competitor suggestions and sentiment analysis.
+
+Provider keys are verified, encrypted with AES-256-GCM and bound to their workspace and provider. The browser receives only masked hints. Queue messages contain a run ID. Run snapshots preserve questions, brand, competitors, model, route, search mode and system instructions. Raw answers, returned model, source URLs, search evidence and analysis outcomes remain available in run history.
+
+Primary mention rates use successful neutral answers. Search-enabled runs require native search evidence for primary metrics. Branded questions and failed or unconfirmed answers are counted separately. URL strings do not count as prose mentions. Sentiment and recommendation failures remain unknown. Share of voice compares only tracked entities. Small samples display uncertainty and cannot establish market-wide visibility. These are model API measurements, not real users' private chats or Google AI Overviews. DataForSEO is not used.
+
+The worker resumes queued database records after dispatch failures. Only rate limits receive bounded automatic provider retries. Timeouts, transport failures and server errors stop because a paid request may already have completed. Explicit retries reuse captured answers and can retry analysis alone. Recurring schedules and alerts belong to phase 7.
+
+Live verification covered OpenAI question generation, competitor suggestions and a three-answer native-search run. Other provider adapters and the optional Concentrate gateway have controlled contract tests and require customer credentials for live verification. Unit and real-database tests cover tenant isolation, quotas, snapshots, duplicate prevention, metrics, recovery and stale-worker fencing. Stop the worker before running database tests so it does not consume test queue records.
 
 ## Product decisions
 
@@ -64,7 +80,7 @@ Selecting a resource performs a fresh list and a bounded provider read. Search C
 - Better Auth handles Google sign-in; one private owner workspace initially.
 - Prompt for Google reporting and GitHub connections during initial onboarding, before the first review.
 - Composio handles Search Console, Google Analytics and GitHub authorizations. Store connection references against the owner and selected project resources. A separate reporting grant can use the same Google account as sign-in.
-- Retain Lettertrace's model API monitoring approach and provider-key/trial pattern initially. Identify the actual model and measurement surface in every run. DataForSEO is outside the first release.
+- Use model API monitoring with encrypted customer keys and a bounded included allowance initially. Identify the actual model and measurement surface in every run. DataForSEO is outside the first release.
 - The app supplies analysis and SEO agent models with strict per-account usage caps.
 - Redis and BullMQ coordinate background work; a persistent worker executes it. Neon stores project state, evidence, jobs, approvals and history.
 - Run repository edits and checks in an isolated checkout. An owner reviews the concrete change before publication. Record deployment separately and verify live URLs.
@@ -74,7 +90,7 @@ Selecting a resource performs a fresh list and a bounded provider read. Search C
 
 1. **Foundation:** inspect the installed Next.js guides, retain the starter, define owner/project/job records and the application navigation. Verify ownership boundaries and the database workflow.
 2. **Auth and connected onboarding:** implement Google sign-in with Better Auth, resume-safe onboarding, website intake and Composio prompts for Search Console, Analytics and GitHub. Select properties and a repository, then perform a bounded read to verify access. Prepare production OAuth callbacks, branding and applicable review early.
-3. **Lettertrace-style monitoring:** port the portable question, provider-call, answer analysis and reporting logic from the audited Lettertrace revision. Preserve reviewed questions and model settings for each run, separate branded checks, retain sources and show partial failures accurately. Move execution into BullMQ workers rather than copying Supabase auth or cron infrastructure.
+3. **AI visibility monitoring:** implement saved questions, provider calls, answer analysis and reporting. Preserve reviewed questions and model settings for each run, separate branded checks, retain sources and show partial failures accurately. Move execution into BullMQ workers rather than copying Supabase auth or cron infrastructure.
 4. **Google reporting:** sync the selected properties' search and analytics reports. Record scopes, date windows, freshness and missing data. Keep visits, conversions and model mention rates distinct.
 5. **SEO skill runner:** package a pinned, selected runtime version of `launch-app-seo` and its required references. Add site inspection, public research and connected-data tools. Preserve the baseline, confirm product facts, select one useful action and produce a reviewable draft. Record the skill version and evidence.
 6. **GitHub changes and approvals:** create an isolated checkout, prepare a branch and draft PR, run relevant checks and show the exact diff and preview. Apply approval to the reviewed revision. Follow repository merge/deployment rules and verify the signed-out live result.
@@ -102,14 +118,14 @@ Keep navigation compact: Overview; AI visibility with questions, competitors and
 
 Canonical project copies are in `.agents/skills/`. Read the applicable skill and its referenced resources when a task uses it. The source manifest records exact revisions, local names, adaptations and content hashes.
 
-| Source | Installed scope |
-| --- | --- |
-| [Anthropic skills](https://github.com/anthropics/skills) | `frontend-design`, the relevant design reference |
-| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | `design-taste-frontend`, including bundled references, scripts and assets |
-| [Hallmark](https://github.com/Nutlope/hallmark) | `hallmark`, including bundled references and scripts |
-| [Impeccable](https://impeccable.style/#why) and [source](https://github.com/pbakaus/impeccable) | The project-local Codex `impeccable` skill and launcher |
-| [Matt Pocock skills](https://github.com/mattpocock/skills) | 31 published engineering, productivity and miscellaneous skills |
-| [Pstack](https://github.com/backnotprop/pstack) | 60 skills, dependencies, help guides and agent-role references |
+| Source                                                                                          | Installed scope                                                           |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| [Anthropic skills](https://github.com/anthropics/skills)                                        | `frontend-design`, the relevant design reference                          |
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill)                                          | `design-taste-frontend`, including bundled references, scripts and assets |
+| [Hallmark](https://github.com/Nutlope/hallmark)                                                 | `hallmark`, including bundled references and scripts                      |
+| [Impeccable](https://impeccable.style/#why) and [source](https://github.com/pbakaus/impeccable) | The project-local Codex `impeccable` skill and launcher                   |
+| [Matt Pocock skills](https://github.com/mattpocock/skills)                                      | 31 published engineering, productivity and miscellaneous skills           |
+| [Pstack](https://github.com/backnotprop/pstack)                                                 | 60 skills, dependencies, help guides and agent-role references            |
 
 Matt's `tdd` and `teach` are installed as `matt-tdd` and `matt-teach` to preserve both implementations. References to those commands within Matt's skills use the local names. User-invoked skills have a Codex policy preserving explicit invocation.
 

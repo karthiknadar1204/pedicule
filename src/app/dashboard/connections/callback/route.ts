@@ -11,10 +11,11 @@ export async function GET(request: Request) {
     const provider = parseProvider(
       new URL(request.url).searchParams.get("provider"),
     );
-    destination = `/dashboard?notice=${await refreshProviderForOwner(user.id, provider)}`;
+    destination = `/dashboard/connections?notice=${await refreshProviderForOwner(user.id, provider)}`;
   } catch (error) {
-    destination = `/dashboard?error=${error instanceof ConnectionError ? error.code : "connection_failed"}`;
+    destination = `/dashboard/connections?error=${error instanceof ConnectionError ? error.code : "connection_failed"}`;
   }
   revalidatePath("/dashboard");
+  revalidatePath("/dashboard/connections");
   redirect(destination);
 }

@@ -10,11 +10,11 @@ export default function PrivacyPage() {
       <SiteHeader />
       <main className="privacy-page page-width">
         <h1>Privacy in this preview</h1>
-        <p className="privacy-updated">Updated December 7, 2026</p>
+        <p className="privacy-updated">Updated December 8, 2026</p>
         <p>
-          Pedicule currently provides Google sign-in and a private owner
-          workspace. The product examples on the landing page use illustrative
-          data.
+          Pedicule provides Google sign-in, connected onboarding and AI
+          visibility monitoring in a private owner workspace. The product
+          examples on the landing page use illustrative data.
         </p>
         <h2>What Google sign-in shares</h2>
         <p>
@@ -26,9 +26,11 @@ export default function PrivacyPage() {
         <h2>What is stored</h2>
         <p>
           Our Neon Postgres database stores your profile, workspace, Google
-          account link and sessions. Better Auth manages sign-in and encrypts
-          stored Google OAuth tokens using an application secret. Session
-          records may include your browser information and IP address.
+          account link, sessions, selected connections, project settings,
+          questions, competitors, model answers, sources and usage. Better Auth
+          manages sign-in and encrypts stored Google OAuth tokens using an
+          application secret. Session records may include your browser
+          information and IP address.
         </p>
         <h2>Cookies and service providers</h2>
         <p>
@@ -39,17 +41,38 @@ export default function PrivacyPage() {
         </p>
         <h2>Reporting and repository access</h2>
         <p>
-          This sign-in does not connect Search Console, Google Analytics or
-          GitHub. Those integrations are not enabled in this preview. Any future
-          access will require a separate authorization and an updated
-          explanation of how the connected data is used.
+          Search Console, Google Analytics and GitHub require separate
+          authorization through Composio. Composio manages the provider tokens.
+          Pedicule stores connection references and selected resources, lists
+          accessible resources and performs bounded reads to verify access.
+          Onboarding does not change repository files. Analytics can be added
+          later. Reporting sync and the SEO agent are not yet implemented.
+        </p>
+        <h2>AI monitoring and provider keys</h2>
+        <p>
+          Selected model providers receive monitoring questions and the public
+          website locale. OpenAI receives brand facts and topics for question
+          generation and competitor suggestions, and captured answers with
+          tracked entity names for sentiment and recommendation analysis. Model
+          API checks do not read other users&apos; private conversations.
+        </p>
+        <p>
+          Customer provider keys are encrypted on the server with a separate
+          application key. The browser receives only masked hints. Selected
+          direct providers or the optional Concentrate gateway receive the
+          credentials needed for their requests. OpenAI Responses requests use
+          store: false. Provider policies still govern their processing and
+          retention. Redis coordinates jobs using run identifiers.
         </p>
         <h2>Your controls</h2>
         <p>
           Signing out invalidates the current application session. You can
           revoke Pedicule’s Google access from your Google Account’s third-party
           connections page. Revoking access does not automatically delete the
-          profile or workspace already stored in Pedicule.
+          profile or workspace already stored in Pedicule. Provider keys can be
+          replaced or removed in Settings. Revoke connected Google or GitHub
+          grants in the provider&apos;s account settings when you want to end
+          upstream access.
         </p>
         <h2>Account questions and deletion requests</h2>
         <p>

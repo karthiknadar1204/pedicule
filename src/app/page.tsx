@@ -28,12 +28,12 @@ const steps = [
   {
     icon: IconSearch,
     title: "Find a useful next step",
-    text: "Use answer evidence and website context to decide which page or problem deserves attention.",
+    text: "Review saved answers, brand mentions, competitors and cited sources across your runs.",
   },
   {
     icon: IconGitPullRequest,
-    title: "Review before it goes live",
-    text: "See the proposed change, approve the exact draft and follow what happens after publication.",
+    title: "Build toward the next step",
+    text: "Google reporting and reviewable SEO proposals are next. Website changes will need your approval.",
   },
 ];
 
@@ -41,17 +41,17 @@ const faqs = [
   {
     question: "What is Pedicule?",
     answer:
-      "Pedicule is being built to connect AI visibility checks with practical SEO work. The goal is one workflow for checking answers, finding an opportunity, reviewing a website change and measuring what happens next.",
+      "Pedicule checks how model APIs answer your chosen questions and saves the answers, mentions and citations in a private workspace. Google reporting and a reviewable SEO workflow are the next parts being built.",
   },
   {
     question: "What can I use in this preview?",
     answer:
-      "You can create a private workspace with Google sign-in. The landing page shows an illustrative preview of the product. Monitoring, Google reporting, GitHub connections and the SEO agent are the next parts being built.",
+      "Sign in with Google to create a private workspace, save questions, add provider keys or use the included allowance, run API visibility checks and review answer evidence and run history. You can connect Google reporting properties and GitHub during setup. Reporting sync and the SEO agent are still planned. The landing page preview is illustrative.",
   },
   {
     question: "Does this read real users’ ChatGPT conversations?",
     answer:
-      "No. The planned monitoring sends your chosen questions to model APIs and records the answers. Those checks describe what happened in those particular runs. They do not measure private chats or actual Google AI Overviews.",
+      "No. Monitoring sends your chosen questions to model APIs and records the answers. Those checks describe what happened in those particular runs. They do not measure private chats or actual Google AI Overviews.",
   },
   {
     question: "Will signing in give access to my Analytics or GitHub?",
@@ -80,9 +80,9 @@ export default function Home() {
             Know what to do next.
           </h1>
           <p className="hero-description">
-            Turn AI answer checks into useful SEO work.
-            <br className="desktop-break" /> From the first question to a
-            website change you approve.
+            See how model APIs answer your questions.
+            <br className="desktop-break" /> Save the answers, citations and
+            history in your private workspace.
           </p>
           <div className="hero-actions">
             <Link href="/login" className="site-button">
@@ -94,8 +94,8 @@ export default function Home() {
             </a>
           </div>
           <p className="hero-note">
-            <span className="small-dot" /> Early preview. Start with Google
-            sign-in.
+            <span className="small-dot" /> API visibility checks are ready.
+            Start with Google sign-in.
           </p>
           <ProductPreview />
         </section>
@@ -129,21 +129,22 @@ export default function Home() {
                 from insight to action.
               </h2>
               <p>
-                Your AI answer checks, search performance and website code
-                should inform the same decision.
+                AI answer checks are available now. Connected Google reporting
+                and website proposals are the next steps in this planned
+                workflow.
               </p>
               <ul>
                 <li>
-                  <IconCheck size={18} aria-hidden="true" /> Keep the evidence
-                  with the recommendation.
+                  <IconCheck size={18} aria-hidden="true" /> Review saved
+                  answers and cited sources today.
                 </li>
                 <li>
-                  <IconCheck size={18} aria-hidden="true" /> See what is
-                  changing and why.
+                  <IconCheck size={18} aria-hidden="true" /> Next, bring Google
+                  data into the decision.
                 </li>
                 <li>
-                  <IconCheck size={18} aria-hidden="true" /> Measure again after
-                  the change goes live.
+                  <IconCheck size={18} aria-hidden="true" /> Then review a
+                  proposal before any website change.
                 </li>
               </ul>
               <Link href="/login" className="text-button">
@@ -163,7 +164,7 @@ export default function Home() {
                 <IconPlus size={16} aria-hidden="true" />
                 <div>
                   <IconChartLine size={21} aria-hidden="true" />
-                  <span>Your Google data</span>
+                  <span>Google reporting, planned</span>
                 </div>
               </div>
               <div className="map-connector" />
@@ -172,14 +173,14 @@ export default function Home() {
                   <IconSparkles size={25} aria-hidden="true" />
                 </div>
                 <div>
-                  <strong>A useful SEO proposal</strong>
+                  <strong>An SEO proposal, planned</strong>
                   <span>Evidence, draft and a clear reason.</span>
                 </div>
               </div>
               <div className="map-connector" />
               <div className="map-review">
                 <IconBrandGithub size={23} aria-hidden="true" />
-                <span>A website change</span>
+                <span>A website change, planned</span>
                 <span className="review-tag">Your approval</span>
               </div>
               <p className="map-followup">
