@@ -208,6 +208,86 @@ test("the final round removes all tools except completion", async () => {
   expect(result).toContain("limits");
 });
 
+for (const boundary of ["requests", "rounds", "tools"]) {
+  test(`review completion reserves one validation correction within the ${boundary} limit`, async () => {
+    const log = journal();
+    let requests = 0,
+      finishes = 0;
+    const allowance = boundary === "requests" ? 3 : 14;
+    const result = await runSeoToolLoop({
+      ...base,
+      tools: simpleTools(),
+      journal: log,
+      remainingRequests: () => allowance - requests,
+      limits: {
+        rounds: boundary === "rounds" ? 3 : 10,
+        toolCalls: boundary === "tools" ? 3 : 20,
+      },
+      model: async (request) => {
+        requests++;
+        if (!request.final) return response("read");
+        expect(request.tools.map((tool) => tool.name)).toEqual(["finish"]);
+        if (++finishes === 1) return response("finish", { result: 42 });
+        expect(JSON.stringify(request.input)).toContain("Validation failed");
+        return response("finish", {
+          result: "Observe the source and retain its limitations.",
+          evidenceIds: ["observed_value"],
+        });
+      },
+    });
+    expect(result).toBe("Observe the source and retain its limitations.");
+    expect(requests).toBe(3);
+    expect(finishes).toBe(2);
+    expect(
+      log.events.filter((event) => event.kind === "tool_failed"),
+    ).toHaveLength(1);
+    expect(log.events.at(-1)?.kind).toBe("agent_finished");
+  });
+}
+
+test("revision preparation retains noncompletion tools with two requests left", async () => {
+  let requests = 0;
+  const result = await runSeoToolLoop({
+    ...base,
+    mode: "revision",
+    tools: simpleTools(),
+    journal: journal(),
+    limits: { rounds: 3 },
+    remainingRequests: () => 3 - requests,
+    model: async (request) => {
+      requests++;
+      if (requests < 3) {
+        expect(request.final).toBe(false);
+        expect(request.tools.some((tool) => tool.name === "read")).toBe(true);
+        return response("read");
+      }
+      expect(request.final).toBe(true);
+      return response("finish", { result: "Finish the checked revision." });
+    },
+  });
+  expect(result).toBe("Finish the checked revision.");
+  expect(requests).toBe(3);
+});
+
+test("exhausted tool calls stop before paying for another completion attempt", async () => {
+  let requests = 0;
+  await expect(
+    runSeoToolLoop({
+      ...base,
+      tools: simpleTools(),
+      journal: journal(),
+      limits: { toolCalls: 3 },
+      model: async (request) => {
+        requests++;
+        return request.final
+          ? response("finish", { result: 42 })
+          : response("read");
+      },
+    }),
+  ).rejects.toThrow("tool-call limit");
+  expect(requests).toBe(3);
+});
+
 test("a stale lease or failed journal stops before the next tool action", async () => {
   let reads = 0,
     assertions = 0;
