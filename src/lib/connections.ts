@@ -1,4 +1,5 @@
 import "server-only";
+import { z } from "zod";
 import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { db } from "@/db/client";
 import { connections, projects, workspaces } from "@/db/schema";
@@ -15,6 +16,24 @@ import {
 } from "./composio";
 
 type Connection = typeof connections.$inferSelect;
+function sourceLock(ownerId: UserId) {
+  return db.execute(sql`select pg_advisory_xact_lock(hashtext(${ownerId}))`);
+}
+function sourceGuard(workspaceId: string, protectedSource = true) {
+  return db.execute(
+    sql`select 1 / (case when ${protectedSource} and exists(select 1 from seo_deliveries where workspace_id=${workspaceId}::uuid and operation='delivery' and (status in ('queued','running') or outcome_unknown)) then 0 else 1 end)`,
+  );
+}
+function sourceMutationFailure(error: unknown): never {
+  const databaseError = z
+    .union([
+      z.object({ code: z.literal("22012") }),
+      z.object({ cause: z.object({ code: z.literal("22012") }) }),
+    ])
+    .safeParse(error);
+  if (databaseError.success) throw new ConnectionError("delivery_in_progress");
+  throw error;
+}
 const nextConnectionRevision = sql`greatest(date_trunc('milliseconds', clock_timestamp()), date_trunc('milliseconds', ${connections.updatedAt}) + interval '1 millisecond')`;
 export function parseWebsite(value: unknown) {
   if (typeof value !== "string" || value.length > 2048)
@@ -106,25 +125,37 @@ export async function saveWebsiteForOwner(
       and(eq(workspaces.id, workspace.id), eq(workspaces.ownerId, ownerId)),
     );
   if (project && project.websiteUrl !== websiteUrl) {
-    await db.batch([
-      saveProject,
-      db
-        .update(connections)
-        .set({
-          resourceId: null,
-          verifiedAt: null,
-          status: "needs_attention",
-          updatedAt: nextConnectionRevision,
-        })
-        .where(
-          and(
-            eq(connections.projectId, project.id),
-            eq(connections.workspaceId, workspace.id),
+    await db
+      .batch([
+        sourceLock(ownerId),
+        sourceGuard(workspace.id),
+        saveProject,
+        db
+          .update(connections)
+          .set({
+            resourceId: null,
+            verifiedAt: null,
+            status: "needs_attention",
+            updatedAt: nextConnectionRevision,
+          })
+          .where(
+            and(
+              eq(connections.projectId, project.id),
+              eq(connections.workspaceId, workspace.id),
+            ),
           ),
-        ),
-      advance,
-    ]);
-  } else await db.batch([saveProject, advance]);
+        advance,
+      ])
+      .catch(sourceMutationFailure);
+  } else
+    await db
+      .batch([
+        sourceLock(ownerId),
+        sourceGuard(workspace.id),
+        saveProject,
+        advance,
+      ])
+      .catch(sourceMutationFailure);
 }
 async function ownedConnection(ownerId: UserId, provider: Provider) {
   const data = await getOnboardingData(ownerId);
@@ -148,24 +179,30 @@ export async function connectProviderForOwner(
   callback.searchParams.set("provider", provider);
   const link = await createConnectLink(provider, ownerId, callback.href);
   await db
-    .insert(connections)
-    .values({
-      workspaceId: project.workspaceId,
-      projectId: project.id,
-      provider,
-      externalAccountId: link.accountId,
-      status: "pending",
-    })
-    .onConflictDoUpdate({
-      target: [connections.projectId, connections.provider],
-      set: {
-        externalAccountId: link.accountId,
-        status: "pending",
-        resourceId: null,
-        verifiedAt: null,
-        updatedAt: nextConnectionRevision,
-      },
-    });
+    .batch([
+      sourceLock(ownerId),
+      sourceGuard(project.workspaceId, provider === "github"),
+      db
+        .insert(connections)
+        .values({
+          workspaceId: project.workspaceId,
+          projectId: project.id,
+          provider,
+          externalAccountId: link.accountId,
+          status: "pending",
+        })
+        .onConflictDoUpdate({
+          target: [connections.projectId, connections.provider],
+          set: {
+            externalAccountId: link.accountId,
+            status: "pending",
+            resourceId: null,
+            verifiedAt: null,
+            updatedAt: nextConnectionRevision,
+          },
+        }),
+    ])
+    .catch(sourceMutationFailure);
   return link.redirectUrl;
 }
 function sameAttempt(connection: Connection) {
@@ -194,36 +231,53 @@ export async function refreshProviderForOwner(
         ownerId,
         connection.resourceId,
       );
-    const [updated] = await db
-      .update(connections)
-      .set(
-        connection.resourceId
-          ? {
-              status: "ready",
-              verifiedAt: new Date(),
-              updatedAt: nextConnectionRevision,
-            }
-          : {
-              status: "needs_selection",
-              resourceId: null,
-              verifiedAt: null,
-              updatedAt: nextConnectionRevision,
-            },
-      )
-      .where(sameAttempt(connection))
-      .returning({ id: connections.id });
+    const [, , changed] = await db
+      .batch([
+        sourceLock(ownerId),
+        sourceGuard(connection.workspaceId, provider === "github"),
+        db
+          .update(connections)
+          .set(
+            connection.resourceId
+              ? {
+                  status: "ready",
+                  verifiedAt: new Date(),
+                  updatedAt: nextConnectionRevision,
+                }
+              : {
+                  status: "needs_selection",
+                  resourceId: null,
+                  verifiedAt: null,
+                  updatedAt: nextConnectionRevision,
+                },
+          )
+          .where(sameAttempt(connection))
+          .returning({ id: connections.id }),
+      ])
+      .catch(sourceMutationFailure);
+    const [updated] = changed;
     if (!updated) throw new ConnectionError("connection_pending");
     return connection.resourceId ? "resource_verified" : "choose_resource";
   } catch (error) {
-    if (error instanceof ConnectionError && error.code !== "connection_pending")
+    if (
+      error instanceof ConnectionError &&
+      error.code !== "connection_pending" &&
+      error.code !== "delivery_in_progress"
+    )
       await db
-        .update(connections)
-        .set({
-          status: "needs_attention",
-          verifiedAt: null,
-          updatedAt: nextConnectionRevision,
-        })
-        .where(sameAttempt(connection));
+        .batch([
+          sourceLock(ownerId),
+          sourceGuard(connection.workspaceId, provider === "github"),
+          db
+            .update(connections)
+            .set({
+              status: "needs_attention",
+              verifiedAt: null,
+              updatedAt: nextConnectionRevision,
+            })
+            .where(sameAttempt(connection)),
+        ])
+        .catch(sourceMutationFailure);
     throw error;
   }
 }
@@ -253,16 +307,23 @@ export async function selectResourceForOwner(
     ownerId,
     resourceId,
   );
-  const [updated] = await db
-    .update(connections)
-    .set({
-      resourceId,
-      status: "ready",
-      verifiedAt: new Date(),
-      updatedAt: nextConnectionRevision,
-    })
-    .where(sameAttempt(connection))
-    .returning({ id: connections.id });
+  const [, , changed] = await db
+    .batch([
+      sourceLock(ownerId),
+      sourceGuard(connection.workspaceId, provider === "github"),
+      db
+        .update(connections)
+        .set({
+          resourceId,
+          status: "ready",
+          verifiedAt: new Date(),
+          updatedAt: nextConnectionRevision,
+        })
+        .where(sameAttempt(connection))
+        .returning({ id: connections.id }),
+    ])
+    .catch(sourceMutationFailure);
+  const [updated] = changed;
   if (!updated) throw new ConnectionError("connection_pending");
 }
 export async function finishOnboardingForOwner(ownerId: UserId) {

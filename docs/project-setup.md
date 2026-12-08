@@ -2,7 +2,7 @@
 
 ## Current state
 
-The owner supplied the Next.js application, shadcn components, Drizzle configuration and Neon connection setup. Developer skills and the database foundation are installed. The landing page, Google sign-in, private workspace and Composio onboarding are implemented. AI visibility monitoring is implemented with saved questions, background answer checks, evidence and history. Search Console reporting is implemented. Google Analytics reporting and the SEO agent remain later work.
+The owner supplied the Next.js application, shadcn components, Drizzle configuration and Neon connection setup. Developer skills and the database foundation are installed. The landing page, Google sign-in, private workspace and Composio onboarding are implemented. AI visibility monitoring is implemented with saved questions, background answer checks, evidence and history. Search Console reporting is implemented. The SEO agent, activity history, checked revisions and approval-controlled GitHub delivery are implemented. Google Analytics reporting, recurring schedules and alerts remain later work.
 
 The database defines users, owner workspaces, projects, connection records, background jobs, monitoring profiles, topics, questions, competitors, encrypted provider credentials, runs, answers, usage and Search Console syncs, plus Better Auth's accounts, sessions and verifications. The foundation and Google auth migrations have been applied to the configured Neon database. Each migration was followed by `push`, which detected no further changes. Connected onboarding reused the foundation tables. The monitoring migration adds eight tables and tenant-scoped constraints. It was applied with `migrate` followed by `push`, which detected no further changes. The reporting migration adds one sync table and scope constraints; it passed the same command sequence.
 
@@ -91,6 +91,20 @@ A failed refresh retains the last complete report for the same source. A harmles
 Verification covered real Magnify syncs for all three reporting windows. Saved totals, daily rows and every returned breakdown row matched independent Google responses through Composio. Production browser checks covered period selection, saved reports, background progress, chart metrics, table filtering and sorting, exact daily data, sync history, Overview integration and layouts at 320 and 390 pixels. Signed-out reporting requests are protected. Unit and real-database tests cover empty data, pagination caps, malformed responses, ownership, duplicate requests, source changes, retained reports, stopped workers and ambiguous Google failures.
 
 Google API references: [Search Analytics query](https://developers.google.com/webmaster-tools/v1/searchanalytics/query), [performance data and limits](https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data). Composio reference: [authenticated proxy requests](https://docs.composio.dev/reference/api-reference/tools/postToolsExecuteProxy).
+
+## SEO agent and approvals
+
+Open **SEO agent** to start a background review. The worker reads the pinned workflow and chooses among scoped tools for saved Search Console data, saved AI answer samples, public website inspection, repository content and public research. Each result feeds the next model request. Reviews can propose one supported change, request more evidence, recommend observation or leave the site unchanged.
+
+Activity preserves ordered tool requests, captured observations, evidence references, model usage, concise action explanations and decision summaries. It excludes private chain-of-thought. Interrupted jobs retain their trace; unknown paid outcomes require an explicit restart. Failed reviews can retry the same captured context up to three worker generations, preserving activity and the existing funded allowance. Citation validation uses collected evidence IDs.
+
+For a supported change, confirm public product facts, request a draft and inspect its exact file diff, source preview and checks. The drafting loop can repair failed checks within the same approved scope. Approvals bind the current immutable revision, facts version, source and digest. Rejection and change requests remain in history.
+
+An explicit approved delivery creates a draft pull request through that owner's Composio connection. It records write intents and saved progress. An unresolved external write keeps the approval and source locked until reconciliation completes. Retrying resumes that same approved delivery. Pedicule does not merge or deploy automatically. Refresh GitHub status after the repository's normal process, then run signed-out live verification. A merge alone does not establish deployment, indexing or improved search results.
+
+Repository source and builds are isolated from app credentials. Installation disables lifecycle scripts. Repository execution uses a network-disabled container. Required static checks and actual Git diff validation block unsafe or out-of-scope drafts. Optional TypeScript, test and build results state what actually ran; unavailable offline build dependencies are not reported as passing. Root public Markdown and llms.txt coverage remain required.
+
+Run the existing `bun run worker` command for all three queues. The app and worker load the same ignored environment files. No additional integration credential or DataForSEO account is required. `docs/seo-workflow.md` records the detailed behavior and limits.
 
 ## Product decisions
 

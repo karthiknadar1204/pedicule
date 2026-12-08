@@ -9,6 +9,8 @@ import {
   IconPlugConnected,
   IconSearch,
   IconSettings,
+  IconSparkles,
+  IconChecklist,
 } from "@tabler/icons-react";
 
 const routes = [
@@ -23,6 +25,16 @@ const routes = [
     href: "/dashboard/search-console",
     label: "Search Console",
     icon: IconSearch,
+  },
+  {
+    href: "/dashboard/seo",
+    label: "SEO agent",
+    icon: IconSparkles,
+  },
+  {
+    href: "/dashboard/approvals",
+    label: "Approvals",
+    icon: IconChecklist,
   },
   {
     href: "/dashboard/connections",

@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "5a822822-1964-49d1-94c1-414c87c0fadb",
+  "prevIds": [
+    "cd70f016-c205-43b3-a305-ffbd2932877f"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "seo_deliveries",
+        "outcome_unknown"
+      ],
+      "writes": [
+        "s|col|public.seo_deliveries.outcome_unknown",
+        "n|col|public.seo_deliveries.outcome_unknown",
+        "e|col|public.seo_deliveries.outcome_unknown"
+      ],
+      "reads": [
+        "n|tbl|public.seo_deliveries",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "seo_deliveries",
+        "name": "outcome_unknown",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

@@ -967,6 +967,7 @@ export const seoDeliveries = pgTable(
     input: jsonb("input").$type<SeoDeliverySnapshot>().notNull(),
     digest: text("digest").notNull(),
     remote: jsonb("remote").$type<SeoDeliveryRemote>().notNull(),
+    outcomeUnknown: boolean("outcome_unknown").default(false).notNull(),
     pullRequestState: jsonb("pull_request_state").$type<SeoPullRequestState>(),
     publication: jsonb("publication").$type<SeoPublicationResult>(),
     generation: integer("generation").default(0).notNull(),

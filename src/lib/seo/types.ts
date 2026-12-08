@@ -213,6 +213,7 @@ export type SeoReviewSummary = SeoWorkSummary & {
   factsConfirmed: boolean;
 };
 export type SeoDeliverySummary = Omit<SeoWorkSummary, "status"> & {
+  outcomeUnknown: boolean;
   status: SeoDeliveryStatus;
   revisionId: string;
   digest: string;

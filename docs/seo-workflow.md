@@ -39,3 +39,27 @@ The implementation must prove owner isolation, duplicate prevention, quota limit
 3. Add immutable drafts, checks, previews and owner decisions.
 4. Add approved, recoverable draft PR delivery and publication tracking.
 5. Verify the integrated experience and push the final reviewed changes.
+
+## Background tool loop and activity
+
+Research and drafting each run as one bounded BullMQ job. The model selects a scoped native function, the server validates and executes it, and its actual observation becomes input to the next model round. The tool registry defines both advertised schemas and permitted execution. Citation schemas restrict the model to evidence already observed. Initial reads use an empty evidence list.
+
+Neon saves ordered model request intents and outcomes, tool inputs, bounded observations, evidence references, concise action explanations and final decision summaries. These records describe actions and evidence. Private model chain-of-thought is neither requested nor stored. Provider continuation items remain in worker memory. A stopped job retains its activity and requires explicit restart; automatic continuation across arbitrary process crashes is not implemented.
+
+Launch limits are ten model rounds, twenty tool calls, five minutes, fourteen actual model request attempts and a reported-token limit. Each attempt also reserves the owner's daily analysis allowance. Timeouts and other unknown paid outcomes stop without automatic replay. Repeated unchanged tools reuse captured observations and stop if they make no progress.
+
+Drafting permits three candidates, including two repairs. Only the latest actually checked candidate can finish. Failed required checks remain visible and prevent approval. Customer repository code runs in isolated containers without app credentials; execution networking is disabled. Missing offline build prerequisites remain unavailable rather than passed. Static parsing does not execute macros or customer source.
+
+Each GitHub mutation records its intent before the request. Once an external write begins, an interrupted delivery keeps its approval and source locked until the complete result is reconciled. Intermediate receipts retain this conservative lock. An explicit retry uses the same approved revision and saved progress. No model can approve, merge or deploy its own change.
+
+Failed reviews can be explicitly restarted against the same captured input, up to three worker generations. The original job and activity remain attached. Restart requests are owner-scoped and idempotent, and do not reset funded usage. Each worker attempt checks the source again. New context requires a new review. Activity inserts can recover a lost database acknowledgement by reading the identical sequence back; this does not replay a model or GitHub request.
+
+The model request budget also respects the account's remaining included allowance. The final available request is reserved for completion. Nested model research becomes unavailable when the remaining allowance cannot cover it and a final response; the tool dispatcher enforces that restriction after provider retries too.
+
+## Verification record
+
+On 8 December 2026, the production build, 127 unit tests and 15 SEO database tests passed. The database tests cover ownership, immutable approvals, stale workers, explicit review restarts, lost activity acknowledgements and uncertain GitHub outcomes. Delivery writes are tested with controlled provider responses. No customer pull request was published during verification.
+
+A real browser-triggered review restart inspected Magnify's public homepage and saved Search Console report. Its activity retained the original failed generation, the explicit restart and every subsequent request and observation. The final model answer reused fact identifiers and was rejected. The run then stopped at the existing daily allowance of 30 analysis calls. This verifies the activity and stopping behavior, but does not establish a successful live recommendation. The allowance was not reset or increased.
+
+The actual pinned Magnify checkout passed isolated dependency installation, type generation, TypeScript and Vitest checks. Its network-disabled production build could not fetch Google Fonts and remains unavailable. A successful Pedicule build does not change that customer check result.

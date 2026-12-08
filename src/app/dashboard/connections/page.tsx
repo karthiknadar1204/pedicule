@@ -21,6 +21,8 @@ export const metadata: Metadata = {
 };
 type SearchParams = Promise<{ error?: string; notice?: string }>;
 const errors: Record<string, string> = {
+  delivery_in_progress:
+    "A GitHub delivery is in progress. Wait for it to finish before changing your website or GitHub connection.",
   invalid_website:
     "Enter a website name and a valid public URL beginning with https:// or http://.",
   invalid_provider: "Choose one of the available connections below.",
