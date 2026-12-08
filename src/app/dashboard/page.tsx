@@ -3,8 +3,10 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/auth/session";
+import { findWorkspaceForOwner } from "@/db/queries";
 import { getOnboardingData } from "@/lib/connections";
-import { requiredProviders } from "@/lib/composio";
+import type { UserId } from "@/lib/domain/ids";
+import { getSearchConsoleDashboard } from "@/lib/search-console/service";
 import {
   getMonitoringRun,
   getMonitoringWorkspace,
@@ -21,20 +23,101 @@ import { RunProgress } from "@/components/monitoring/run-progress";
 
 export const metadata: Metadata = { title: "Overview" };
 
+async function SearchConsoleOverview({ ownerId }: { ownerId: UserId }) {
+  const data = await getSearchConsoleDashboard(ownerId, 28).catch(() => null);
+  const report = data?.report;
+  const totals = report?.data.totals.current;
+  return (
+    <section className="monitor-panel">
+      <div className="monitor-panel-header">
+        <div>
+          <h2>Google Search performance</h2>
+          <p className="monitor-help">
+            {report
+              ? `${report.input.current.startDate} to ${report.input.current.endDate}. Final web search data, Pacific dates.`
+              : "Your Search Console report is separate from model API checks."}
+          </p>
+        </div>
+        <Link href="/dashboard/search-console">
+          {report ? "View report" : "Open Search Console"}
+        </Link>
+      </div>
+      {report && totals ? (
+        <>
+          <div className="monitor-stats">
+            <div className="monitor-stat">
+              <span>Google clicks</span>
+              <strong>{totals.clicks.toLocaleString("en-US")}</strong>
+            </div>
+            <div className="monitor-stat">
+              <span>Google impressions</span>
+              <strong>{totals.impressions.toLocaleString("en-US")}</strong>
+            </div>
+            <div className="monitor-stat">
+              <span>Click-through rate</span>
+              <strong>
+                {totals.impressions > 0
+                  ? `${(totals.ctr * 100).toFixed(2)}%`
+                  : "Unavailable"}
+              </strong>
+            </div>
+          </div>
+          <p className="monitor-help" style={{ marginTop: 15 }}>
+            Average position{" "}
+            {totals.impressions > 0
+              ? totals.position.toFixed(1)
+              : "unavailable"}
+            . Last synced{" "}
+            {dateTime(
+              new Date(report.sync.finishedAt ?? report.sync.createdAt),
+            )}
+            . These totals cover Google web search and do not isolate AI
+            Overviews.
+          </p>
+        </>
+      ) : (
+        <p className="monitor-help" style={{ marginTop: 15 }}>
+          {!data
+            ? "The saved search report could not be loaded. Open Search Console to try again."
+            : report
+              ? "Google returned no performance data for this period."
+              : data.connection.state === "ready"
+                ? "Sync Search Console to save your first clicks, impressions and search queries."
+                : "Connect and verify your Search Console property to start reporting."}
+        </p>
+      )}
+      {data?.activeSync && (
+        <p className="monitor-help" style={{ marginTop: 12 }}>
+          A Search Console sync is in progress. Open the report to follow it.
+        </p>
+      )}
+      {data?.latestSync?.status === "failed" && report && (
+        <p className="monitor-help" style={{ marginTop: 12 }}>
+          The latest sync failed. These are the last successfully saved results.
+        </p>
+      )}
+      {data?.connection.state === "needs_attention" && (
+        <p className="monitor-help" style={{ marginTop: 12 }}>
+          Search Console needs attention.{" "}
+          <Link href="/dashboard/connections">Review your connection</Link>{" "}
+          before syncing again.
+        </p>
+      )}
+    </section>
+  );
+}
+
 async function Overview() {
   const user = await requireUser();
-  const onboarding = await getOnboardingData(user.id);
+  const [onboarding, workspace] = await Promise.all([
+    getOnboardingData(user.id),
+    findWorkspaceForOwner({ ownerId: user.id }),
+  ]);
   if (
     !onboarding.project ||
-    !requiredProviders.every((provider) =>
-      onboarding.connections.some(
-        (connection) =>
-          connection.provider === provider &&
-          connection.status === "ready" &&
-          connection.verifiedAt &&
-          connection.resourceId,
-      ),
-    )
+    !workspace ||
+    workspace.onboardingStep === "website" ||
+    workspace.onboardingStep === "connections"
   )
     redirect("/dashboard/connections");
   const data = await getMonitoringWorkspace(user.id);
@@ -48,7 +131,7 @@ async function Overview() {
         <div>
           <h1>Your website, in view.</h1>
           <p className="dashboard-intro">
-            See what your latest model checks actually found for{" "}
+            Review model answers and Google Search performance for{" "}
             {data.project.name}.
           </p>
         </div>
@@ -109,6 +192,16 @@ async function Overview() {
           </Button>
         </section>
       )}
+      <Suspense
+        fallback={
+          <section className="monitor-panel">
+            <h2>Google Search performance</h2>
+            <p className="monitor-help">Loading your saved search report.</p>
+          </section>
+        }
+      >
+        <SearchConsoleOverview ownerId={user.id} />
+      </Suspense>
       <section className="monitor-panel">
         <div className="monitor-panel-header">
           <h2>Recent checks</h2>

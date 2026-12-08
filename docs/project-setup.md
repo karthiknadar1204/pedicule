@@ -2,9 +2,9 @@
 
 ## Current state
 
-The owner supplied the Next.js application, shadcn components, Drizzle configuration and Neon connection setup. Developer skills and the database foundation are installed. The landing page, Google sign-in, private workspace and Composio onboarding are implemented. AI visibility monitoring is implemented with saved questions, background answer checks, evidence and history. Google reporting sync and the SEO agent are the next phases.
+The owner supplied the Next.js application, shadcn components, Drizzle configuration and Neon connection setup. Developer skills and the database foundation are installed. The landing page, Google sign-in, private workspace and Composio onboarding are implemented. AI visibility monitoring is implemented with saved questions, background answer checks, evidence and history. Search Console reporting is implemented. Google Analytics reporting and the SEO agent remain later work.
 
-The database defines users, owner workspaces, projects, connection records, background jobs, monitoring profiles, topics, questions, competitors, encrypted provider credentials, runs, answers and usage, plus Better Auth's accounts, sessions and verifications. The foundation and Google auth migrations have been applied to the configured Neon database. Each migration was followed by `push`, which detected no further changes. Connected onboarding reused the foundation tables. The monitoring migration adds eight tables and tenant-scoped constraints. It was applied with `migrate` followed by `push`, which detected no further changes.
+The database defines users, owner workspaces, projects, connection records, background jobs, monitoring profiles, topics, questions, competitors, encrypted provider credentials, runs, answers, usage and Search Console syncs, plus Better Auth's accounts, sessions and verifications. The foundation and Google auth migrations have been applied to the configured Neon database. Each migration was followed by `push`, which detected no further changes. Connected onboarding reused the foundation tables. The monitoring migration adds eight tables and tenant-scoped constraints. It was applied with `migrate` followed by `push`, which detected no further changes. The reporting migration adds one sync table and scope constraints; it passed the same command sequence.
 
 Use Bun for the existing application scripts. For authorized database work, follow the exact migration command order in `AGENTS.md`.
 
@@ -74,6 +74,24 @@ The worker resumes queued database records after dispatch failures. Only rate li
 
 Live verification covered OpenAI question generation, competitor suggestions and a three-answer native-search run. Other provider adapters and the optional Concentrate gateway have controlled contract tests and require customer credentials for live verification. Unit and real-database tests cover tenant isolation, quotas, snapshots, duplicate prevention, metrics, recovery and stale-worker fencing. Stop the worker before running database tests so it does not consume test queue records.
 
+## Search Console reporting
+
+The Search Console dashboard is at `/dashboard/search-console`. It uses the existing read-only Google connection through Composio. No additional Google grant, OpenAI call or DataForSEO account is needed. Analytics remains optional and is not part of this sync.
+
+Choose 7, 28 or 90 days and select **Sync data**. The worker requests finalized Web search data for that period and the previous equal period. Dates use Google Search Console's Pacific calendar, with a three-day reporting delay. The dashboard shows the exact dates and time of the saved sync.
+
+Each sync saves an immutable input snapshot and publishes one complete report. The report includes property totals, daily performance, queries, pages, countries and devices. Headline clicks, impressions, CTR and average position come from Google's separate property totals. The app does not sum query rows or average daily positions to produce these totals. Page tables use page aggregation and can differ from property totals.
+
+Google omits anonymized queries and limits detailed rows. The app bounds pagination and labels a dimension when its local row cap is reached. These tables describe the returned top rows, not every search. Missing daily rows remain gaps. An empty successful report is separate from a report that has never synced or failed. Search Console reports Google search activity. It does not isolate AI Overview appearances or explain changes in the separate model API mention rates.
+
+The existing `bun run worker` command runs both monitoring and Search Console queues. Queue payloads contain only a sync ID. Requests are owner-scoped and idempotent. The database preserves queued attempts if Redis dispatch fails, and the worker reconciles them. A running attempt is fenced against a changed website, Google account, property or connection revision before its report is published.
+
+A failed refresh retains the last complete report for the same source. A harmless re-verification can retain historical reports for that source, while selecting another property or account prevents old numbers from appearing as the new property's report. The dashboard shows connection health and offers the Connections page when access needs attention. Recurring sync schedules and alerts remain phase 7.
+
+Verification covered real Magnify syncs for all three reporting windows. Saved totals, daily rows and every returned breakdown row matched independent Google responses through Composio. Production browser checks covered period selection, saved reports, background progress, chart metrics, table filtering and sorting, exact daily data, sync history, Overview integration and layouts at 320 and 390 pixels. Signed-out reporting requests are protected. Unit and real-database tests cover empty data, pagination caps, malformed responses, ownership, duplicate requests, source changes, retained reports, stopped workers and ambiguous Google failures.
+
+Google API references: [Search Analytics query](https://developers.google.com/webmaster-tools/v1/searchanalytics/query), [performance data and limits](https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data). Composio reference: [authenticated proxy requests](https://docs.composio.dev/reference/api-reference/tools/postToolsExecuteProxy).
+
 ## Product decisions
 
 - Next.js, shadcn, Neon Postgres and Drizzle are the existing foundation.
@@ -91,7 +109,7 @@ Live verification covered OpenAI question generation, competitor suggestions and
 1. **Foundation:** inspect the installed Next.js guides, retain the starter, define owner/project/job records and the application navigation. Verify ownership boundaries and the database workflow.
 2. **Auth and connected onboarding:** implement Google sign-in with Better Auth, resume-safe onboarding, website intake and Composio prompts for Search Console, Analytics and GitHub. Select properties and a repository, then perform a bounded read to verify access. Prepare production OAuth callbacks, branding and applicable review early.
 3. **AI visibility monitoring:** implement saved questions, provider calls, answer analysis and reporting. Preserve reviewed questions and model settings for each run, separate branded checks, retain sources and show partial failures accurately. Move execution into BullMQ workers rather than copying Supabase auth or cron infrastructure.
-4. **Google reporting:** sync the selected properties' search and analytics reports. Record scopes, date windows, freshness and missing data. Keep visits, conversions and model mention rates distinct.
+4. **Google reporting:** sync Search Console first and build its reporting dashboard. Add Google Analytics later. Record scopes, date windows, freshness and missing data. Keep visits, conversions and model mention rates distinct.
 5. **SEO skill runner:** package a pinned, selected runtime version of `launch-app-seo` and its required references. Add site inspection, public research and connected-data tools. Preserve the baseline, confirm product facts, select one useful action and produce a reviewable draft. Record the skill version and evidence.
 6. **GitHub changes and approvals:** create an isolated checkout, prepare a branch and draft PR, run relevant checks and show the exact diff and preview. Apply approval to the reviewed revision. Follow repository merge/deployment rules and verify the signed-out live result.
 7. **Recurrence and alerts:** prove one manual end-to-end run, then enable owner-selected monitoring and SEO review schedules. Enforce usage limits, retries and duplicate prevention. Alert on review requests, meaningful findings and failures. Optional Google-owned Apps Script delivery is a later extension; routine reporting needs no customer-installed CLI.

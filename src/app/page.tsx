@@ -33,7 +33,7 @@ const steps = [
   {
     icon: IconGitPullRequest,
     title: "Build toward the next step",
-    text: "Google reporting and reviewable SEO proposals are next. Website changes will need your approval.",
+    text: "Review Google Search clicks, impressions and queries alongside your model checks. SEO proposals are next.",
   },
 ];
 
@@ -41,12 +41,12 @@ const faqs = [
   {
     question: "What is Pedicule?",
     answer:
-      "Pedicule checks how model APIs answer your chosen questions and saves the answers, mentions and citations in a private workspace. Google reporting and a reviewable SEO workflow are the next parts being built.",
+      "Pedicule checks how model APIs answer your chosen questions and saves the answers, mentions and citations in a private workspace. Search Console reporting shows Google clicks, impressions, queries and pages. A reviewable SEO workflow is next.",
   },
   {
     question: "What can I use in this preview?",
     answer:
-      "Sign in with Google to create a private workspace, save questions, add provider keys or use the included allowance, run API visibility checks and review answer evidence and run history. You can connect Google reporting properties and GitHub during setup. Reporting sync and the SEO agent are still planned. The landing page preview is illustrative.",
+      "Sign in with Google to create a private workspace, save questions, add provider keys or use the included allowance, run API visibility checks and review answer evidence and run history. Connect Search Console to sync search performance and compare reporting periods. Google Analytics reporting and the SEO agent are still planned. GitHub can be connected during setup. The landing page preview is illustrative.",
   },
   {
     question: "Does this read real users’ ChatGPT conversations?",
@@ -56,7 +56,7 @@ const faqs = [
   {
     question: "Will signing in give access to my Analytics or GitHub?",
     answer:
-      "Google sign-in uses your basic profile and email to create your account. Search Console, Analytics and GitHub will each require a separate connection and resource selection.",
+      "Google sign-in uses your basic profile and email to create your account. Search Console, Analytics and GitHub each require a separate connection and resource selection.",
   },
   {
     question: "Will the agent publish changes automatically?",
@@ -129,8 +129,8 @@ export default function Home() {
                 from insight to action.
               </h2>
               <p>
-                AI answer checks are available now. Connected Google reporting
-                and website proposals are the next steps in this planned
+                AI answer checks and Search Console reporting are available now.
+                Reviewable website proposals are the next step in this planned
                 workflow.
               </p>
               <ul>
@@ -139,8 +139,8 @@ export default function Home() {
                   answers and cited sources today.
                 </li>
                 <li>
-                  <IconCheck size={18} aria-hidden="true" /> Next, bring Google
-                  data into the decision.
+                  <IconCheck size={18} aria-hidden="true" /> Compare Google
+                  Search performance over time.
                 </li>
                 <li>
                   <IconCheck size={18} aria-hidden="true" /> Then review a
@@ -164,7 +164,7 @@ export default function Home() {
                 <IconPlus size={16} aria-hidden="true" />
                 <div>
                   <IconChartLine size={21} aria-hidden="true" />
-                  <span>Google reporting, planned</span>
+                  <span>Search Console reporting</span>
                 </div>
               </div>
               <div className="map-connector" />

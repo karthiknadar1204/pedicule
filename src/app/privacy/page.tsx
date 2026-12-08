@@ -12,9 +12,9 @@ export default function PrivacyPage() {
         <h1>Privacy in this preview</h1>
         <p className="privacy-updated">Updated December 8, 2026</p>
         <p>
-          Pedicule provides Google sign-in, connected onboarding and AI
-          visibility monitoring in a private owner workspace. The product
-          examples on the landing page use illustrative data.
+          Pedicule provides Google sign-in, connected onboarding, AI visibility
+          monitoring and Search Console reporting in a private owner workspace.
+          The product examples on the landing page use illustrative data.
         </p>
         <h2>What Google sign-in shares</h2>
         <p>
@@ -27,10 +27,10 @@ export default function PrivacyPage() {
         <p>
           Our Neon Postgres database stores your profile, workspace, Google
           account link, sessions, selected connections, project settings,
-          questions, competitors, model answers, sources and usage. Better Auth
-          manages sign-in and encrypts stored Google OAuth tokens using an
-          application secret. Session records may include your browser
-          information and IP address.
+          questions, competitors, model answers, sources, Search Console report
+          snapshots and usage. Better Auth manages sign-in and encrypts stored
+          Google OAuth tokens using an application secret. Session records may
+          include your browser information and IP address.
         </p>
         <h2>Cookies and service providers</h2>
         <p>
@@ -45,8 +45,13 @@ export default function PrivacyPage() {
           authorization through Composio. Composio manages the provider tokens.
           Pedicule stores connection references and selected resources, lists
           accessible resources and performs bounded reads to verify access.
-          Onboarding does not change repository files. Analytics can be added
-          later. Reporting sync and the SEO agent are not yet implemented.
+          Search Console sync reads the selected property&apos;s search
+          performance through Composio and saves the date ranges, clicks,
+          impressions, click-through rate, average position, daily results,
+          queries, pages, countries and devices returned by Google. Saved
+          reports remain available if a later sync fails. Onboarding and
+          reporting do not change repository files. Analytics reporting and the
+          SEO agent are not yet implemented.
         </p>
         <h2>AI monitoring and provider keys</h2>
         <p>

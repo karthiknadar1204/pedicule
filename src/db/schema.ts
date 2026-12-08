@@ -22,6 +22,10 @@ import type {
   CredentialProvider,
 } from "@/lib/monitoring/types";
 import type {
+  SearchConsoleInput,
+  SearchConsoleReport,
+} from "@/lib/search-console/types";
+import type {
   ConnectionId,
   JobId,
   ProjectId,
@@ -225,6 +229,11 @@ export const connections = pgTable(
       columns: [table.projectId, table.workspaceId],
       foreignColumns: [projects.id, projects.workspaceId],
     }).onDelete("cascade"),
+    unique("connections_scope_unique").on(
+      table.id,
+      table.projectId,
+      table.workspaceId,
+    ),
     unique("connections_project_provider_unique").on(
       table.projectId,
       table.provider,
@@ -593,5 +602,77 @@ export const monitoringUsage = pgTable(
       sql`${t.used} >= 0 and ${t.used} <= ${t.limit} and ${t.limit} > 0`,
     ),
     check("monitoring_usage_kind", sql`${t.kind} in ('trial','analysis')`),
+  ],
+);
+
+export const searchConsoleSyncs = pgTable(
+  "search_console_syncs",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    projectId: uuid("project_id").$type<ProjectId>().notNull(),
+    workspaceId: uuid("workspace_id").$type<WorkspaceId>().notNull(),
+    connectionId: uuid("connection_id").$type<ConnectionId>().notNull(),
+    jobId: uuid("job_id").$type<JobId>().notNull(),
+    requestId: uuid("request_id").notNull(),
+    status: text("status")
+      .$type<"queued" | "running" | "completed" | "failed">()
+      .default("queued")
+      .notNull(),
+    input: jsonb("input").$type<SearchConsoleInput>().notNull(),
+    report: jsonb("report").$type<SearchConsoleReport>(),
+    generation: integer("generation").default(0).notNull(),
+    error: text("error"),
+    dispatchError: text("dispatch_error"),
+    startedAt: timestamp("started_at", { withTimezone: true }),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+    heartbeatAt: timestamp("heartbeat_at", { withTimezone: true }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.projectId, t.workspaceId],
+      foreignColumns: [projects.id, projects.workspaceId],
+      name: "search_console_syncs_project_scope_fk",
+    }).onDelete("cascade"),
+    foreignKey({
+      columns: [t.connectionId, t.projectId, t.workspaceId],
+      foreignColumns: [
+        connections.id,
+        connections.projectId,
+        connections.workspaceId,
+      ],
+      name: "search_console_syncs_connection_scope_fk",
+    }).onDelete("cascade"),
+    foreignKey({
+      columns: [t.jobId, t.projectId, t.workspaceId],
+      foreignColumns: [
+        backgroundJobs.id,
+        backgroundJobs.projectId,
+        backgroundJobs.workspaceId,
+      ],
+      name: "search_console_syncs_job_scope_fk",
+    }).onDelete("cascade"),
+    unique("search_console_syncs_request_unique").on(t.projectId, t.requestId),
+    uniqueIndex("search_console_syncs_active_unique")
+      .on(t.projectId)
+      .where(sql`${t.status} in ('queued','running')`),
+    index("search_console_syncs_project_created_idx").on(
+      t.projectId,
+      t.createdAt,
+    ),
+    index("search_console_syncs_status_idx").on(t.status),
+    check(
+      "search_console_syncs_status",
+      sql`${t.status} in ('queued','running','completed','failed')`,
+    ),
+    check(
+      "search_console_syncs_report_complete",
+      sql`(${t.status} = 'completed') = (${t.report} is not null)`,
+    ),
+    check(
+      "search_console_syncs_terminal_finished",
+      sql`(${t.status} in ('completed','failed')) = (${t.finishedAt} is not null)`,
+    ),
   ],
 );

@@ -22,7 +22,10 @@ export const providerRegistry = {
   { label: string; toolkit: string; authConfigEnv: string }
 >;
 export type Provider = keyof typeof providerRegistry;
-export const requiredProviders: Provider[] = ["google_search_console", "github"];
+export const requiredProviders: Provider[] = [
+  "google_search_console",
+  "github",
+];
 export type Resource = { id: string; label: string };
 export class ConnectionError extends Error {
   constructor(public readonly code: string) {
@@ -295,4 +298,34 @@ export async function verifyResource(
       },
     );
   }
+}
+
+export type SearchAnalyticsRequest = {
+  startDate: string;
+  endDate: string;
+  type: "web";
+  dataState: "final";
+  dimensions: ("date" | "query" | "page" | "country" | "device")[];
+  aggregationType: "byProperty" | "byPage";
+  rowLimit: number;
+  startRow: number;
+};
+export async function querySearchConsole({
+  accountId,
+  ownerId,
+  siteUrl,
+  query,
+}: {
+  accountId: string;
+  ownerId: UserId;
+  siteUrl: string;
+  query: SearchAnalyticsRequest;
+}): Promise<unknown> {
+  return proxy(
+    "google_search_console",
+    accountId,
+    ownerId,
+    `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/searchAnalytics/query`,
+    query,
+  );
 }

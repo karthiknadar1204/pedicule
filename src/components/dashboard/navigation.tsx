@@ -7,6 +7,7 @@ import {
   IconHistory,
   IconLayoutDashboard,
   IconPlugConnected,
+  IconSearch,
   IconSettings,
 } from "@tabler/icons-react";
 
@@ -17,6 +18,11 @@ const routes = [
     href: "/dashboard/visibility/runs",
     label: "Run history",
     icon: IconHistory,
+  },
+  {
+    href: "/dashboard/search-console",
+    label: "Search Console",
+    icon: IconSearch,
   },
   {
     href: "/dashboard/connections",
